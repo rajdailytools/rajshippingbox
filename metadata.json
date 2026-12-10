@@ -1,0 +1,6 @@
+{
+  "name": "RajShippingBox",
+  "description": "Free online shipping and logistics calculators and tools by RajToolBox Network. Calculate shipping costs, volumetric weight, CBM, container loading, customs duties, and delivery timelines privately in your browser.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
