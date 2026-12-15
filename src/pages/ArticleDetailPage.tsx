@@ -7,6 +7,9 @@ import { TOOL_BY_SLUG } from '../data/tools';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { SeoHead } from '../components/SeoHead';
+import { AdsterraBanner } from '../components/ads/AdsterraBanner';
+import { AdsterraNativeBanner } from '../components/ads/AdsterraNativeBanner';
+import { ResponsiveAdSlot } from '../components/ads/ResponsiveAdSlot';
 import { NotFoundPage } from './NotFoundPage';
 
 export const ArticleDetailPage: React.FC = () => {
@@ -81,7 +84,9 @@ export const ArticleDetailPage: React.FC = () => {
         jsonLd={jsonLd}
       />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <div className="flex flex-col xl:flex-row xl:items-start gap-8">
+          <div className="flex-1 min-w-0 max-w-4xl space-y-8">
         <Breadcrumbs
           items={[
             { label: 'Home', to: '/' },
@@ -111,38 +116,45 @@ export const ArticleDetailPage: React.FC = () => {
 
           {/* Article Body Sections (Proper H2 / H3 Hierarchy) */}
           <div className="space-y-8">
-            {article.sections.map((section) => (
-              <section key={section.h2} className="space-y-3.5">
-                <h2 className="font-display text-2xl font-bold text-[#102A43] dark:text-white">
-                  {section.h2}
-                </h2>
-                {section.paragraphs.map((p, idx) => (
-                  <p key={idx} className="text-[15.5px] leading-relaxed text-[#172B3A] dark:text-[#CBD5E1]">
-                    {p}
-                  </p>
-                ))}
-                {section.bullets && (
-                  <ul className="space-y-2.5 pl-5 list-disc text-[15px] leading-relaxed text-[#172B3A] dark:text-[#CBD5E1]">
-                    {section.bullets.map((b) => (
-                      <li key={b}>{b}</li>
-                    ))}
-                  </ul>
+            {article.sections.map((section, sectionIdx) => (
+              <React.Fragment key={section.h2}>
+                <section className="space-y-3.5">
+                  <h2 className="font-display text-2xl font-bold text-[#102A43] dark:text-white">
+                    {section.h2}
+                  </h2>
+                  {section.paragraphs.map((p, idx) => (
+                    <p key={idx} className="text-[15.5px] leading-relaxed text-[#172B3A] dark:text-[#CBD5E1]">
+                      {p}
+                    </p>
+                  ))}
+                  {section.bullets && (
+                    <ul className="space-y-2.5 pl-5 list-disc text-[15px] leading-relaxed text-[#172B3A] dark:text-[#CBD5E1]">
+                      {section.bullets.map((b) => (
+                        <li key={b}>{b}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {section.subSections && (
+                    <div className="space-y-4 pt-1">
+                      {section.subSections.map((sub) => (
+                        <div key={sub.h3} className="space-y-1.5">
+                          <h3 className="font-display text-lg font-bold text-[#0F766E] dark:text-[#2DD4BF]">
+                            {sub.h3}
+                          </h3>
+                          <p className="text-[15px] leading-relaxed text-[#172B3A] dark:text-[#CBD5E1]">
+                            {sub.body}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </section>
+
+                {/* 300x250 Adsterra Banner placed cleanly between article sections */}
+                {sectionIdx === 0 && article.sections.length > 1 && (
+                  <AdsterraBanner variant="300x250" className="py-2" />
                 )}
-                {section.subSections && (
-                  <div className="space-y-4 pt-1">
-                    {section.subSections.map((sub) => (
-                      <div key={sub.h3} className="space-y-1.5">
-                        <h3 className="font-display text-lg font-bold text-[#0F766E] dark:text-[#2DD4BF]">
-                          {sub.h3}
-                        </h3>
-                        <p className="text-[15px] leading-relaxed text-[#172B3A] dark:text-[#CBD5E1]">
-                          {sub.body}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </section>
+              </React.Fragment>
             ))}
 
             {article.exampleNote && (
@@ -152,6 +164,9 @@ export const ArticleDetailPage: React.FC = () => {
             )}
           </div>
         </article>
+
+        {/* Adsterra Native Banner between informational article body and related calculators */}
+        <AdsterraNativeBanner />
 
         {/* Internal Links to Relevant Calculators */}
         {relatedTools.length > 0 && (
@@ -185,6 +200,9 @@ export const ArticleDetailPage: React.FC = () => {
             </div>
           </section>
         )}
+
+        {/* Mobile-only 320x50 Banner below related calculators */}
+        <ResponsiveAdSlot variant="320x50" viewport="mobile" />
 
         {/* FAQs if available */}
         {article.faqs && article.faqs.length > 0 && (
@@ -221,6 +239,15 @@ export const ArticleDetailPage: React.FC = () => {
             </div>
           </section>
         )}
+          </div>
+
+          {/* Spacious Desktop Sidebar (160x600) — mounts strictly on >=1280px */}
+          <div className="hidden xl:block w-[160px] shrink-0">
+            <div className="sticky top-24">
+              <ResponsiveAdSlot variant="160x600" viewport="desktop-xl" />
+            </div>
+          </div>
+        </div>
       </div>
     </>
   );

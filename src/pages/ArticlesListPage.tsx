@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, Search } from 'lucide-react';
 import { ARTICLE_CATEGORIES, ARTICLES } from '../data/articles';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SeoHead } from '../components/SeoHead';
+import { AdsterraBanner } from '../components/ads/AdsterraBanner';
 
 interface ArticlesListPageProps {
   mode?: 'articles' | 'guides';
@@ -90,45 +91,93 @@ export const ArticlesListPage: React.FC<ArticlesListPageProps> = ({ mode = 'arti
             No articles matched "{query}".
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filtered.map((article) => (
-              <article
-                key={article.slug}
-                className="group bg-white dark:bg-[#0F2133] rounded-2xl border border-[#DCE6EE] dark:border-[#1E3A52] p-6 shadow-sm hover:shadow-md hover:border-[#0F766E]/45 transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center gap-2 text-xs font-medium text-[#64748B] dark:text-[#94A3B8] mb-2.5">
-                    <span className="text-[#0F766E] dark:text-[#2DD4BF] font-semibold">
-                      {article.category}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span>{article.readMinutes} min read</span>
+          <div className="space-y-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {filtered.slice(0, 6).map((article) => (
+                <article
+                  key={article.slug}
+                  className="group bg-white dark:bg-[#0F2133] rounded-2xl border border-[#DCE6EE] dark:border-[#1E3A52] p-6 shadow-sm hover:shadow-md hover:border-[#0F766E]/45 transition-all flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center gap-2 text-xs font-medium text-[#64748B] dark:text-[#94A3B8] mb-2.5">
+                      <span className="text-[#0F766E] dark:text-[#2DD4BF] font-semibold">
+                        {article.category}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>{article.readMinutes} min read</span>
+                    </div>
+                    <Link to={`/articles/${article.slug}`}>
+                      <h2 className="font-display text-lg font-bold text-[#172B3A] dark:text-white group-hover:text-[#0F766E] dark:group-hover:text-[#2DD4BF] mb-2 leading-snug">
+                        {article.title}
+                      </h2>
+                    </Link>
+                    <p className="text-sm text-[#64748B] dark:text-[#94A3B8] leading-relaxed line-clamp-3">
+                      {article.summary}
+                    </p>
                   </div>
-                  <Link to={`/articles/${article.slug}`}>
-                    <h2 className="font-display text-lg font-bold text-[#172B3A] dark:text-white group-hover:text-[#0F766E] dark:group-hover:text-[#2DD4BF] mb-2 leading-snug">
-                      {article.title}
-                    </h2>
-                  </Link>
-                  <p className="text-sm text-[#64748B] dark:text-[#94A3B8] leading-relaxed line-clamp-3">
-                    {article.summary}
-                  </p>
-                </div>
 
-                <div className="pt-4 mt-5 border-t border-[#DCE6EE]/80 dark:border-[#1E3A52] flex items-center justify-between">
-                  <Link
-                    to={`/articles/${article.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F766E] dark:text-[#2DD4BF] hover:text-[#F59E0B] transition-colors"
-                  >
-                    <BookOpen className="w-4 h-4" />
-                    <span>Read Article</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                  <span className="text-xs font-mono text-[#64748B] dark:text-[#94A3B8]">
-                    #{String(article.id).padStart(2, '0')}
-                  </span>
+                  <div className="pt-4 mt-5 border-t border-[#DCE6EE]/80 dark:border-[#1E3A52] flex items-center justify-between">
+                    <Link
+                      to={`/articles/${article.slug}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F766E] dark:text-[#2DD4BF] hover:text-[#F59E0B] transition-colors"
+                    >
+                      <BookOpen className="w-4 h-4" />
+                      <span>Read Article</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                    <span className="text-xs font-mono text-[#64748B] dark:text-[#94A3B8]">
+                      #{String(article.id).padStart(2, '0')}
+                    </span>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            {filtered.length > 6 && (
+              <>
+                <AdsterraBanner variant="300x250" className="py-1" />
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {filtered.slice(6).map((article) => (
+                    <article
+                      key={article.slug}
+                      className="group bg-white dark:bg-[#0F2133] rounded-2xl border border-[#DCE6EE] dark:border-[#1E3A52] p-6 shadow-sm hover:shadow-md hover:border-[#0F766E]/45 transition-all flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="flex items-center gap-2 text-xs font-medium text-[#64748B] dark:text-[#94A3B8] mb-2.5">
+                          <span className="text-[#0F766E] dark:text-[#2DD4BF] font-semibold">
+                            {article.category}
+                          </span>
+                          <span aria-hidden="true">·</span>
+                          <span>{article.readMinutes} min read</span>
+                        </div>
+                        <Link to={`/articles/${article.slug}`}>
+                          <h2 className="font-display text-lg font-bold text-[#172B3A] dark:text-white group-hover:text-[#0F766E] dark:group-hover:text-[#2DD4BF] mb-2 leading-snug">
+                            {article.title}
+                          </h2>
+                        </Link>
+                        <p className="text-sm text-[#64748B] dark:text-[#94A3B8] leading-relaxed line-clamp-3">
+                          {article.summary}
+                        </p>
+                      </div>
+
+                      <div className="pt-4 mt-5 border-t border-[#DCE6EE]/80 dark:border-[#1E3A52] flex items-center justify-between">
+                        <Link
+                          to={`/articles/${article.slug}`}
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F766E] dark:text-[#2DD4BF] hover:text-[#F59E0B] transition-colors"
+                        >
+                          <BookOpen className="w-4 h-4" />
+                          <span>Read Article</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                        <span className="text-xs font-mono text-[#64748B] dark:text-[#94A3B8]">
+                          #{String(article.id).padStart(2, '0')}
+                        </span>
+                      </div>
+                    </article>
+                  ))}
                 </div>
-              </article>
-            ))}
+              </>
+            )}
           </div>
         )}
       </div>

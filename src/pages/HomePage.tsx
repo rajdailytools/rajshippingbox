@@ -17,6 +17,8 @@ import { ToolCard } from '../components/ToolCard';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { ResilientImage } from '../components/ResilientImage';
 import { SeoHead } from '../components/SeoHead';
+import { ResponsiveAdSlot } from '../components/ads/ResponsiveAdSlot';
+import { AdsterraNativeBanner } from '../components/ads/AdsterraNativeBanner';
 import { useBookmarks } from '../hooks/useBookmarks';
 
 const HOME_FAQS = [
@@ -288,6 +290,11 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
+      {/* Mobile-only 320x50 Banner between Featured Tools and All Tools */}
+      <div className="max-w-7xl mx-auto px-4 pt-4">
+        <ResponsiveAdSlot variant="320x50" viewport="mobile" />
+      </div>
+
       {/* ALL 18 SHIPPING & LOGISTICS TOOLS WITH CATEGORY FILTER TABS */}
       <section
         id="all-shipping-tools"
@@ -453,6 +460,11 @@ export const HomePage: React.FC = () => {
           </Link>
         </div>
       </section>
+
+      {/* Adsterra Native Banner before informational shipping articles */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <AdsterraNativeBanner />
+      </div>
 
       {/* LOGISTICS GUIDES & SEO ARTICLES PREVIEW */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">

@@ -8,6 +8,8 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { ToolCard } from '../components/ToolCard';
 import { SeoHead } from '../components/SeoHead';
+import { AdsterraBanner } from '../components/ads/AdsterraBanner';
+import { ResponsiveAdSlot } from '../components/ads/ResponsiveAdSlot';
 import { useBookmarks } from '../hooks/useBookmarks';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -92,7 +94,9 @@ export const ToolDetailPage: React.FC = () => {
         jsonLd={jsonLd}
       />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <div className="flex flex-col xl:flex-row xl:items-start gap-8">
+          <div className="flex-1 min-w-0 max-w-5xl space-y-8">
         {/* Breadcrumbs */}
         <Breadcrumbs
           items={[
@@ -136,6 +140,9 @@ export const ToolDetailPage: React.FC = () => {
         >
           <ToolCalculatorRenderer slug={tool.slug} />
         </section>
+
+        {/* Mobile-only 320x50 placed strictly below interactive calculator */}
+        <ResponsiveAdSlot variant="320x50" viewport="mobile" />
 
         {/* Explanation & Formula Section */}
         <section className="bg-white dark:bg-[#0F2133] rounded-2xl border border-[#DCE6EE] dark:border-[#1E3A52] p-6 sm:p-8 shadow-sm space-y-5">
@@ -200,6 +207,9 @@ export const ToolDetailPage: React.FC = () => {
           </div>
         </section>
 
+        {/* 300x250 Adsterra Banner between Worked Example and FAQs (away from calculator inputs) */}
+        <AdsterraBanner variant="300x250" className="py-1" />
+
         {/* FAQs */}
         <FaqAccordion faqs={tool.faqs} heading={`${tool.name} – FAQs`} />
 
@@ -234,6 +244,15 @@ export const ToolDetailPage: React.FC = () => {
             ))}
           </div>
         </section>
+          </div>
+
+          {/* Dedicated Desktop Sidebar (160x300) — mounts strictly on >=1280px */}
+          <div className="hidden xl:block w-[160px] shrink-0">
+            <div className="sticky top-24">
+              <ResponsiveAdSlot variant="160x300" viewport="desktop-xl" />
+            </div>
+          </div>
+        </div>
       </div>
     </>
   );

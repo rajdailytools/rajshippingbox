@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { SearchModal } from './SearchModal';
+import { GlobalAdNetworks } from './ads/GlobalAdNetworks';
 import { useTheme } from '../hooks/useTheme';
 
 interface LayoutProps {
@@ -22,6 +23,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F4F8FB] dark:bg-[#081522] text-[#172B3A] dark:text-[#F1F5F9] transition-colors duration-200">
+      <GlobalAdNetworks />
       <Header
         theme={theme}
         onToggleTheme={toggleTheme}

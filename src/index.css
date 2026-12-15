@@ -35,6 +35,9 @@
 
 /* Clean print formatting specifically for Shipping Label Generator */
 @media print {
+  .rsb-ad-slot {
+    display: none !important;
+  }
   body * {
     visibility: hidden;
   }
