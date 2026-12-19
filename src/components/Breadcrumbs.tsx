@@ -23,13 +23,13 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items }) => {
               {item.to && !isLast ? (
                 <Link
                   to={item.to}
-                  className="hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors"
+                  className="hover:text-[#075985] dark:hover:text-[#38BDF8] transition-colors"
                 >
                   {item.label}
                 </Link>
               ) : (
                 <span
-                  className={isLast ? 'font-medium text-[#172B3A] dark:text-white' : ''}
+                  className={isLast ? 'font-medium text-[#102A43] dark:text-white' : ''}
                   aria-current={isLast ? 'page' : undefined}
                 >
                   {item.label}

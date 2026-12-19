@@ -6,16 +6,24 @@
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-navy: #102A43;
-  --color-teal: #0F766E;
-  --color-cargo: #F59E0B;
-  --color-canvas-light: #F4F8FB;
-  --color-canvas-dark: #081522;
-  --color-card-dark: #0F2133;
-  --color-ink-light: #172B3A;
+  /* Premium International Shipping & Logistics Palette */
+  --color-ocean: #075985;
+  --color-logistics: #0284C7;
+  --color-shipping-orange: #F97316;
+  --color-cargo-gold: #FBBF24;
+  --color-canvas-light: #F1F7FC;
+  --color-canvas-dark: #0B1726;
+  --color-card-dark: #102238;
+  --color-ink-light: #102A43;
   --color-ink-muted: #64748B;
-  --color-line-light: #DCE6EE;
-  --color-line-dark: #1E3A52;
+  --color-line-light: #DCE7F1;
+  --color-line-dark: #1D3754;
+  --color-success: #16A34A;
+
+  /* Backwards-compatible aliases */
+  --color-navy: #102A43;
+  --color-teal: #075985;
+  --color-cargo: #F97316;
 }
 
 @layer base {
@@ -33,7 +41,7 @@
   }
 }
 
-/* Clean print formatting specifically for Shipping Label Generator */
+/* Clean print formatting specifically for Shipping Label Generator & Checklists */
 @media print {
   .rsb-ad-slot {
     display: none !important;
@@ -42,7 +50,9 @@
     visibility: hidden;
   }
   #printable-shipping-label,
-  #printable-shipping-label * {
+  #printable-shipping-label *,
+  #printable-checklist,
+  #printable-checklist * {
     visibility: visible;
   }
   #printable-shipping-label {
@@ -53,6 +63,15 @@
     max-width: 105mm;
     border: 2px solid #000 !important;
     box-shadow: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  #printable-checklist {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 16px;
     background: #ffffff !important;
     color: #000000 !important;
   }

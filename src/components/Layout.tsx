@@ -18,11 +18,20 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   useEffect(() => {
     if (!hash) {
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      return;
     }
+    const id = hash.replace('#', '');
+    const timer = window.setTimeout(() => {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 60);
+    return () => window.clearTimeout(timer);
   }, [pathname, hash]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F8FB] dark:bg-[#081522] text-[#172B3A] dark:text-[#F1F5F9] transition-colors duration-200">
+    <div className="min-h-screen flex flex-col bg-[#F1F7FC] dark:bg-[#0B1726] text-[#102A43] dark:text-[#F1F5F9] transition-colors duration-200">
       <GlobalAdNetworks />
       <Header
         theme={theme}

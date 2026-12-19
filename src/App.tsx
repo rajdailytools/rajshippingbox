@@ -3,8 +3,7 @@ import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { ToolsDirectoryPage } from './pages/ToolsDirectoryPage';
 import { ToolDetailPage } from './pages/ToolDetailPage';
-import { ArticlesListPage } from './pages/ArticlesListPage';
-import { ArticleDetailPage } from './pages/ArticleDetailPage';
+import { CountryPage } from './pages/CountryPage';
 import {
   AboutPage,
   ContactPage,
@@ -13,8 +12,11 @@ import {
   TermsPage,
 } from './pages/TrustPages';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { PUBLISHED_TOOLS } from './data/tools';
 
 export default function App() {
+  const totalTools = PUBLISHED_TOOLS.length;
+
   return (
     <BrowserRouter>
       <Layout>
@@ -28,9 +30,9 @@ export default function App() {
               <ToolsDirectoryPage
                 defaultCategory="all"
                 pageTitle="All Shipping & Logistics Tools"
-                pageSubtitle="Explore all 18 free online shipping calculators for domestic & international costs, freight rates, volumetric weight, CBM, container fit, customs duty, labels, and tracking."
-                seoTitle="Shipping Tools – 18 Free Online Shipping Calculators | RajShippingBox"
-                seoDescription="Access 18 free shipping and logistics calculators including shipping cost, volumetric weight, CBM, container loading, customs duty, and delivery estimators."
+                pageSubtitle={`Explore all ${totalTools} free online shipping calculators, converters, planners, checkers, and generators across 10 countries.`}
+                seoTitle={`Shipping Tools – ${totalTools} Free Online Shipping Calculators | RajShippingBox`}
+                seoDescription={`Access ${totalTools} free shipping and logistics calculators including domestic/international costs, volumetric weight, CBM, pallets, containers, customs duty, currency, and fulfillment tools.`}
                 canonicalPath="/shipping-tools"
               />
             }
@@ -40,10 +42,10 @@ export default function App() {
             element={
               <ToolsDirectoryPage
                 defaultCategory="freight-tools"
-                pageTitle="Freight & Container Calculators"
-                pageSubtitle="Calculate commercial ocean LCL/FCL and air freight charges, container loading counts for 20ft/40ft units, and multi-carton Cubic Metres (CBM)."
-                seoTitle="Freight Tools – Freight Cost, CBM & Container Calculators | RajShippingBox"
-                seoDescription="Free freight calculators for ocean LCL, FCL, air cargo, CBM volume, and 20ft/40ft container loading capacity."
+                pageTitle="Freight, Container & Pallet Tools"
+                pageSubtitle="Calculate commercial ocean LCL/FCL and air freight charges, container loading counts for 20ft/40ft units, EUR/US pallet fits, and multi-carton Cubic Metres (CBM)."
+                seoTitle="Freight Tools – Freight Cost, CBM, Pallet & Container Calculators | RajShippingBox"
+                seoDescription="Free freight calculators for ocean LCL, FCL, air cargo, CBM volume, pallet load capacity, and 20ft/40ft container loading."
                 canonicalPath="/freight-tools"
               />
             }
@@ -53,22 +55,20 @@ export default function App() {
             element={
               <ToolsDirectoryPage
                 defaultCategory="weight-calculators"
-                pageTitle="Weight & Volume Calculators"
-                pageSubtitle="Compute volumetric (DIM) weight with custom divisors, compare chargeable weight against gross weight, size shipping cartons, and convert cargo weight units."
-                seoTitle="Weight Calculators – Volumetric, Chargeable & Cargo Weight | RajShippingBox"
-                seoDescription="Free shipping weight calculators for volumetric weight, chargeable weight comparison, box packaging size, and kg/lb/tonne conversion."
+                pageTitle="Weight, Dimension & Volume Tools"
+                pageSubtitle="Compute volumetric (DIM) weight with custom divisors, compare chargeable weight against gross weight, size shipping cartons, and convert weight & dimension units."
+                seoTitle="Weight Calculators – Volumetric, Chargeable & Dimension Tools | RajShippingBox"
+                seoDescription="Free shipping weight and dimension calculators for volumetric weight, chargeable weight comparison, box packaging size, and kg/lb/cm/in conversions."
                 canonicalPath="/weight-calculators"
               />
             }
           />
 
-          {/* 18 Individual Tool Pages */}
+          {/* 32 Individual Tool Pages */}
           <Route path="/tools/:slug" element={<ToolDetailPage />} />
 
-          {/* 30 SEO Articles & Logistics Guides */}
-          <Route path="/articles" element={<ArticlesListPage mode="articles" />} />
-          <Route path="/logistics-guides" element={<ArticlesListPage mode="guides" />} />
-          <Route path="/articles/:slug" element={<ArticleDetailPage />} />
+          {/* 10 International Country Pages */}
+          <Route path="/country/:slug" element={<CountryPage />} />
 
           {/* Trust & Information Pages */}
           <Route path="/about" element={<AboutPage />} />

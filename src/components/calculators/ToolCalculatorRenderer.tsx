@@ -25,6 +25,24 @@ import {
   ShippingLabelGenerator,
   TrackingNumberOrganizer,
 } from './UtilityCalculators';
+import {
+  DomesticShippingCostCalculator,
+  ExpressShippingCostCalculator,
+  PackageDimensionConverter,
+  PalletLoadCalculator,
+  ShippingInsuranceCostCalculator,
+} from './ExtraCalculatorsPart1';
+import {
+  CurrencyConversionCalculator,
+  DeliveryCostPerKmCalculator,
+  FuelCostForDeliveryCalculator,
+  IncotermsReferenceHelper,
+  InventoryHoldingCostCalculator,
+  OrderFulfillmentCostCalculator,
+  ShippingDocChecklistGenerator,
+  ShippingRateComparisonCalculator,
+  WarehouseStorageCostCalculator,
+} from './ExtraCalculatorsPart2';
 
 export const ToolCalculatorRenderer: React.FC<{ slug: string }> = ({ slug }) => {
   switch (slug) {
@@ -64,6 +82,35 @@ export const ToolCalculatorRenderer: React.FC<{ slug: string }> = ({ slug }) => 
       return <TrackingNumberOrganizer />;
     case 'shipping-profit-calculator':
       return <ShippingProfitCalculator />;
+    // 14 Upgraded Shipping & Logistics Tools
+    case 'domestic-shipping-cost-calculator':
+      return <DomesticShippingCostCalculator />;
+    case 'express-shipping-cost-calculator':
+      return <ExpressShippingCostCalculator />;
+    case 'shipping-insurance-cost-calculator':
+      return <ShippingInsuranceCostCalculator />;
+    case 'package-dimension-converter':
+      return <PackageDimensionConverter />;
+    case 'pallet-load-calculator':
+      return <PalletLoadCalculator />;
+    case 'delivery-cost-per-km-calculator':
+      return <DeliveryCostPerKmCalculator />;
+    case 'fuel-cost-for-delivery-calculator':
+      return <FuelCostForDeliveryCalculator />;
+    case 'warehouse-storage-cost-calculator':
+      return <WarehouseStorageCostCalculator />;
+    case 'inventory-holding-cost-calculator':
+      return <InventoryHoldingCostCalculator />;
+    case 'currency-conversion-calculator':
+      return <CurrencyConversionCalculator />;
+    case 'incoterms-reference-helper':
+      return <IncotermsReferenceHelper />;
+    case 'shipping-documentation-checklist-generator':
+      return <ShippingDocChecklistGenerator />;
+    case 'shipping-rate-comparison-calculator':
+      return <ShippingRateComparisonCalculator />;
+    case 'order-fulfillment-cost-calculator':
+      return <OrderFulfillmentCostCalculator />;
     default:
       return null;
   }

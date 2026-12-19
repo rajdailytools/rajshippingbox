@@ -1,13 +1,14 @@
 export const SITE_CONFIG = {
   name: 'RajShippingBox',
   domain: 'https://rajshippingbox.online',
+  infoSiteUrl: 'https://rajshippingbox.info',
   parentNetwork: 'RajToolBox Network',
   founder: 'Raj Singh Sengar',
   tagline: 'Ship Smarter. Deliver Faster.',
   email: 'rajshippingbox@gmail.com',
-  heading: 'Shipping & Logistics Calculators and Tools',
+  heading: 'Free Shipping & Logistics Tools',
   description:
-    'Calculate shipping costs, freight charges, volumetric weight, container capacity, customs estimates and delivery timelines using free online shipping tools.',
+    'Calculate shipping costs, courier charges, freight rates, dimensional weight, CBM volume, container capacity, customs estimates, and delivery timelines across 10 countries.',
   images: {
     heroPort: '/src/assets/images/hero_cargo_port_1796893731232.jpg',
     airFreight: '/src/assets/images/air_freight_cargo_1796893831274.jpg',
@@ -25,10 +26,9 @@ export const MAIN_NAV: NavItem[] = [
   { label: 'Home', to: '/' },
   { label: 'Shipping Tools', to: '/shipping-tools' },
   { label: 'Freight Tools', to: '/freight-tools' },
-  { label: 'Weight Calculators', to: '/weight-calculators' },
-  { label: 'Logistics Guides', to: '/logistics-guides' },
-  { label: 'Articles', to: '/articles' },
-  { label: 'About Us', to: '/about' },
+  { label: 'Weight Tools', to: '/weight-calculators' },
+  { label: 'Countries', to: '/#explore-countries' },
+  { label: 'About', to: '/about' },
 ];
 
 export type ToolCategoryId =
@@ -53,7 +53,7 @@ export const TOOL_CATEGORIES: ToolCategoryMeta[] = [
     shortLabel: 'SHIPPING',
     route: '/shipping-tools',
     description:
-      'Estimate domestic, international, courier, and e-commerce shipping costs and profit margins using transparent rate inputs.',
+      'Estimate domestic, international, express, courier, and shipping insurance costs plus compare carrier quotes and margins.',
   },
   {
     id: 'freight-tools',
@@ -61,7 +61,7 @@ export const TOOL_CATEGORIES: ToolCategoryMeta[] = [
     shortLabel: 'FREIGHT',
     route: '/freight-tools',
     description:
-      'Calculate ocean and air freight charges, container loading counts, and cubic metre (CBM) volume for commercial cargo.',
+      'Calculate ocean and air freight charges, container loading counts, pallet load capacity, and cubic metre (CBM) volume.',
   },
   {
     id: 'weight-calculators',
@@ -69,22 +69,74 @@ export const TOOL_CATEGORIES: ToolCategoryMeta[] = [
     shortLabel: 'WEIGHT',
     route: '/weight-calculators',
     description:
-      'Compute volumetric weight, compare chargeable weight against gross weight, size boxes, and convert cargo weight units.',
+      'Compute volumetric and dimensional weight, compare chargeable weight, size cartons, and convert weight & dimension units.',
   },
   {
     id: 'customs-duty',
-    label: 'Customs & Import Duty',
+    label: 'Customs & International',
     shortLabel: 'CUSTOMS',
     route: '/shipping-tools?category=customs-duty',
     description:
-      'Estimate customs duty, import VAT/GST, and landed cost totals from user-entered declared values and tariff rates.',
+      'Estimate customs duty, import VAT/GST, landed cost, user-entered currency conversions, and Incoterms responsibilities.',
   },
   {
     id: 'planning-labels',
-    label: 'Transit, Labels & Tracking',
-    shortLabel: 'PLANNING',
+    label: 'Delivery, Warehouse & Labels',
+    shortLabel: 'LOGISTICS',
     route: '/shipping-tools?category=planning-labels',
     description:
-      'Plan delivery dates, measure transit durations, estimate route distances, print shipping labels, and organize tracking numbers locally.',
+      'Plan delivery dates, route distances, fuel/km costs, warehouse storage, inventory holding, checklists, labels, and tracking.',
   },
 ];
+
+export const FILTER_CATEGORIES = [
+  'Courier Tools',
+  'Parcel Calculators',
+  'Freight Calculators',
+  'Cargo Tools',
+  'International Shipping',
+  'Delivery Planning',
+  'Package Weight',
+  'Shipping Cost',
+  'Customs and Duties',
+  'Logistics Planning',
+  'Warehouse Tools',
+  'Transportation Tools',
+] as const;
+
+export type FilterCategory = (typeof FILTER_CATEGORIES)[number];
+
+export const TRANSPORT_MODES = [
+  'Road',
+  'Air',
+  'Sea',
+  'Rail',
+  'Courier',
+  'Multimodal',
+] as const;
+
+export type TransportMode = (typeof TRANSPORT_MODES)[number];
+
+export const TOOL_TYPES = [
+  'All Tools',
+  'Calculators',
+  'Converters',
+  'Estimators',
+  'Planners',
+  'Checkers',
+  'Trackers',
+  'Generators',
+] as const;
+
+export type ToolType = Exclude<(typeof TOOL_TYPES)[number], 'All Tools'>;
+
+export const PACKAGE_TYPES = [
+  'Documents',
+  'Small Parcels',
+  'Large Packages',
+  'Boxes',
+  'Pallets',
+  'Cargo',
+] as const;
+
+export type PackageType = (typeof PACKAGE_TYPES)[number];

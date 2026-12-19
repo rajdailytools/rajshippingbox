@@ -1,4 +1,12 @@
-import type { ToolCategoryId } from './siteConfig';
+import type {
+  FilterCategory,
+  PackageType,
+  ToolCategoryId,
+  ToolType,
+  TransportMode,
+} from './siteConfig';
+import { ALL_COUNTRY_SLUGS, type CountrySlug } from './countries';
+import { EXTRA_TOOLS } from './toolsExtra';
 
 export type ToolIconName =
   | 'Calculator'
@@ -18,14 +26,46 @@ export type ToolIconName =
   | 'Package'
   | 'Printer'
   | 'BookmarkCheck'
-  | 'TrendingUp';
+  | 'TrendingUp'
+  | 'Home'
+  | 'Zap'
+  | 'Shield'
+  | 'Ruler'
+  | 'Layers'
+  | 'Route'
+  | 'Fuel'
+  | 'Warehouse'
+  | 'BarChart3'
+  | 'Coins'
+  | 'FileText'
+  | 'ClipboardCheck'
+  | 'GitCompare'
+  | 'PackageCheck';
 
 export interface ToolFaq {
   question: string;
   answer: string;
 }
 
-export interface ToolDefinition {
+export type ToolStatus = 'published' | 'draft';
+
+export interface ToolManagementMeta {
+  status: ToolStatus;
+  countries: CountrySlug[];
+  filterCategories: FilterCategory[];
+  transportModes: TransportMode[];
+  toolType: ToolType;
+  packageTypes: PackageType[];
+  supportedUnits: string[];
+  supportsCurrency: boolean;
+  keywords: string[];
+  addedOrder: number;
+  dateAdded: string;
+  howToUse: string[];
+  limitations: string[];
+}
+
+export interface ToolDefinition extends ToolManagementMeta {
   id: string;
   slug: string;
   name: string;
@@ -50,7 +90,9 @@ export interface ToolDefinition {
   relatedSlugs: string[];
 }
 
-export const TOOLS: ToolDefinition[] = [
+type BaseToolDefinition = Omit<ToolDefinition, keyof ToolManagementMeta>;
+
+const BASE_TOOLS: BaseToolDefinition[] = [
   {
     id: 'shipping-cost',
     slug: 'shipping-cost-calculator',
@@ -1068,8 +1110,429 @@ export const TOOLS: ToolDefinition[] = [
   },
 ];
 
-export const TOOL_BY_SLUG: Record<string, ToolDefinition> = Object.fromEntries(
-  TOOLS.map((tool) => [tool.slug, tool]),
+const BASE_TOOL_META: Record<string, ToolManagementMeta> = {
+  'shipping-cost-calculator': {
+    status: 'published',
+    countries: ALL_COUNTRY_SLUGS,
+    filterCategories: ['Shipping Cost', 'Parcel Calculators', 'Courier Tools', 'Logistics Planning'],
+    transportModes: ['Road', 'Air', 'Sea', 'Courier', 'Multimodal'],
+    toolType: 'Calculators',
+    packageTypes: ['Documents', 'Small Parcels', 'Large Packages', 'Boxes', 'Pallets'],
+    supportedUnits: ['kg', 'lb', 'cm', 'in'],
+    supportsCurrency: true,
+    keywords: ['shipping cost', 'postage', 'delivery charge', 'parcel rate', 'freight estimate', 'volumetric'],
+    addedOrder: 1,
+    dateAdded: '2026-12-10',
+    howToUse: [
+      'Choose your currency and preferred measurement unit system (kg/cm or lb/in).',
+      'Enter actual package weight, outer box dimensions, and your carrier’s volumetric divisor.',
+      'Enter your quoted per-unit shipping rate, fuel surcharge percentage, and any flat handling fee.',
+      'Click Calculate to view chargeable weight and an itemized cost estimate.',
+    ],
+    limitations: [
+      'Uses your entered rate card values rather than live carrier API tariffs.',
+      'Remote-area surcharges, residential fees, and taxes should be entered separately if billed.',
+    ],
+  },
+  'international-shipping-cost-calculator': {
+    status: 'published',
+    countries: ALL_COUNTRY_SLUGS,
+    filterCategories: ['International Shipping', 'Shipping Cost', 'Freight Calculators', 'Courier Tools'],
+    transportModes: ['Air', 'Sea', 'Courier', 'Multimodal'],
+    toolType: 'Estimators',
+    packageTypes: ['Documents', 'Small Parcels', 'Large Packages', 'Boxes', 'Pallets', 'Cargo'],
+    supportedUnits: ['kg', 'lb', 'cm', 'in'],
+    supportsCurrency: true,
+    keywords: ['international shipping', 'export', 'import', 'cross border', 'air express', 'sea lcl', 'global shipping'],
+    addedOrder: 2,
+    dateAdded: '2026-12-10',
+    howToUse: [
+      'Select origin/destination countries, shipping method, currency, and unit system.',
+      'Enter actual gross weight, carton dimensions, and quoted international freight rate per unit.',
+      'Optionally add declared value for transit insurance plus export/customs clearance handling fees.',
+      'Click Calculate to inspect total estimated cross-border freight charges.',
+    ],
+    limitations: [
+      'Does not pull live DHL/FedEx/UPS or forwarder spot rates automatically.',
+      'Destination import duties and VAT/GST are excluded—use the Import Duty Calculator separately.',
+    ],
+  },
+  'courier-rate-calculator': {
+    status: 'published',
+    countries: ALL_COUNTRY_SLUGS,
+    filterCategories: ['Courier Tools', 'Parcel Calculators', 'Shipping Cost', 'Delivery Planning'],
+    transportModes: ['Road', 'Courier', 'Air'],
+    toolType: 'Calculators',
+    packageTypes: ['Documents', 'Small Parcels', 'Large Packages', 'Boxes'],
+    supportedUnits: ['kg', 'lb', 'cm', 'in', 'km', 'mi'],
+    supportsCurrency: true,
+    keywords: ['courier', 'parcel', 'weight slab', 'distance charge', 'base fee', 'door to door'],
+    addedOrder: 3,
+    dateAdded: '2026-12-10',
+    howToUse: [
+      'Enter actual parcel weight, outer dimensions, and carrier volumetric divisor.',
+      'Add route distance if your courier charges per km/mile; otherwise leave distance rate at 0.',
+      'Fill in your base pickup fee, per-weight rate, and optional rounding/surcharge fields.',
+      'Click Calculate to inspect the full courier billing breakdown.',
+    ],
+    limitations: [
+      'Designed for transparent modeling using your own courier contract figures.',
+      'Does not validate pincode serviceability or live COD eligibility.',
+    ],
+  },
+  'volumetric-weight-calculator': {
+    status: 'published',
+    countries: ALL_COUNTRY_SLUGS,
+    filterCategories: ['Package Weight', 'Parcel Calculators', 'Courier Tools', 'Freight Calculators'],
+    transportModes: ['Air', 'Road', 'Sea', 'Courier', 'Multimodal'],
+    toolType: 'Calculators',
+    packageTypes: ['Small Parcels', 'Large Packages', 'Boxes', 'Pallets', 'Cargo'],
+    supportedUnits: ['cm', 'mm', 'm', 'in', 'kg', 'lb'],
+    supportsCurrency: false,
+    keywords: ['volumetric weight', 'dimensional weight', 'dim weight', 'divisor 5000', 'divisor 6000', 'divisor 139', 'lwh'],
+    addedOrder: 4,
+    dateAdded: '2026-12-10',
+    howToUse: [
+      'Select dimension unit (cm, mm, m, or in) and choose a standard or custom volumetric divisor.',
+      'Enter outer box Length, Width, Height, and carton quantity.',
+      'Click Calculate to view volumetric/dimensional weight in both kilograms and pounds.',
+    ],
+    limitations: [
+      'Carriers apply different divisors (e.g., 4000, 5000, 6000, 139, 166) depending on contract and mode.',
+      'Automated carrier dimensioners may round sides upward before calculating billed volume.',
+    ],
+  },
+  'chargeable-weight-calculator': {
+    status: 'published',
+    countries: ALL_COUNTRY_SLUGS,
+    filterCategories: ['Package Weight', 'Courier Tools', 'Freight Calculators', 'Shipping Cost'],
+    transportModes: ['Air', 'Road', 'Sea', 'Courier', 'Multimodal'],
+    toolType: 'Calculators',
+    packageTypes: ['Small Parcels', 'Large Packages', 'Boxes', 'Pallets', 'Cargo'],
+    supportedUnits: ['kg', 'lb', 'cm', 'in'],
+    supportsCurrency: false,
+    keywords: ['chargeable weight', 'billable weight', 'actual vs volumetric', 'dim weight comparison', 'gross weight'],
+    addedOrder: 5,
+    dateAdded: '2026-12-10',
+    howToUse: [
+      'Choose metric (kg/cm) or imperial (lb/in) units and your carrier’s divisor.',
+      'Enter actual gross weight per carton, outer dimensions, quantity, and billing increment rounding.',
+      'Click Calculate to see whether actual or volumetric weight governs your billed weight.',
+    ],
+    limitations: [
+      'Air/courier chargeable weight formulas differ from ocean LCL W/M (1,000 kg vs. 1 CBM) billing.',
+      'Confirm carrier-specific rounding increments (0.5 kg, 1.0 kg, or 1 lb) on your rate sheet.',
+    ],
+  },
+  'freight-cost-calculator': {
+    status: 'published',
+    countries: ALL_COUNTRY_SLUGS,
+    filterCategories: ['Freight Calculators', 'Cargo Tools', 'Shipping Cost', 'International Shipping'],
+    transportModes: ['Sea', 'Air', 'Road', 'Rail', 'Multimodal'],
+    toolType: 'Estimators',
+    packageTypes: ['Large Packages', 'Boxes', 'Pallets', 'Cargo'],
+    supportedUnits: ['kg', 'MT', 'CBM', 'lb'],
+    supportsCurrency: true,
+    keywords: ['freight', 'sea freight', 'ocean freight', 'lcl', 'fcl', 'air cargo', 'w/m', 'revenue ton'],
+    addedOrder: 6,
+    dateAdded: '2026-12-10',
+    howToUse: [
+      'Select freight mode (Sea LCL, Sea FCL, Air Freight, or Road Transport) and currency.',
+      'Enter total shipment weight, total volume in CBM, and quoted base freight rate.',
+      'Add terminal/port handling fees, documentation fees, and fuel surcharge percentage.',
+      'Click Calculate to inspect billable units (W/M or chargeable kg) and itemized total.',
+    ],
+    limitations: [
+      'Spot container and air cargo rates fluctuate weekly; enter your forwarder’s quoted tariff.',
+      'Excludes destination customs duty, demurrage, detention, and local delivery haulage.',
+    ],
+  },
+  'container-loading-calculator': {
+    status: 'published',
+    countries: ALL_COUNTRY_SLUGS,
+    filterCategories: ['Freight Calculators', 'Cargo Tools', 'Logistics Planning', 'Warehouse Tools'],
+    transportModes: ['Sea', 'Rail', 'Multimodal'],
+    toolType: 'Planners',
+    packageTypes: ['Boxes', 'Pallets', 'Cargo'],
+    supportedUnits: ['cm', 'in', 'kg', 'CBM'],
+    supportsCurrency: false,
+    keywords: ['container loading', '20ft', '40ft', '40ft high cube', 'stuffing', 'how many boxes fit', 'payload'],
+    addedOrder: 7,
+    dateAdded: '2026-12-10',
+    howToUse: [
+      'Select container size (20ft Standard, 40ft Standard, 40ft High Cube, or Custom).',
+      'Enter outer carton dimensions, optional box weight, and whether cartons must remain upright.',
+      'Click Calculate to inspect geometric maximum box count, volume utilization, and payload check.',
+    ],
+    limitations: [
+      'Theoretical uniform-box grid estimate; real loading requires allowance for pallets, dunnage, door clearance, and axle weight balance.',
+      'Does not simulate mixed SKU box sizes in the same container.',
+    ],
+  },
+  'cbm-calculator': {
+    status: 'published',
+    countries: ALL_COUNTRY_SLUGS,
+    filterCategories: ['Freight Calculators', 'Cargo Tools', 'Package Weight', 'International Shipping'],
+    transportModes: ['Sea', 'Air', 'Road', 'Rail', 'Multimodal'],
+    toolType: 'Calculators',
+    packageTypes: ['Small Parcels', 'Large Packages', 'Boxes', 'Pallets', 'Cargo'],
+    supportedUnits: ['cm', 'mm', 'm', 'in', 'CBM', 'CFT'],
+    supportsCurrency: false,
+    keywords: ['cbm', 'cubic meter', 'cubic metre', 'cft', 'cubic feet', 'volume', 'lcl volume'],
+    addedOrder: 8,
+    dateAdded: '2026-12-10',
+    howToUse: [
+      'Choose your measurement unit (cm, mm, m, or in) for each carton row.',
+      'Enter carton Length, Width, Height, and Quantity; click Add Carton Row for mixed sizes.',
+      'Review combined CBM, cubic feet (CFT), air volumetric equivalent, and 20ft/40ft container share.',
+    ],
+    limitations: [
+      'Usable container volume is typically 12%–20% lower than total internal geometric CBM due to stacking gaps.',
+      'Assumes rectangular outer carton measurements without irregular protrusion.',
+    ],
+  },
+  'cargo-weight-converter': {
+    status: 'published',
+    countries: ALL_COUNTRY_SLUGS,
+    filterCategories: ['Package Weight', 'Cargo Tools', 'Parcel Calculators'],
+    transportModes: ['Road', 'Air', 'Sea', 'Rail', 'Courier', 'Multimodal'],
+    toolType: 'Converters',
+    packageTypes: ['Documents', 'Small Parcels', 'Large Packages', 'Boxes', 'Pallets', 'Cargo'],
+    supportedUnits: ['kg', 'g', 'lb', 'oz', 'MT', 'short ton'],
+    supportsCurrency: false,
+    keywords: ['weight converter', 'kg to lb', 'lb to kg', 'tonne', 'short ton', 'grams', 'ounces', 'cargo mass'],
+    addedOrder: 9,
+    dateAdded: '2026-12-10',
+    howToUse: [
+      'Enter any shipment or pallet weight value.',
+      'Select the source unit (kg, g, lb, oz, metric tonne, or US short ton).',
+      'Read synchronized exact conversions across all shipping weight units immediately.',
+    ],
+    limitations: [
+      'Converts physical mass only; volumetric/dimensional weight depends on box dimensions and divisor.',
+      'Always verify whether freight manifests require metric tonnes (1,000 kg) or US short tons (2,000 lb).',
+    ],
+  },
+  'delivery-date-estimator': {
+    status: 'published',
+    countries: ALL_COUNTRY_SLUGS,
+    filterCategories: ['Delivery Planning', 'Logistics Planning', 'Courier Tools'],
+    transportModes: ['Road', 'Air', 'Sea', 'Rail', 'Courier', 'Multimodal'],
+    toolType: 'Estimators',
+    packageTypes: ['Documents', 'Small Parcels', 'Large Packages', 'Boxes', 'Pallets', 'Cargo'],
+    supportedUnits: ['days', 'calendar'],
+    supportsCurrency: false,
+    keywords: ['delivery date', 'arrival date', 'eta', 'business days', 'transit days', 'weekend skip', 'holiday'],
+    addedOrder: 10,
+    dateAdded: '2026-12-10',
+    howToUse: [
+      'Select your dispatch date and enter the transit days quoted by your carrier.',
+      'Toggle whether Saturdays and/or Sundays should be excluded from transit counting.',
+      'Optionally enter custom public holiday dates (YYYY-MM-DD) to skip before viewing estimated arrival.',
+    ],
+    limitations: [
+      'Provides calendar projections only—never guarantees carrier delivery SLAs or customs release speed.',
+      'Local public holidays are entered manually rather than fetched from a holiday API.',
+    ],
+  },
+  'shipping-time-calculator': {
+    status: 'published',
+    countries: ALL_COUNTRY_SLUGS,
+    filterCategories: ['Delivery Planning', 'Logistics Planning', 'Courier Tools'],
+    transportModes: ['Road', 'Air', 'Sea', 'Rail', 'Courier', 'Multimodal'],
+    toolType: 'Calculators',
+    packageTypes: ['Documents', 'Small Parcels', 'Large Packages', 'Boxes', 'Pallets', 'Cargo'],
+    supportedUnits: ['days', 'weeks', 'hours'],
+    supportsCurrency: false,
+    keywords: ['shipping time', 'transit duration', 'days between dates', 'sla check', 'business days'],
+    addedOrder: 11,
+    dateAdded: '2026-12-10',
+    howToUse: [
+      'Choose your shipment dispatch date (or vessel ETD).',
+      'Choose your expected or actual delivery date (or vessel ETA).',
+      'View total calendar days, weeks, approximate hours, and weekday business days.',
+    ],
+    limitations: [
+      'Date-only calculation does not account for time-zone clock differences or dispatch cutoff hours.',
+      'Does not automatically exclude country-specific national holidays unless entered separately.',
+    ],
+  },
+  'distance-calculator-for-shipping': {
+    status: 'published',
+    countries: ALL_COUNTRY_SLUGS,
+    filterCategories: ['Transportation Tools', 'Delivery Planning', 'Logistics Planning', 'Freight Calculators'],
+    transportModes: ['Road', 'Air', 'Sea', 'Rail', 'Multimodal'],
+    toolType: 'Estimators',
+    packageTypes: ['Small Parcels', 'Large Packages', 'Boxes', 'Pallets', 'Cargo'],
+    supportedUnits: ['km', 'mi', 'nm'],
+    supportsCurrency: true,
+    keywords: ['distance', 'route distance', 'nautical miles', 'port distance', 'haversine', 'transit hours', 'hub to hub'],
+    addedOrder: 12,
+    dateAdded: '2026-12-10',
+    howToUse: [
+      'Use Manual Route Mode to enter a known road/sea distance, average speed, and per-distance rate.',
+      'Or switch to Hub-to-Hub Estimate Mode to compute great-circle straight-line distance between major global ports/hubs.',
+      'Review distances in km, miles, and nautical miles plus estimated driving time.',
+    ],
+    limitations: [
+      'Hub-to-Hub mode calculates straight-line great-circle distance—not live turn-by-turn road or sea-lane routing.',
+      'Highway routes are typically 15%–30% longer than straight-line estimates.',
+    ],
+  },
+  'customs-duty-calculator': {
+    status: 'published',
+    countries: ALL_COUNTRY_SLUGS,
+    filterCategories: ['Customs and Duties', 'International Shipping', 'Shipping Cost'],
+    transportModes: ['Air', 'Sea', 'Road', 'Rail', 'Courier', 'Multimodal'],
+    toolType: 'Estimators',
+    packageTypes: ['Small Parcels', 'Large Packages', 'Boxes', 'Pallets', 'Cargo'],
+    supportedUnits: ['currency', '%'],
+    supportsCurrency: true,
+    keywords: ['customs duty', 'tariff', 'hs code', 'cif', 'fob', 'border tax', 'duty estimate'],
+    addedOrder: 13,
+    dateAdded: '2026-12-10',
+    howToUse: [
+      'Select your currency and enter the declared commercial value of your goods.',
+      'Optionally add international freight and insurance if your destination assesses duty on CIF value.',
+      'Enter the applicable duty rate percentage from your official customs tariff schedule.',
+      'Click Calculate to estimate customs duty payable.',
+    ],
+    limitations: [
+      'Does not look up live HS tariff codes, trade agreement exemptions, or de minimis thresholds.',
+      'Always confirm final duty assessment with your destination customs authority or licensed broker.',
+    ],
+  },
+  'import-duty-calculator': {
+    status: 'published',
+    countries: ALL_COUNTRY_SLUGS,
+    filterCategories: ['Customs and Duties', 'International Shipping', 'Shipping Cost'],
+    transportModes: ['Air', 'Sea', 'Road', 'Rail', 'Courier', 'Multimodal'],
+    toolType: 'Calculators',
+    packageTypes: ['Small Parcels', 'Large Packages', 'Boxes', 'Pallets', 'Cargo'],
+    supportedUnits: ['currency', '%'],
+    supportsCurrency: true,
+    keywords: ['import duty', 'landed cost', 'vat', 'gst', 'brokerage', 'unit landed cost', 'import tax'],
+    addedOrder: 14,
+    dateAdded: '2026-12-10',
+    howToUse: [
+      'Select currency and enter product invoice value, international freight, and cargo insurance.',
+      'Enter your destination duty rate %, import VAT/GST %, brokerage/clearance fees, and unit quantity.',
+      'Toggle tax basis (CIF + Duty or CIF only) and calculate total and per-unit landed cost.',
+    ],
+    limitations: [
+      'Does not automatically apply excise, anti-dumping, or commodity-specific inspection charges.',
+      'Actual import taxes depend on official customs valuation and HS classification.',
+    ],
+  },
+  'packaging-size-calculator': {
+    status: 'published',
+    countries: ALL_COUNTRY_SLUGS,
+    filterCategories: ['Package Weight', 'Warehouse Tools', 'Parcel Calculators'],
+    transportModes: ['Road', 'Air', 'Sea', 'Courier', 'Multimodal'],
+    toolType: 'Calculators',
+    packageTypes: ['Small Parcels', 'Large Packages', 'Boxes'],
+    supportedUnits: ['cm', 'in', 'CBM', 'kg'],
+    supportsCurrency: false,
+    keywords: ['packaging', 'box size', 'outer carton', 'padding', 'bubble wrap', 'corrugated', 'right sizing'],
+    addedOrder: 15,
+    dateAdded: '2026-12-10',
+    howToUse: [
+      'Select cm or inches and enter the dimensions of the item(s) being packed.',
+      'Specify protective padding thickness per side and corrugated cardboard wall thickness.',
+      'Click Calculate to get recommended inner and outer carton dimensions, CBM, and volumetric weight.',
+    ],
+    limitations: [
+      'Assumes uniform rectangular items arranged in the chosen count without irregular shaping.',
+      'Fragile glass or electronics may need extra drop-test engineered cushioning.',
+    ],
+  },
+  'shipping-label-generator': {
+    status: 'published',
+    countries: ALL_COUNTRY_SLUGS,
+    filterCategories: ['Courier Tools', 'Warehouse Tools', 'Parcel Calculators', 'Logistics Planning'],
+    transportModes: ['Road', 'Air', 'Courier', 'Multimodal'],
+    toolType: 'Generators',
+    packageTypes: ['Documents', 'Small Parcels', 'Large Packages', 'Boxes'],
+    supportedUnits: ['4x6 in', 'A6', 'Print'],
+    supportsCurrency: false,
+    keywords: ['shipping label', 'address label', 'printable label', '4x6 label', 'dispatch slip', 'fragile mark'],
+    addedOrder: 16,
+    dateAdded: '2026-12-10',
+    howToUse: [
+      'Enter sender and recipient addresses, phone numbers, package weight, and dispatch reference ID.',
+      'Toggle handling notices (Fragile, Keep Dry, This Side Up) as required.',
+      'Preview the clean monochrome layout and click Print Shipping Label.',
+    ],
+    limitations: [
+      'Creates a clean custom address/dispatch label only—not paid carrier postage or official routing barcodes.',
+      'Runs strictly in browser memory with zero cloud storage.',
+    ],
+  },
+  'tracking-number-organizer': {
+    status: 'published',
+    countries: ALL_COUNTRY_SLUGS,
+    filterCategories: ['Courier Tools', 'Delivery Planning', 'Logistics Planning'],
+    transportModes: ['Road', 'Air', 'Sea', 'Rail', 'Courier', 'Multimodal'],
+    toolType: 'Trackers',
+    packageTypes: ['Documents', 'Small Parcels', 'Large Packages', 'Boxes', 'Pallets', 'Cargo'],
+    supportedUnits: ['CSV', 'localStorage'],
+    supportsCurrency: false,
+    keywords: ['tracking number', 'awb organizer', 'shipment log', 'csv export', 'parcel tracker list', 'manual tracking'],
+    addedOrder: 17,
+    dateAdded: '2026-12-10',
+    howToUse: [
+      'Add a tracking number, carrier name, description, dispatch date, status tag, and optional notes.',
+      'Use search and status filters to locate inbound or outbound shipments quickly.',
+      'Copy any tracking number with one click or export your complete log to CSV for backup.',
+    ],
+    limitations: [
+      'Private local organizer only—does not connect to live courier APIs to pull real-time scan updates.',
+      'Data is stored in your browser’s localStorage; clearing site data removes saved entries unless exported.',
+    ],
+  },
+  'shipping-profit-calculator': {
+    status: 'published',
+    countries: ALL_COUNTRY_SLUGS,
+    filterCategories: ['Shipping Cost', 'Logistics Planning', 'Courier Tools'],
+    transportModes: ['Road', 'Air', 'Sea', 'Courier', 'Multimodal'],
+    toolType: 'Calculators',
+    packageTypes: ['Small Parcels', 'Large Packages', 'Boxes', 'Pallets'],
+    supportedUnits: ['currency', '%', 'Orders'],
+    supportsCurrency: true,
+    keywords: ['shipping profit', 'margin', 'free shipping subsidy', 'break even shipping', 'ecommerce shipping'],
+    addedOrder: 18,
+    dateAdded: '2026-12-10',
+    howToUse: [
+      'Choose currency and enter shipping charged to the customer (use 0 for Free Shipping).',
+      'Enter actual carrier postage, packaging supplies, handling labor, insurance, and order volume.',
+      'Click Calculate to inspect per-order profit/loss, margin %, break-even price, and batch totals.',
+    ],
+    limitations: [
+      'Analyzes shipping revenue vs. direct fulfillment expenses—excludes product COGS and marketing spend.',
+      'Assumes uniform average shipping cost across the entered batch count.',
+    ],
+  },
+};
+
+export const TOOLS: ToolDefinition[] = [
+  ...BASE_TOOLS.map((tool) => ({
+    ...tool,
+    ...BASE_TOOL_META[tool.slug],
+  })),
+  ...EXTRA_TOOLS,
+];
+
+export const PUBLISHED_TOOLS: ToolDefinition[] = TOOLS.filter(
+  (tool) => tool.status === 'published',
 );
 
-export const FEATURED_TOOLS = TOOLS.filter((t) => t.featured);
+export const TOOL_BY_SLUG: Record<string, ToolDefinition> = Object.fromEntries(
+  PUBLISHED_TOOLS.map((tool) => [tool.slug, tool]),
+);
+
+export const FEATURED_TOOLS: ToolDefinition[] = PUBLISHED_TOOLS.filter((t) => t.featured);
+
+export const RECENT_TOOLS: ToolDefinition[] = [...PUBLISHED_TOOLS]
+  .sort((a, b) => b.addedOrder - a.addedOrder)
+  .slice(0, 6);
+

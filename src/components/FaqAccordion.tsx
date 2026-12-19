@@ -16,11 +16,11 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
   if (!faqs.length) return null;
 
   return (
-    <section className="bg-white dark:bg-[#0F2133] rounded-2xl border border-[#DCE6EE] dark:border-[#1E3A52] p-6 sm:p-8 shadow-sm">
+    <section className="bg-white dark:bg-[#0F2133] rounded-2xl border border-[#DCE7F1] dark:border-[#1E3A52] p-6 sm:p-8 shadow-sm">
       <h2 className="font-display text-2xl font-bold text-[#102A43] dark:text-white mb-5">
         {heading}
       </h2>
-      <div className="divide-y divide-[#DCE6EE] dark:divide-[#1E3A52]">
+      <div className="divide-y divide-[#DCE7F1] dark:divide-[#1E3A52]">
         {faqs.map((faq, idx) => {
           const isOpen = openIndex === idx;
           return (
@@ -29,14 +29,14 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
                 type="button"
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
                 aria-expanded={isOpen}
-                className="w-full flex items-center justify-between gap-4 text-left py-1.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] rounded-lg"
+                className="w-full flex items-center justify-between gap-4 text-left py-1.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] rounded-lg cursor-pointer"
               >
-                <span className="font-display font-semibold text-base sm:text-lg text-[#172B3A] dark:text-white group-hover:text-[#0F766E] dark:group-hover:text-[#2DD4BF] transition-colors">
+                <span className="font-display font-semibold text-base sm:text-lg text-[#102A43] dark:text-white group-hover:text-[#075985] dark:group-hover:text-[#38BDF8] transition-colors">
                   {faq.question}
                 </span>
                 <ChevronDown
                   className={`w-5 h-5 shrink-0 text-[#64748B] dark:text-[#94A3B8] transition-transform duration-200 ${
-                    isOpen ? 'rotate-180 text-[#0F766E] dark:text-[#2DD4BF]' : ''
+                    isOpen ? 'rotate-180 text-[#075985] dark:text-[#38BDF8]' : ''
                   }`}
                 />
               </button>
