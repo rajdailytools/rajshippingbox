@@ -66,13 +66,13 @@ export function toKg(value: number, unit: string): number {
 }
 
 export const INPUT_CLASS =
-  'w-full rounded-xl border border-[#DCE7F1] dark:border-[#1D3754] bg-[#F1F7FC]/75 dark:bg-[#0B1726] px-3.5 py-2.5 text-sm text-[#102A43] dark:text-white placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#0284C7] focus:border-[#0284C7] transition-colors';
+  'w-full rounded-xl border border-[#E9DDFB] dark:border-[#331D5E] bg-[#FAF8FF] dark:bg-[#100722] px-3.5 py-2.5 text-sm text-[#17113A] dark:text-white placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#5B21B6] focus:border-[#5B21B6] dark:focus:ring-[#FF7A18] transition-colors';
 
 export const SELECT_CLASS =
-  'rounded-xl border border-[#DCE7F1] dark:border-[#1D3754] bg-[#F1F7FC]/75 dark:bg-[#0B1726] px-3 py-2.5 text-sm text-[#102A43] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0284C7] focus:border-[#0284C7] transition-colors';
+  'rounded-xl border border-[#E9DDFB] dark:border-[#331D5E] bg-[#FAF8FF] dark:bg-[#100722] px-3 py-2.5 text-sm text-[#17113A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#5B21B6] focus:border-[#5B21B6] dark:focus:ring-[#FF7A18] transition-colors';
 
 export const LABEL_CLASS =
-  'block text-xs font-semibold text-[#102A43] dark:text-slate-200 mb-1.5';
+  'block text-xs font-semibold text-[#17113A] dark:text-[#EDE9FE] mb-1.5';
 
 export const CalcErrorBanner: React.FC<{ message: string | null }> = ({ message }) => {
   if (!message) return null;
@@ -107,10 +107,10 @@ export const CopyResultButton: React.FC<{ text: string; label?: string }> = ({
     <button
       type="button"
       onClick={handleCopy}
-      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
+      className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
         copied
-          ? 'border-[#16A34A] bg-[#16A34A]/10 text-[#16A34A]'
-          : 'border-[#DCE7F1] dark:border-[#1D3754] bg-white dark:bg-[#0B1726] text-[#075985] dark:text-[#38BDF8] hover:border-[#0284C7]'
+          ? 'border-[#16A34A] bg-[#16A34A]/10 text-[#16A34A] dark:text-[#4ADE80]'
+          : 'border-[#E9DDFB] dark:border-[#331D5E] bg-white dark:bg-[#100722] text-[#5B21B6] dark:text-[#C4B5FD] hover:border-[#FF7A18] hover:text-[#EA580C]'
       }`}
     >
       {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
@@ -127,7 +127,7 @@ export const CalcActionButtons: React.FC<{
   <div className="flex flex-wrap items-center gap-3 pt-2">
     <button
       type="submit"
-      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#075985] hover:bg-[#0284C7] active:scale-[0.99] text-white font-display font-semibold text-sm shadow-sm transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2"
+      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#5B21B6] to-[#7C3AED] hover:from-[#3B0764] hover:to-[#5B21B6] active:scale-[0.99] text-white font-display font-semibold text-sm shadow-md shadow-[#5B21B6]/20 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A18] focus-visible:ring-offset-2"
     >
       <Calculator className="w-4 h-4" />
       <span>{submitLabel}</span>
@@ -135,7 +135,7 @@ export const CalcActionButtons: React.FC<{
     <button
       type="button"
       onClick={onReset}
-      className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#DCE7F1] dark:border-[#1D3754] bg-white dark:bg-[#0B1726] hover:bg-[#F1F7FC] dark:hover:bg-[#162E4A] text-[#102A43] dark:text-slate-200 font-display font-semibold text-sm transition-colors cursor-pointer"
+      className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#E9DDFB] dark:border-[#331D5E] bg-white dark:bg-[#100722] hover:bg-[#EDE9FE]/50 dark:hover:bg-[#241345] text-[#17113A] dark:text-[#EDE9FE] font-display font-semibold text-sm transition-colors cursor-pointer"
     >
       <RotateCcw className="w-4 h-4" />
       <span>Reset</span>
@@ -151,22 +151,22 @@ export const ResultMetricCard: React.FC<{
   highlight?: boolean;
 }> = ({ label, value, subtext, highlight = false }) => (
   <div
-    className={`rounded-xl p-4 border ${
+    className={`rounded-2xl p-4 border transition-colors ${
       highlight
-        ? 'bg-[#075985] text-white border-[#075985] dark:bg-[#0284C7] dark:border-[#0284C7]'
-        : 'bg-[#F1F7FC] dark:bg-[#0B1726] border-[#DCE7F1] dark:border-[#1D3754]'
+        ? 'bg-gradient-to-br from-[#5B21B6] to-[#3B0764] text-white border-[#5B21B6] shadow-md shadow-[#5B21B6]/20'
+        : 'bg-[#FAF8FF] dark:bg-[#100722] border-[#E9DDFB] dark:border-[#331D5E]'
     }`}
   >
     <p
       className={`text-xs font-medium mb-1 ${
-        highlight ? 'text-sky-100' : 'text-[#64748B] dark:text-[#94A3B8]'
+        highlight ? 'text-[#EDE9FE]' : 'text-[#64748B] dark:text-[#A78BFA]/80'
       }`}
     >
       {label}
     </p>
     <p
       className={`font-display text-xl sm:text-2xl font-bold tabular-nums ${
-        highlight ? 'text-white' : 'text-[#102A43] dark:text-white'
+        highlight ? 'text-white' : 'text-[#17113A] dark:text-white'
       }`}
     >
       {value}
@@ -174,7 +174,7 @@ export const ResultMetricCard: React.FC<{
     {subtext && (
       <p
         className={`text-xs mt-1 ${
-          highlight ? 'text-[#FBBF24]' : 'text-[#64748B] dark:text-[#94A3B8]'
+          highlight ? 'text-[#FDE68A]' : 'text-[#64748B] dark:text-[#94A3B8]'
         }`}
       >
         {subtext}
@@ -184,7 +184,7 @@ export const ResultMetricCard: React.FC<{
 );
 
 export const EstimateDisclaimer: React.FC<{ note?: string }> = ({ note }) => (
-  <p className="text-xs text-[#64748B] dark:text-[#94A3B8] leading-relaxed pt-3 border-t border-[#DCE7F1]/80 dark:border-[#1D3754]">
+  <p className="text-xs text-[#64748B] dark:text-[#94A3B8] leading-relaxed pt-3 border-t border-[#E9DDFB]/80 dark:border-[#331D5E]">
     {note ||
       'Note: Calculations are estimates based solely on your entered values and formulas. Actual carrier tariffs, taxes, customs assessments, and transit times vary by provider and destination regulations.'}
   </p>

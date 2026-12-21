@@ -130,12 +130,12 @@ export const DeliveryDateEstimator: React.FC = () => {
       </div>
 
       <div className="flex flex-wrap gap-6 pt-1">
-        <label className="inline-flex items-center gap-2 text-sm text-[#172B3A] dark:text-slate-200 cursor-pointer">
-          <input type="checkbox" checked={skipSunday} onChange={(e) => setSkipSunday(e.target.checked)} className="w-4 h-4 rounded accent-[#0F766E]" />
+        <label className="inline-flex items-center gap-2 text-sm text-[#17113A] dark:text-slate-200 cursor-pointer">
+          <input type="checkbox" checked={skipSunday} onChange={(e) => setSkipSunday(e.target.checked)} className="w-4 h-4 rounded accent-[#5B21B6]" />
           <span>Exclude Sundays</span>
         </label>
-        <label className="inline-flex items-center gap-2 text-sm text-[#172B3A] dark:text-slate-200 cursor-pointer">
-          <input type="checkbox" checked={skipSaturday} onChange={(e) => setSkipSaturday(e.target.checked)} className="w-4 h-4 rounded accent-[#0F766E]" />
+        <label className="inline-flex items-center gap-2 text-sm text-[#17113A] dark:text-slate-200 cursor-pointer">
+          <input type="checkbox" checked={skipSaturday} onChange={(e) => setSkipSaturday(e.target.checked)} className="w-4 h-4 rounded accent-[#5B21B6]" />
           <span>Exclude Saturdays</span>
         </label>
       </div>
@@ -156,15 +156,15 @@ export const DeliveryDateEstimator: React.FC = () => {
       <CalcActionButtons onReset={reset} submitLabel="Estimate Delivery Date" />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE6EE] dark:border-[#1E3A52] space-y-4">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <ResultMetricCard label="Estimated Delivery Date" value={result.deliveryDate} subtext={`${transitDays} active transit day(s)`} highlight />
             <ResultMetricCard label="Total Calendar Span" value={`${result.calendarDays} days`} subtext="Includes non-delivery days" />
             <ResultMetricCard label="Non-Delivery Days Skipped" value={`${result.skippedDays} days`} subtext="Weekends & manual holidays" />
           </div>
           {result.skippedList.length > 0 && (
-            <div className="text-xs text-[#64748B] dark:text-[#94A3B8] bg-[#F4F8FB] dark:bg-[#081522] rounded-xl p-3.5 border border-[#DCE6EE] dark:border-[#1E3A52]">
-              <strong className="text-[#172B3A] dark:text-slate-200">Excluded dates:</strong>{' '}
+            <div className="text-xs text-[#64748B] dark:text-[#94A3B8] bg-[#FAF8FF] dark:bg-[#100722] rounded-xl p-3.5 border border-[#E9DDFB] dark:border-[#331D5E]">
+              <strong className="text-[#17113A] dark:text-slate-200">Excluded dates:</strong>{' '}
               {result.skippedList.slice(0, 12).join(', ')}
               {result.skippedList.length > 12 ? ` (+${result.skippedList.length - 12} more)` : ''}
             </div>
@@ -255,7 +255,7 @@ export const ShippingTimeCalculator: React.FC = () => {
       <CalcActionButtons onReset={reset} submitLabel="Calculate Transit Time" />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE6EE] dark:border-[#1E3A52] space-y-4">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <ResultMetricCard
               label="Total Transit Duration"
@@ -400,7 +400,7 @@ export const DistanceCalculatorForShipping: React.FC = () => {
   return (
     <form onSubmit={calculate} className="space-y-5">
       {/* Honest API integration-ready notice */}
-      <div className="flex items-start gap-3 rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 dark:bg-[#F59E0B]/10 px-4 py-3 text-xs sm:text-sm text-[#172B3A] dark:text-slate-200">
+      <div className="flex items-start gap-3 rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 dark:bg-[#F59E0B]/10 px-4 py-3 text-xs sm:text-sm text-[#17113A] dark:text-slate-200">
         <Info className="w-4 h-4 text-[#D97706] dark:text-[#F59E0B] shrink-0 mt-0.5" />
         <p>
           <strong>Routing API Notice:</strong> Live turn-by-turn road and maritime routing is not connected in this offline browser build. Use <strong>Manual Route Distance</strong> for exact highway/sea mileage from your carrier, or use <strong>Hub-to-Hub Estimate</strong> for straight-line great-circle distance estimates.
@@ -408,14 +408,14 @@ export const DistanceCalculatorForShipping: React.FC = () => {
       </div>
 
       {/* Mode Switcher */}
-      <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#F4F8FB] dark:bg-[#081522] border border-[#DCE6EE] dark:border-[#1E3A52]">
+      <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#FAF8FF] dark:bg-[#100722] border border-[#E9DDFB] dark:border-[#331D5E]">
         <button
           type="button"
           onClick={() => { setMode('manual'); setResult(null); setError(null); }}
           className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
             mode === 'manual'
-              ? 'bg-[#102A43] text-white dark:bg-[#0F766E]'
-              : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#102A43] dark:hover:text-white'
+              ? 'bg-[#17113A] text-white dark:bg-[#5B21B6]'
+              : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#17113A] dark:hover:text-white'
           }`}
         >
           Manual Route Distance
@@ -425,8 +425,8 @@ export const DistanceCalculatorForShipping: React.FC = () => {
           onClick={() => { setMode('hub-estimate'); setResult(null); setError(null); }}
           className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
             mode === 'hub-estimate'
-              ? 'bg-[#102A43] text-white dark:bg-[#0F766E]'
-              : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#102A43] dark:hover:text-white'
+              ? 'bg-[#17113A] text-white dark:bg-[#5B21B6]'
+              : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#17113A] dark:hover:text-white'
           }`}
         >
           Hub-to-Hub Estimate (Straight-Line)
@@ -492,8 +492,8 @@ export const DistanceCalculatorForShipping: React.FC = () => {
       <CalcActionButtons onReset={reset} submitLabel="Calculate Distance" />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE6EE] dark:border-[#1E3A52] space-y-4">
-          <p className="text-xs font-semibold text-[#0F766E] dark:text-[#2DD4BF]">{result.label}</p>
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] space-y-4">
+          <p className="text-xs font-semibold text-[#5B21B6] dark:text-[#A78BFA]">{result.label}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <ResultMetricCard label="Distance (Kilometres)" value={`${formatNum(result.km, 1)} km`} subtext={mode === 'hub-estimate' ? 'Great-circle estimate' : 'User-entered route'} highlight />
             <ResultMetricCard label="Statute Miles" value={`${formatNum(result.miles, 1)} mi`} subtext="1 km = 0.6214 mi" />
@@ -611,7 +611,7 @@ export const CustomsDutyCalculator: React.FC = () => {
       <CalcActionButtons onReset={reset} submitLabel="Estimate Customs Duty" />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE6EE] dark:border-[#1E3A52] space-y-4">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <ResultMetricCard label="Estimated Customs Duty" value={formatMoney(result.dutyAmount, currency)} subtext={`${dutyRate}% on ${valuationBasis.toUpperCase()} basis`} highlight />
             <ResultMetricCard label={`Customs Value (${valuationBasis.toUpperCase()})`} value={formatMoney(result.customsBasis, currency)} subtext="Taxable customs assessment base" />
@@ -739,8 +739,8 @@ export const ImportDutyCalculator: React.FC = () => {
         </div>
       </div>
 
-      <label className="inline-flex items-center gap-2.5 text-sm text-[#172B3A] dark:text-slate-200 cursor-pointer">
-        <input type="checkbox" checked={vatOnDuty} onChange={(e) => setVatOnDuty(e.target.checked)} className="w-4 h-4 rounded accent-[#0F766E]" />
+      <label className="inline-flex items-center gap-2.5 text-sm text-[#17113A] dark:text-slate-200 cursor-pointer">
+        <input type="checkbox" checked={vatOnDuty} onChange={(e) => setVatOnDuty(e.target.checked)} className="w-4 h-4 rounded accent-[#5B21B6]" />
         <span>Apply import VAT / GST on (CIF Value + Import Duty) — standard in most countries</span>
       </label>
 
@@ -748,7 +748,7 @@ export const ImportDutyCalculator: React.FC = () => {
       <CalcActionButtons onReset={reset} submitLabel="Calculate Total Landed Cost" />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE6EE] dark:border-[#1E3A52] space-y-4">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <ResultMetricCard label="Total Landed Cost" value={formatMoney(result.landedCost, currency)} subtext={`${formatMoney(result.perUnitLanded, currency)} per unit`} highlight />
             <ResultMetricCard label="CIF Valuation" value={formatMoney(result.cif, currency)} subtext="Goods + Freight + Insurance" />

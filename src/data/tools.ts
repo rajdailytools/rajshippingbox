@@ -6,7 +6,12 @@ import type {
   TransportMode,
 } from './siteConfig';
 import { ALL_COUNTRY_SLUGS, type CountrySlug } from './countries';
+import {
+  MAIN_CATEGORY_BY_SLUG,
+  type MainCategorySlug,
+} from './categories';
 import { EXTRA_TOOLS } from './toolsExtra';
+import { EXTRA_TOOLS_2 } from './toolsExtra2';
 
 export type ToolIconName =
   | 'Calculator'
@@ -1520,6 +1525,7 @@ export const TOOLS: ToolDefinition[] = [
     ...BASE_TOOL_META[tool.slug],
   })),
   ...EXTRA_TOOLS,
+  ...EXTRA_TOOLS_2,
 ];
 
 export const PUBLISHED_TOOLS: ToolDefinition[] = TOOLS.filter(
@@ -1530,9 +1536,108 @@ export const TOOL_BY_SLUG: Record<string, ToolDefinition> = Object.fromEntries(
   PUBLISHED_TOOLS.map((tool) => [tool.slug, tool]),
 );
 
+export const TOOL_MAIN_CATEGORIES: Record<string, MainCategorySlug[]> = {
+  // 1. Shipping Cost Calculators (6)
+  'shipping-cost-calculator': ['shipping-cost-calculators', 'courier-parcel-tools'],
+  'domestic-shipping-cost-calculator': ['shipping-cost-calculators', 'courier-parcel-tools'],
+  'express-shipping-cost-calculator': ['shipping-cost-calculators', 'courier-parcel-tools', 'air-freight-tools'],
+  'shipping-insurance-cost-calculator': ['shipping-cost-calculators', 'international-shipping-tools'],
+  'shipping-cost-per-unit-calculator': ['shipping-cost-calculators', 'business-shipping-profit-tools'],
+  'shipping-rate-comparison-calculator': ['shipping-cost-calculators', 'logistics-supply-chain-tools', 'business-shipping-profit-tools'],
+
+  // 2. Freight Calculators (6) + Port/Sea & Air & Road
+  'freight-cost-calculator': ['freight-calculators', 'port-sea-freight-tools', 'air-freight-tools'],
+  'freight-rate-per-kg-calculator': ['freight-calculators', 'air-freight-tools'],
+  'sea-freight-calculator': ['freight-calculators', 'port-sea-freight-tools'],
+  'fcl-vs-lcl-comparison-calculator': ['freight-calculators', 'port-sea-freight-tools', 'cargo-container-tools'],
+  'air-freight-calculator': ['freight-calculators', 'air-freight-tools'],
+  'road-freight-calculator': ['freight-calculators', 'trucking-road-transport-tools'],
+
+  // 3. Import & Export Tools
+  'export-cost-calculator': ['import-export-tools', 'international-shipping-tools', 'customs-duties-calculators'],
+  'import-duty-calculator': ['import-export-tools', 'customs-duties-calculators'],
+  'incoterms-reference-helper': ['import-export-tools', 'international-shipping-tools', 'logistics-supply-chain-tools'],
+  'shipping-documentation-checklist-generator': ['import-export-tools', 'international-shipping-tools', 'logistics-supply-chain-tools'],
+  'currency-conversion-calculator': ['import-export-tools', 'international-shipping-tools', 'customs-duties-calculators'],
+
+  // 4. Cargo & Container Tools
+  'container-loading-calculator': ['cargo-container-tools', 'port-sea-freight-tools'],
+  'container-utilization-calculator': ['cargo-container-tools', 'port-sea-freight-tools'],
+  'pallet-load-calculator': ['cargo-container-tools', 'warehouse-inventory-tools'],
+  'cbm-calculator': ['cargo-container-tools', 'package-volumetric-weight-tools', 'port-sea-freight-tools'],
+  'cargo-weight-converter': ['cargo-container-tools', 'package-volumetric-weight-tools'],
+
+  // 5. Courier & Parcel Tools
+  'courier-rate-calculator': ['courier-parcel-tools', 'shipping-cost-calculators'],
+  'shipping-label-generator': ['courier-parcel-tools', 'warehouse-inventory-tools'],
+  'tracking-number-organizer': ['courier-parcel-tools', 'logistics-supply-chain-tools'],
+
+  // 6. Package & Volumetric Weight Tools
+  'volumetric-weight-calculator': ['package-volumetric-weight-tools', 'air-freight-tools'],
+  'chargeable-weight-calculator': ['package-volumetric-weight-tools', 'air-freight-tools'],
+  'packaging-size-calculator': ['package-volumetric-weight-tools', 'warehouse-inventory-tools'],
+  'package-dimension-converter': ['package-volumetric-weight-tools'],
+
+  // 7. Delivery Time & Distance Tools
+  'delivery-date-estimator': ['delivery-time-distance-tools'],
+  'shipping-time-calculator': ['delivery-time-distance-tools'],
+  'distance-calculator-for-shipping': ['delivery-time-distance-tools', 'trucking-road-transport-tools'],
+  'delivery-cost-per-km-calculator': ['delivery-time-distance-tools', 'trucking-road-transport-tools'],
+
+  // 8. International Shipping Tools
+  'international-shipping-cost-calculator': ['international-shipping-tools', 'shipping-cost-calculators'],
+
+  // 9. Customs & Duties Calculators
+  'customs-duty-calculator': ['customs-duties-calculators', 'import-export-tools'],
+
+  // 10. Logistics & Supply Chain Tools
+  'order-fulfillment-cost-calculator': ['logistics-supply-chain-tools', 'business-shipping-profit-tools', 'warehouse-inventory-tools'],
+  'inventory-holding-cost-calculator': ['logistics-supply-chain-tools', 'warehouse-inventory-tools'],
+
+  // 11. Warehouse & Inventory Tools
+  'warehouse-storage-cost-calculator': ['warehouse-inventory-tools'],
+  'warehouse-space-calculator': ['warehouse-inventory-tools'],
+  'inventory-turnover-calculator': ['warehouse-inventory-tools', 'business-shipping-profit-tools'],
+
+  // 12. Port & Sea Freight Tools
+  'port-handling-cost-estimator': ['port-sea-freight-tools', 'import-export-tools'],
+
+  // 13. Air Freight Tools
+  'air-cargo-chargeable-weight-calculator': ['air-freight-tools', 'package-volumetric-weight-tools'],
+
+  // 14. Trucking & Road Transport Tools
+  'truck-load-capacity-calculator': ['trucking-road-transport-tools', 'cargo-container-tools'],
+  'fuel-cost-for-delivery-calculator': ['trucking-road-transport-tools', 'delivery-time-distance-tools'],
+
+  // 15. Business Shipping & Profit Tools
+  'shipping-profit-calculator': ['business-shipping-profit-tools'],
+  'shipping-markup-calculator': ['business-shipping-profit-tools'],
+};
+
+export function getMainCategoriesForTool(slug: string): MainCategorySlug[] {
+  return TOOL_MAIN_CATEGORIES[slug] ?? [];
+}
+
+export function getToolsForMainCategory(slug: MainCategorySlug): ToolDefinition[] {
+  return PUBLISHED_TOOLS.filter((tool) =>
+    (TOOL_MAIN_CATEGORIES[tool.slug] ?? []).includes(slug),
+  );
+}
+
+export function getCategoryToolCount(slug: MainCategorySlug): number {
+  return getToolsForMainCategory(slug).length;
+}
+
+export function getCategoryKeywordsForTool(slug: string): string[] {
+  const cats = TOOL_MAIN_CATEGORIES[slug] ?? [];
+  return cats.flatMap((c) => {
+    const cfg = MAIN_CATEGORY_BY_SLUG[c];
+    return cfg ? [cfg.name, cfg.shortName, cfg.slug] : [];
+  });
+}
+
 export const FEATURED_TOOLS: ToolDefinition[] = PUBLISHED_TOOLS.filter((t) => t.featured);
 
 export const RECENT_TOOLS: ToolDefinition[] = [...PUBLISHED_TOOLS]
   .sort((a, b) => b.addedOrder - a.addedOrder)
-  .slice(0, 6);
-
+  .slice(0, 8);

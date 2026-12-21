@@ -56,12 +56,12 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
           <div className="flex-1 min-w-0 space-y-6">
             <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: pageTitle }]} />
 
-            <div className="bg-white dark:bg-[#0F2133] rounded-2xl border border-[#DCE7F1] dark:border-[#1E3A52] p-6 sm:p-8 shadow-sm space-y-5">
+            <div className="bg-white dark:bg-[#1A0E33] rounded-2xl border border-[#E9DDFB] dark:border-[#331D5E] p-6 sm:p-8 shadow-sm space-y-5">
               <div>
-                <p className="text-xs font-bold tracking-wider uppercase text-[#0284C7] dark:text-[#38BDF8] mb-2">
+                <p className="text-xs font-bold tracking-wider uppercase text-[#7C3AED] dark:text-[#C4B5FD] mb-2">
                   RajShippingBox · {baseTools.length} Tools
                 </p>
-                <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#102A43] dark:text-white mb-3">
+                <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#17113A] dark:text-white mb-3">
                   {pageTitle}
                 </h1>
                 <p className="text-base text-[#64748B] dark:text-[#94A3B8] max-w-3xl">
@@ -75,8 +75,8 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                   onClick={() => handleCatClick('all')}
                   className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                     activeCategory === 'all'
-                      ? 'bg-[#075985] text-white'
-                      : 'bg-[#F1F7FC] dark:bg-[#0B1726] text-[#64748B] dark:text-[#94A3B8] hover:text-[#102A43] dark:hover:text-white'
+                      ? 'bg-[#5B21B6] text-white'
+                      : 'bg-[#FAF8FF] dark:bg-[#100722] text-[#64748B] dark:text-[#94A3B8] hover:text-[#17113A] dark:hover:text-white'
                   }`}
                 >
                   All ({PUBLISHED_TOOLS.length})
@@ -88,8 +88,8 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
                     onClick={() => handleCatClick(cat.id)}
                     className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                       activeCategory === cat.id
-                        ? 'bg-[#075985] text-white'
-                        : 'bg-[#F1F7FC] dark:bg-[#0B1726] text-[#64748B] dark:text-[#94A3B8] hover:text-[#102A43] dark:hover:text-white'
+                        ? 'bg-[#5B21B6] text-white'
+                        : 'bg-[#FAF8FF] dark:bg-[#100722] text-[#64748B] dark:text-[#94A3B8] hover:text-[#17113A] dark:hover:text-white'
                     }`}
                   >
                     {cat.shortLabel}

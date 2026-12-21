@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
+import { MobileBottomNav } from './MobileBottomNav';
 import { SearchModal } from './SearchModal';
 import { GlobalAdNetworks } from './ads/GlobalAdNetworks';
 import { useTheme } from '../hooks/useTheme';
@@ -31,7 +32,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   }, [pathname, hash]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F1F7FC] dark:bg-[#0B1726] text-[#102A43] dark:text-[#F1F5F9] transition-colors duration-200">
+    <div className="min-h-screen flex flex-col bg-[#FAF8FF] dark:bg-[#100722] text-[#17113A] dark:text-[#F5F3FF] transition-colors duration-200 pb-28 lg:pb-0 overflow-x-clip">
       <GlobalAdNetworks />
       <Header
         theme={theme}
@@ -40,6 +41,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       />
       <main className="flex-1">{children}</main>
       <Footer />
+      <MobileBottomNav />
       <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>
   );

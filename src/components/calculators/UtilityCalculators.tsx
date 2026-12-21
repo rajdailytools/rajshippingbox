@@ -82,8 +82,8 @@ export const ShippingLabelGenerator: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Privacy banner */}
-      <div className="flex items-start gap-3 rounded-xl border border-[#0F766E]/30 bg-[#0F766E]/8 dark:bg-[#0F766E]/15 px-4 py-3 text-xs sm:text-sm text-[#172B3A] dark:text-slate-200">
-        <ShieldCheck className="w-4 h-4 text-[#0F766E] dark:text-[#2DD4BF] shrink-0 mt-0.5" />
+      <div className="flex items-start gap-3 rounded-xl border border-[#5B21B6]/30 bg-[#5B21B6]/8 dark:bg-[#5B21B6]/15 px-4 py-3 text-xs sm:text-sm text-[#17113A] dark:text-slate-200">
+        <ShieldCheck className="w-4 h-4 text-[#5B21B6] dark:text-[#A78BFA] shrink-0 mt-0.5" />
         <p>
           <strong>100% Local Privacy:</strong> All sender and recipient details stay strictly in your browser to render this printable label. Nothing is uploaded or stored on any server. Note: Official prepaid postage barcodes must be issued by your carrier.
         </p>
@@ -93,8 +93,8 @@ export const ShippingLabelGenerator: React.FC = () => {
         {/* Form Inputs */}
         <div className="lg:col-span-7 space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-3 p-4 rounded-xl bg-[#F4F8FB]/70 dark:bg-[#081522] border border-[#DCE6EE] dark:border-[#1E3A52]">
-              <h3 className="font-display text-sm font-bold text-[#102A43] dark:text-white">
+            <div className="space-y-3 p-4 rounded-xl bg-[#FAF8FF]/70 dark:bg-[#100722] border border-[#E9DDFB] dark:border-[#331D5E]">
+              <h3 className="font-display text-sm font-bold text-[#17113A] dark:text-white">
                 Sender (From)
               </h3>
               <div>
@@ -121,8 +121,8 @@ export const ShippingLabelGenerator: React.FC = () => {
               </div>
             </div>
 
-            <div className="space-y-3 p-4 rounded-xl bg-[#F4F8FB]/70 dark:bg-[#081522] border border-[#DCE6EE] dark:border-[#1E3A52]">
-              <h3 className="font-display text-sm font-bold text-[#102A43] dark:text-white">
+            <div className="space-y-3 p-4 rounded-xl bg-[#FAF8FF]/70 dark:bg-[#100722] border border-[#E9DDFB] dark:border-[#331D5E]">
+              <h3 className="font-display text-sm font-bold text-[#17113A] dark:text-white">
                 Recipient (Ship To)
               </h3>
               <div>
@@ -179,7 +179,7 @@ export const ShippingLabelGenerator: React.FC = () => {
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0F766E] hover:bg-[#0D655E] text-white font-display font-semibold text-sm shadow-sm transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#5B21B6] hover:bg-[#0D655E] text-white font-display font-semibold text-sm shadow-sm transition-colors cursor-pointer"
             >
               <Printer className="w-4 h-4" />
               <span>Print Shipping Label</span>
@@ -187,7 +187,7 @@ export const ShippingLabelGenerator: React.FC = () => {
             <button
               type="button"
               onClick={reset}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-[#DCE6EE] dark:border-[#1E3A52] bg-white dark:bg-[#081522] hover:bg-[#F4F8FB] dark:hover:bg-[#162D45] text-[#172B3A] dark:text-slate-200 font-display font-semibold text-sm transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-[#E9DDFB] dark:border-[#331D5E] bg-white dark:bg-[#100722] hover:bg-[#FAF8FF] dark:hover:bg-[#251348] text-[#17113A] dark:text-slate-200 font-display font-semibold text-sm transition-colors cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Reset Label</span>
@@ -413,7 +413,7 @@ export const TrackingNumberOrganizer: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-start gap-3 rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-4 py-3 text-xs sm:text-sm text-[#172B3A] dark:text-slate-200">
+      <div className="flex items-start gap-3 rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-4 py-3 text-xs sm:text-sm text-[#17113A] dark:text-slate-200">
         <Info className="w-4 h-4 text-[#D97706] dark:text-[#F59E0B] shrink-0 mt-0.5" />
         <p>
           <strong>Local Browser Organizer:</strong> Your tracking numbers are stored privately in this browser’s local storage. Live carrier tracking status is not fetched automatically until an authorized carrier tracking API is connected.
@@ -458,7 +458,7 @@ export const TrackingNumberOrganizer: React.FC = () => {
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#0D655E] text-white font-display font-semibold text-sm shadow-sm transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#5B21B6] hover:bg-[#0D655E] text-white font-display font-semibold text-sm shadow-sm transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Save Tracking Number</span>
@@ -466,7 +466,7 @@ export const TrackingNumberOrganizer: React.FC = () => {
           <button
             type="button"
             onClick={resetForm}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#DCE6EE] dark:border-[#1E3A52] bg-white dark:bg-[#081522] hover:bg-[#F4F8FB] dark:hover:bg-[#162D45] text-sm font-semibold text-[#172B3A] dark:text-slate-200 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#E9DDFB] dark:border-[#331D5E] bg-white dark:bg-[#100722] hover:bg-[#FAF8FF] dark:hover:bg-[#251348] text-sm font-semibold text-[#17113A] dark:text-slate-200 transition-colors cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" />
             <span>Reset Form</span>
@@ -475,7 +475,7 @@ export const TrackingNumberOrganizer: React.FC = () => {
             <button
               type="button"
               onClick={exportCsv}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#DCE6EE] dark:border-[#1E3A52] bg-white dark:bg-[#081522] hover:bg-[#F4F8FB] dark:hover:bg-[#162D45] text-sm font-semibold text-[#0F766E] dark:text-[#2DD4BF] transition-colors cursor-pointer ml-auto"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#E9DDFB] dark:border-[#331D5E] bg-white dark:bg-[#100722] hover:bg-[#FAF8FF] dark:hover:bg-[#251348] text-sm font-semibold text-[#5B21B6] dark:text-[#A78BFA] transition-colors cursor-pointer ml-auto"
             >
               <Download className="w-4 h-4" />
               <span>Export CSV ({entries.length})</span>
@@ -485,7 +485,7 @@ export const TrackingNumberOrganizer: React.FC = () => {
       </form>
 
       {/* Filter & Saved List */}
-      <div className="pt-5 border-t border-[#DCE6EE] dark:border-[#1E3A52] space-y-4">
+      <div className="pt-5 border-t border-[#E9DDFB] dark:border-[#331D5E] space-y-4">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <input
             type="search"
@@ -508,15 +508,15 @@ export const TrackingNumberOrganizer: React.FC = () => {
         </div>
 
         {filtered.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[#DCE6EE] dark:border-[#1E3A52] p-8 text-center text-sm text-[#64748B] dark:text-[#94A3B8]">
+          <div className="rounded-xl border border-dashed border-[#E9DDFB] dark:border-[#331D5E] p-8 text-center text-sm text-[#64748B] dark:text-[#94A3B8]">
             {entries.length === 0
               ? 'No tracking numbers saved yet. Add your first shipment above to keep it organized locally.'
               : 'No saved tracking entries match your current filter.'}
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-[#DCE6EE] dark:border-[#1E3A52]">
+          <div className="overflow-x-auto rounded-xl border border-[#E9DDFB] dark:border-[#331D5E]">
             <table className="w-full text-left text-sm">
-              <thead className="bg-[#F4F8FB] dark:bg-[#081522] text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] border-b border-[#DCE6EE] dark:border-[#1E3A52]">
+              <thead className="bg-[#FAF8FF] dark:bg-[#100722] text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] border-b border-[#E9DDFB] dark:border-[#331D5E]">
                 <tr>
                   <th className="px-4 py-3">Tracking #</th>
                   <th className="px-4 py-3">Carrier & Shipment</th>
@@ -525,14 +525,14 @@ export const TrackingNumberOrganizer: React.FC = () => {
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DCE6EE] dark:divide-[#1E3A52]">
+              <tbody className="divide-y divide-[#E9DDFB] dark:divide-[#331D5E]">
                 {filtered.map((item) => (
-                  <tr key={item.id} className="bg-white dark:bg-[#0F2133]">
-                    <td className="px-4 py-3 font-mono font-medium text-[#102A43] dark:text-white whitespace-nowrap">
+                  <tr key={item.id} className="bg-white dark:bg-[#1A0E33]">
+                    <td className="px-4 py-3 font-mono font-medium text-[#17113A] dark:text-white whitespace-nowrap">
                       {item.trackingNumber}
                     </td>
                     <td className="px-4 py-3">
-                      <div className="font-semibold text-[#172B3A] dark:text-white">{item.title}</div>
+                      <div className="font-semibold text-[#17113A] dark:text-white">{item.title}</div>
                       <div className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                         {item.carrier}
                         {item.notes ? ` · ${item.notes}` : ''}
@@ -546,7 +546,7 @@ export const TrackingNumberOrganizer: React.FC = () => {
                         aria-label={`Status for ${item.trackingNumber}`}
                         value={item.status}
                         onChange={(e) => updateStatus(item.id, e.target.value as ShipmentStatus)}
-                        className="rounded-lg border border-[#DCE6EE] dark:border-[#1E3A52] bg-[#F4F8FB] dark:bg-[#081522] px-2.5 py-1 text-xs font-medium text-[#172B3A] dark:text-white"
+                        className="rounded-lg border border-[#E9DDFB] dark:border-[#331D5E] bg-[#FAF8FF] dark:bg-[#100722] px-2.5 py-1 text-xs font-medium text-[#17113A] dark:text-white"
                       >
                         {STATUS_OPTIONS.map((opt) => (
                           <option key={opt} value={opt}>{opt}</option>
@@ -560,7 +560,7 @@ export const TrackingNumberOrganizer: React.FC = () => {
                           onClick={() => copyCode(item.id, item.trackingNumber)}
                           title="Copy tracking number"
                           aria-label={`Copy ${item.trackingNumber}`}
-                          className="p-1.5 rounded-lg border border-[#DCE6EE] dark:border-[#1E3A52] text-[#0F766E] dark:text-[#2DD4BF] hover:bg-[#F4F8FB] dark:hover:bg-[#162D45] cursor-pointer"
+                          className="p-1.5 rounded-lg border border-[#E9DDFB] dark:border-[#331D5E] text-[#5B21B6] dark:text-[#A78BFA] hover:bg-[#FAF8FF] dark:hover:bg-[#251348] cursor-pointer"
                         >
                           {copiedId === item.id ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                         </button>

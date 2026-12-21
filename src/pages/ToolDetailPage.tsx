@@ -113,10 +113,10 @@ export const ToolDetailPage: React.FC = () => {
             {/* Tool Header */}
             <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
               <div className="max-w-3xl">
-                <p className="text-xs font-bold tracking-wider uppercase text-[#0284C7] dark:text-[#38BDF8] mb-2">
+                <p className="text-xs font-bold tracking-wider uppercase text-[#7C3AED] dark:text-[#C4B5FD] mb-2">
                   {tool.categoryTag} · {tool.toolType} · 100% Free In-Browser
                 </p>
-                <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#102A43] dark:text-white tracking-tight mb-3">
+                <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#17113A] dark:text-white tracking-tight mb-3">
                   {tool.name}
                 </h1>
                 <p className="text-base text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
@@ -133,7 +133,7 @@ export const ToolDetailPage: React.FC = () => {
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-semibold transition-colors shrink-0 cursor-pointer self-start ${
                   saved
                     ? 'border-[#F97316] bg-[#F97316]/12 text-[#C2410C] dark:text-[#FBBF24]'
-                    : 'border-[#DCE7F1] dark:border-[#1E3A52] bg-white dark:bg-[#0F2133] text-[#102A43] dark:text-slate-200 hover:border-[#0284C7]'
+                    : 'border-[#E9DDFB] dark:border-[#331D5E] bg-white dark:bg-[#1A0E33] text-[#17113A] dark:text-slate-200 hover:border-[#7C3AED]'
                 }`}
               >
                 <Bookmark className={`w-4 h-4 ${saved ? 'fill-current' : ''}`} />
@@ -144,7 +144,7 @@ export const ToolDetailPage: React.FC = () => {
             {/* Interactive Calculator Workspace Card — completely free of overlapping ads */}
             <section
               aria-label={`${tool.name} interactive calculator`}
-              className="bg-white dark:bg-[#0F2133] rounded-2xl border border-[#DCE7F1] dark:border-[#1E3A52] p-6 sm:p-8 shadow-sm"
+              className="bg-white dark:bg-[#1A0E33] rounded-2xl border border-[#E9DDFB] dark:border-[#331D5E] p-6 sm:p-8 shadow-sm"
             >
               <ToolCalculatorRenderer slug={tool.slug} />
             </section>
@@ -154,9 +154,9 @@ export const ToolDetailPage: React.FC = () => {
 
             {/* How to Use This Tool */}
             {tool.howToUse.length > 0 && (
-              <section className="bg-white dark:bg-[#0F2133] rounded-2xl border border-[#DCE7F1] dark:border-[#1E3A52] p-6 sm:p-8 shadow-sm space-y-4">
-                <h2 className="font-display text-2xl font-bold text-[#102A43] dark:text-white flex items-center gap-2.5">
-                  <ListChecks className="w-6 h-6 text-[#0284C7] dark:text-[#38BDF8]" />
+              <section className="bg-white dark:bg-[#1A0E33] rounded-2xl border border-[#E9DDFB] dark:border-[#331D5E] p-6 sm:p-8 shadow-sm space-y-4">
+                <h2 className="font-display text-2xl font-bold text-[#17113A] dark:text-white flex items-center gap-2.5">
+                  <ListChecks className="w-6 h-6 text-[#7C3AED] dark:text-[#C4B5FD]" />
                   <span>How to Use This Tool</span>
                 </h2>
                 <ol className="space-y-2.5 text-[15px] leading-relaxed text-[#64748B] dark:text-[#CBD5E1] list-decimal list-inside">
@@ -168,8 +168,8 @@ export const ToolDetailPage: React.FC = () => {
             )}
 
             {/* Explanation & Formula Section */}
-            <section className="bg-white dark:bg-[#0F2133] rounded-2xl border border-[#DCE7F1] dark:border-[#1E3A52] p-6 sm:p-8 shadow-sm space-y-5">
-              <h2 className="font-display text-2xl font-bold text-[#102A43] dark:text-white">
+            <section className="bg-white dark:bg-[#1A0E33] rounded-2xl border border-[#E9DDFB] dark:border-[#331D5E] p-6 sm:p-8 shadow-sm space-y-5">
+              <h2 className="font-display text-2xl font-bold text-[#17113A] dark:text-white">
                 How the {tool.name} Works
               </h2>
               <div className="space-y-3 text-[15px] leading-relaxed text-[#64748B] dark:text-[#CBD5E1]">
@@ -178,11 +178,11 @@ export const ToolDetailPage: React.FC = () => {
                 ))}
               </div>
 
-              <div className="rounded-xl bg-[#F1F7FC] dark:bg-[#0B1726] border border-[#DCE7F1] dark:border-[#1E3A52] p-5 space-y-2">
-                <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#075985] dark:text-[#38BDF8]">
+              <div className="rounded-xl bg-[#FAF8FF] dark:bg-[#100722] border border-[#E9DDFB] dark:border-[#331D5E] p-5 space-y-2">
+                <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#5B21B6] dark:text-[#C4B5FD]">
                   Formula / Calculation Method
                 </h3>
-                <p className="font-mono text-sm sm:text-base font-semibold text-[#102A43] dark:text-white break-words">
+                <p className="font-mono text-sm sm:text-base font-semibold text-[#17113A] dark:text-white break-words">
                   {tool.formula}
                 </p>
                 <p className="text-xs text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
@@ -192,31 +192,31 @@ export const ToolDetailPage: React.FC = () => {
             </section>
 
             {/* Worked Example Section */}
-            <section className="bg-white dark:bg-[#0F2133] rounded-2xl border border-[#DCE7F1] dark:border-[#1E3A52] p-6 sm:p-8 shadow-sm space-y-4">
-              <h2 className="font-display text-2xl font-bold text-[#102A43] dark:text-white">
+            <section className="bg-white dark:bg-[#1A0E33] rounded-2xl border border-[#E9DDFB] dark:border-[#331D5E] p-6 sm:p-8 shadow-sm space-y-4">
+              <h2 className="font-display text-2xl font-bold text-[#17113A] dark:text-white">
                 Example Calculation
               </h2>
-              <p className="text-[15px] text-[#102A43] dark:text-slate-200 font-medium">
+              <p className="text-[15px] text-[#17113A] dark:text-slate-200 font-medium">
                 {tool.example.scenario}
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-1">
-                <div className="rounded-xl bg-[#F1F7FC] dark:bg-[#0B1726] border border-[#DCE7F1] dark:border-[#1E3A52] p-4">
+                <div className="rounded-xl bg-[#FAF8FF] dark:bg-[#100722] border border-[#E9DDFB] dark:border-[#331D5E] p-4">
                   <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8] mb-2.5">
                     Entered Inputs
                   </h3>
-                  <ul className="space-y-1.5 text-sm text-[#102A43] dark:text-slate-200">
+                  <ul className="space-y-1.5 text-sm text-[#17113A] dark:text-slate-200">
                     {tool.example.inputs.map((item) => (
                       <li key={item} className="tabular-nums">• {item}</li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="rounded-xl bg-[#F1F7FC] dark:bg-[#0B1726] border border-[#DCE7F1] dark:border-[#1E3A52] p-4">
+                <div className="rounded-xl bg-[#FAF8FF] dark:bg-[#100722] border border-[#E9DDFB] dark:border-[#331D5E] p-4">
                   <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8] mb-2.5">
                     Step-by-Step Breakdown
                   </h3>
-                  <ul className="space-y-1.5 text-sm text-[#102A43] dark:text-slate-200">
+                  <ul className="space-y-1.5 text-sm text-[#17113A] dark:text-slate-200">
                     {tool.example.steps.map((step) => (
                       <li key={step} className="tabular-nums">• {step}</li>
                     ))}
@@ -224,7 +224,7 @@ export const ToolDetailPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex items-start gap-2.5 rounded-xl bg-[#16A34A]/10 dark:bg-[#16A34A]/20 border border-[#16A34A]/30 px-4 py-3 text-sm font-semibold text-[#102A43] dark:text-white">
+              <div className="flex items-start gap-2.5 rounded-xl bg-[#16A34A]/10 dark:bg-[#16A34A]/20 border border-[#16A34A]/30 px-4 py-3 text-sm font-semibold text-[#17113A] dark:text-white">
                 <CheckCircle2 className="w-5 h-5 text-[#16A34A] dark:text-[#4ADE80] shrink-0 mt-0.5" />
                 <span>{tool.example.result}</span>
               </div>
@@ -235,8 +235,8 @@ export const ToolDetailPage: React.FC = () => {
 
             {/* Assumptions & Limitations */}
             {tool.limitations.length > 0 && (
-              <section className="bg-white dark:bg-[#0F2133] rounded-2xl border border-[#DCE7F1] dark:border-[#1E3A52] p-6 sm:p-8 shadow-sm space-y-3">
-                <h2 className="font-display text-xl font-bold text-[#102A43] dark:text-white flex items-center gap-2">
+              <section className="bg-white dark:bg-[#1A0E33] rounded-2xl border border-[#E9DDFB] dark:border-[#331D5E] p-6 sm:p-8 shadow-sm space-y-3">
+                <h2 className="font-display text-xl font-bold text-[#17113A] dark:text-white flex items-center gap-2">
                   <AlertCircle className="w-5 h-5 text-[#F97316]" />
                   <span>Assumptions &amp; Limitations</span>
                 </h2>
@@ -252,13 +252,13 @@ export const ToolDetailPage: React.FC = () => {
             <FaqAccordion faqs={tool.faqs} heading={`${tool.name} – FAQs`} />
 
             {/* Disclaimer & Info Site Note */}
-            <div className="flex items-start gap-3 rounded-2xl bg-white dark:bg-[#0F2133] border border-[#DCE7F1] dark:border-[#1E3A52] p-5 text-xs sm:text-sm text-[#64748B] dark:text-[#94A3B8]">
+            <div className="flex items-start gap-3 rounded-2xl bg-white dark:bg-[#1A0E33] border border-[#E9DDFB] dark:border-[#331D5E] p-5 text-xs sm:text-sm text-[#64748B] dark:text-[#94A3B8]">
               <Info className="w-5 h-5 text-[#F97316] shrink-0 mt-0.5" />
               <p>
                 Calculations on {SITE_CONFIG.name} are provided strictly for planning and estimation
                 using your entered figures. Final carrier pricing, customs duties, taxes, and transit
                 schedules depend on your carrier and destination rules.{' '}
-                <Link to="/disclaimer" className="underline text-[#075985] dark:text-[#38BDF8]">
+                <Link to="/disclaimer" className="underline text-[#5B21B6] dark:text-[#C4B5FD]">
                   Read disclaimer
                 </Link>
                 . Looking for long-form tutorials or shipping guides? Those are published separately
@@ -268,7 +268,7 @@ export const ToolDetailPage: React.FC = () => {
 
             {/* Related Shipping Tools */}
             <section className="pt-2">
-              <h2 className="font-display text-2xl font-bold text-[#102A43] dark:text-white mb-5">
+              <h2 className="font-display text-2xl font-bold text-[#17113A] dark:text-white mb-5">
                 Related Shipping Tools
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

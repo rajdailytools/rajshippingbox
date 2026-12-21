@@ -4,11 +4,11 @@ export const SITE_CONFIG = {
   infoSiteUrl: 'https://rajshippingbox.info',
   parentNetwork: 'RajToolBox Network',
   founder: 'Raj Singh Sengar',
-  tagline: 'Ship Smarter. Deliver Faster.',
+  tagline: 'Ship Smarter. Calculate Better.',
   email: 'rajshippingbox@gmail.com',
-  heading: 'Free Shipping & Logistics Tools',
+  heading: 'Shipping & Logistics Tools Platform',
   description:
-    'Calculate shipping costs, courier charges, freight rates, dimensional weight, CBM volume, container capacity, customs estimates, and delivery timelines across 10 countries.',
+    'Calculate shipping costs, freight charges, package weight, delivery estimates, import-export expenses and logistics costs with easy-to-use online tools.',
   images: {
     heroPort: '/src/assets/images/hero_cargo_port_1796893731232.jpg',
     airFreight: '/src/assets/images/air_freight_cargo_1796893831274.jpg',
@@ -24,11 +24,18 @@ export interface NavItem {
 
 export const MAIN_NAV: NavItem[] = [
   { label: 'Home', to: '/' },
-  { label: 'Shipping Tools', to: '/shipping-tools' },
-  { label: 'Freight Tools', to: '/freight-tools' },
-  { label: 'Weight Tools', to: '/weight-calculators' },
+  { label: 'Tools', to: '/shipping-tools' },
+  { label: 'Categories', to: '/categories' },
   { label: 'Countries', to: '/#explore-countries' },
-  { label: 'About', to: '/about' },
+  { label: 'Saved', to: '/saved' },
+];
+
+export const QUICK_STRIP_NAV: { label: string; to: string; iconKey: string }[] = [
+  { label: 'Shipping Tools', to: '/category/shipping-cost-calculators', iconKey: 'package' },
+  { label: 'Freight Calculators', to: '/category/freight-calculators', iconKey: 'truck' },
+  { label: 'Import / Export', to: '/category/import-export-tools', iconKey: 'exchange' },
+  { label: 'Logistics Tools', to: '/category/logistics-supply-chain-tools', iconKey: 'layers' },
+  { label: 'More Tools', to: '/categories', iconKey: 'grid' },
 ];
 
 export type ToolCategoryId =
@@ -51,41 +58,41 @@ export const TOOL_CATEGORIES: ToolCategoryMeta[] = [
     id: 'shipping-tools',
     label: 'Shipping & Cost Tools',
     shortLabel: 'SHIPPING',
-    route: '/shipping-tools',
+    route: '/category/shipping-cost-calculators',
     description:
-      'Estimate domestic, international, express, courier, and shipping insurance costs plus compare carrier quotes and margins.',
+      'Estimate domestic, international, express, courier, per-unit, and shipping insurance costs plus compare carrier quotes.',
   },
   {
     id: 'freight-tools',
     label: 'Freight & Container Tools',
     shortLabel: 'FREIGHT',
-    route: '/freight-tools',
+    route: '/category/freight-calculators',
     description:
-      'Calculate ocean and air freight charges, container loading counts, pallet load capacity, and cubic metre (CBM) volume.',
+      'Calculate ocean, air, and road freight charges, container loading and utilization, pallet capacity, and CBM volume.',
   },
   {
     id: 'weight-calculators',
     label: 'Weight & Volume Calculators',
     shortLabel: 'WEIGHT',
-    route: '/weight-calculators',
+    route: '/category/package-volumetric-weight-tools',
     description:
       'Compute volumetric and dimensional weight, compare chargeable weight, size cartons, and convert weight & dimension units.',
   },
   {
     id: 'customs-duty',
-    label: 'Customs & International',
+    label: 'Customs & Import-Export',
     shortLabel: 'CUSTOMS',
-    route: '/shipping-tools?category=customs-duty',
+    route: '/category/import-export-tools',
     description:
-      'Estimate customs duty, import VAT/GST, landed cost, user-entered currency conversions, and Incoterms responsibilities.',
+      'Estimate export costs, customs duty, import VAT/GST, landed cost, currency conversions, and Incoterms responsibilities.',
   },
   {
     id: 'planning-labels',
-    label: 'Delivery, Warehouse & Labels',
+    label: 'Logistics, Warehouse & Labels',
     shortLabel: 'LOGISTICS',
-    route: '/shipping-tools?category=planning-labels',
+    route: '/category/logistics-supply-chain-tools',
     description:
-      'Plan delivery dates, route distances, fuel/km costs, warehouse storage, inventory holding, checklists, labels, and tracking.',
+      'Plan delivery dates, route distances, trucking costs, warehouse space, inventory turnover, checklists, labels, and tracking.',
   },
 ];
 

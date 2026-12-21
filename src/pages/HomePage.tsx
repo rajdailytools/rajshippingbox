@@ -1,478 +1,680 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
+  ArrowLeftRight,
   ArrowRight,
-  Globe2,
+  Calculator,
+  Container,
+  Globe,
+  Headphones,
   Layers,
   Search,
   ShieldCheck,
-  Smartphone,
+  SlidersHorizontal,
   Sparkles,
+  Star,
+  Truck,
+  Users,
   X,
   Zap,
 } from 'lucide-react';
-import { SITE_CONFIG, TOOL_CATEGORIES } from '../data/siteConfig';
-import { FEATURED_TOOLS, PUBLISHED_TOOLS, RECENT_TOOLS } from '../data/tools';
-import { getSearchSuggestions } from '../utils/toolFilter';
+import { MAIN_CATEGORIES } from '../data/categories';
+import { COUNTRIES } from '../data/countries';
+import {
+  FEATURED_TOOLS,
+  PUBLISHED_TOOLS,
+  RECENT_TOOLS,
+  getCategoryToolCount,
+} from '../data/tools';
+import { DEFAULT_FILTER_STATE, filterAndSortTools } from '../utils/toolFilter';
+import { HeroIllustration } from '../components/HeroIllustration';
+import { CircularCategoryCarousel } from '../components/CircularCategoryCarousel';
+import { CircularToolCard } from '../components/CircularToolCard';
+import { ToolOrb3D } from '../components/CircularBadge3D';
 import { CountryGrid } from '../components/CountryGrid';
 import { ToolExplorer } from '../components/ToolExplorer';
-import { ToolCard } from '../components/ToolCard';
 import { FaqAccordion } from '../components/FaqAccordion';
-import { ResilientImage } from '../components/ResilientImage';
-import { SeoHead } from '../components/SeoHead';
-import { ResponsiveAdSlot } from '../components/ads/ResponsiveAdSlot';
 import { AdsterraNativeBanner } from '../components/ads/AdsterraNativeBanner';
 import { useBookmarks } from '../hooks/useBookmarks';
 import { useCountryPreference } from '../hooks/useCountryPreference';
+import { usePageMeta } from '../hooks/usePageMeta';
+
+const SHORTCUT_CARDS = [
+  {
+    title: 'Shipping Calculators',
+    to: '/category/shipping-cost-calculators',
+    icon: Calculator,
+    gradient: 'linear-gradient(135deg, #6366F1 0%, #9333EA 100%)',
+    shadow: 'rgba(124, 58, 237, 0.36)',
+  },
+  {
+    title: 'Freight Calculators',
+    to: '/category/freight-calculators',
+    icon: Truck,
+    gradient: 'linear-gradient(135deg, #FDBA74 0%, #FF7A18 48%, #EA580C 100%)',
+    shadow: 'rgba(234, 88, 12, 0.38)',
+  },
+  {
+    title: 'Import & Export Tools',
+    to: '/category/import-export-tools',
+    icon: ArrowLeftRight,
+    gradient: 'linear-gradient(135deg, #A855F7 0%, #5B21B6 100%)',
+    shadow: 'rgba(91, 33, 182, 0.38)',
+  },
+  {
+    title: 'Cargo & Container Tools',
+    to: '/category/cargo-container-tools',
+    icon: Container,
+    gradient: 'linear-gradient(135deg, #10B981 0%, #047857 100%)',
+    shadow: 'rgba(4, 120, 87, 0.34)',
+  },
+];
+
+const TRUST_STRIP = [
+  {
+    icon: ShieldCheck,
+    color: 'text-[#5B21B6] dark:text-[#A78BFA]',
+    bg: 'bg-[#EDE9FE] dark:bg-[#2F185E]',
+    line1: `${PUBLISHED_TOOLS.length} Free`,
+    line2: 'Shipping Tools',
+  },
+  {
+    icon: Zap,
+    color: 'text-[#F59E0B] dark:text-[#FBBF24]',
+    bg: 'bg-[#FEF3C7] dark:bg-[#3A2708]',
+    line1: 'Accurate &',
+    line2: 'Easy to Use',
+  },
+  {
+    icon: Layers,
+    color: 'text-[#7C3AED] dark:text-[#C4B5FD]',
+    bg: 'bg-[#F3E8FF] dark:bg-[#2C1655]',
+    line1: 'For Businesses',
+    line2: '& Individuals',
+  },
+  {
+    icon: Users,
+    color: 'text-[#EA580C] dark:text-[#FB923C]',
+    bg: 'bg-[#FFEDD5] dark:bg-[#3B1D0B]',
+    line1: 'Global',
+    line2: '10-Country Support',
+  },
+  {
+    icon: Headphones,
+    color: 'text-[#4F46E5] dark:text-[#818CF8]',
+    bg: 'bg-[#E0E7FF] dark:bg-[#1E1B4B]',
+    line1: '100% Browser',
+    line2: 'Private & Fast',
+  },
+];
 
 const HOME_FAQS = [
   {
-    question: 'Are all RajShippingBox shipping and logistics tools free?',
-    answer: `Yes. All ${PUBLISHED_TOOLS.length} shipping, courier, freight, weight, container, pallet, customs, warehouse, and planning tools on RajShippingBox are 100% free and run directly in your browser without registration.`,
+    question: 'Are all shipping, freight, and customs calculators on RajShippingBox free?',
+    answer:
+      'Yes. All 46 tools across 15 categories are 100% free to use directly in your browser with no account signup, no paywalls, and no hidden subscriptions.',
   },
   {
-    question: 'Which countries are supported on RajShippingBox.online?',
+    question: 'Do these tools fetch live courier rates or customs tariff APIs?',
     answer:
-      'All 32 calculators work internationally with dedicated localized country pages for 10 major markets: India, United States, United Kingdom, Canada, Australia, Germany, France, United Arab Emirates, Singapore, and Japan—each with tailored currency and unit cues.',
+      'No. Courier contracts, spot container rates, and HS tariff codes vary by lane and account. Every calculator lets you enter your own quoted rate, divisor, currency, and duty percentage for transparent, accurate cost modeling.',
   },
   {
-    question: 'Do the calculators pull live courier rates, customs duties, or FX rates?',
+    question: 'How does the 15-category circular shipping platform help me find tools faster?',
     answer:
-      'No. To keep results transparent and accurate, calculators never invent live shipping tariffs, exchange rates, or customs rulings. You enter your quoted rates, duties, or bank FX rates and see exact formula breakdowns.',
+      'You can swipe or browse all 15 specialized categories — from Shipping Cost and Air/Sea/Road Freight to Customs, Warehouse, and Business Profit — directly from the homepage carousel, the Categories directory, or inside the global search bar.',
   },
   {
-    question: 'Where can I find detailed shipping tutorials or logistics guides?',
+    question: 'Where can I read detailed shipping guides and logistics tutorials?',
     answer:
-      'RajShippingBox.online is strictly a tools-only utility platform built for speed and calculation workflows. Educational shipping guides and tutorials are published separately on RajShippingBox.info.',
+      'RajShippingBox.online is strictly a tools-only platform focused on interactive calculators and utilities. In-depth logistics guides and tutorials are published separately on RajShippingBox.info.',
   },
 ];
 
 export const HomePage: React.FC = () => {
-  const [heroQuery, setHeroQuery] = useState('');
-  const { bookmarks, toggleBookmark, isBookmarked } = useBookmarks();
+  const navigate = useNavigate();
+  const { bookmarks, toggleBookmark } = useBookmarks();
   const { preferredCountry, setPreferredCountry, remember, setRemember } =
     useCountryPreference();
-  const navigate = useNavigate();
 
-  const quickMatches = useMemo(
-    () => getSearchSuggestions(PUBLISHED_TOOLS, heroQuery, 6),
-    [heroQuery],
-  );
+  const [heroSearch, setHeroSearch] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
+  const blurTimer = useRef<number | null>(null);
 
-  const handleHeroSearch = (e: React.FormEvent) => {
+  usePageMeta({
+    title: 'RajShippingBox – Shipping & Logistics Tools Platform (46 Free Calculators)',
+    description:
+      'Ship Smarter. Calculate Better. Free international shipping cost, freight, volumetric weight, CBM, container loading, customs duty, warehouse, and logistics calculators across 15 categories and 10 countries.',
+    canonicalPath: '/',
+  });
+
+  const q = heroSearch.trim().toLowerCase();
+
+  const quickMatches = useMemo(() => {
+    if (!q) return { tools: [], categories: [], countries: [] };
+    return {
+      tools: filterAndSortTools(PUBLISHED_TOOLS, {
+        ...DEFAULT_FILTER_STATE,
+        query: q,
+      }).slice(0, 5),
+      categories: MAIN_CATEGORIES.filter(
+        (c) =>
+          c.name.toLowerCase().includes(q) ||
+          c.shortName.toLowerCase().includes(q) ||
+          c.description.toLowerCase().includes(q),
+      ).slice(0, 3),
+      countries: COUNTRIES.filter(
+        (c) =>
+          c.name.toLowerCase().includes(q) ||
+          c.shortName.toLowerCase().includes(q) ||
+          c.currency.toLowerCase().includes(q),
+      ).slice(0, 2),
+    };
+  }, [q]);
+
+  const handleHeroSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (quickMatches.length === 1) {
-      navigate(`/tools/${quickMatches[0].slug}`);
+    if (quickMatches.tools.length > 0) {
+      navigate(`/tools/${quickMatches.tools[0].slug}`);
       return;
     }
-    const target = document.getElementById('all-shipping-tools');
-    if (target) target.scrollIntoView({ behavior: 'smooth' });
+    if (quickMatches.categories.length > 0) {
+      navigate(`/category/${quickMatches.categories[0].slug}`);
+      return;
+    }
+    document.getElementById('all-shipping-tools')?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const featuredStripTools = useMemo(
+    () =>
+      FEATURED_TOOLS.length >= 4
+        ? FEATURED_TOOLS.slice(0, 8)
+        : PUBLISHED_TOOLS.slice(0, 8),
+    [],
+  );
+
   return (
-    <>
-      <SeoHead
-        title="RajShippingBox – Free Shipping & Logistics Tools (32 Calculators · 10 Countries)"
-        description={SITE_CONFIG.description}
-        path="/"
-        jsonLd={[
-          {
-            '@context': 'https://schema.org',
-            '@type': 'WebSite',
-            name: SITE_CONFIG.name,
-            url: `${SITE_CONFIG.domain}/`,
-            description: SITE_CONFIG.description,
-            publisher: {
-              '@type': 'Organization',
-              name: SITE_CONFIG.parentNetwork,
-              founder: { '@type': 'Person', name: SITE_CONFIG.founder },
-            },
-          },
-          {
-            '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            mainEntity: HOME_FAQS.map((f) => ({
-              '@type': 'Question',
-              name: f.question,
-              acceptedAnswer: { '@type': 'Answer', text: f.answer },
-            })),
-          },
-        ]}
-      />
+    <div className="space-y-5 sm:space-y-8 pb-6 sm:pb-8">
+      {/* 1. Wide Responsive Hero Matching Reference Composition */}
+      <section className="relative overflow-hidden border-b border-[#E9DDFB] dark:border-[#331D5E] bg-gradient-to-br from-[#F7F3FF] via-white to-[#FFF3E8] dark:from-[#160B2F] dark:via-[#120826] dark:to-[#221138]">
+        {/* Decorative ambient glow blobs */}
+        <div
+          className="pointer-events-none absolute -left-24 -top-20 h-72 w-72 rounded-full opacity-45 blur-3xl"
+          style={{ background: 'radial-gradient(circle, #C4B5FD 0%, transparent 72%)' }}
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute bottom-0 left-1/3 h-48 w-96 rounded-full opacity-35 blur-3xl"
+          style={{ background: 'radial-gradient(circle, #FDBA74 0%, transparent 70%)' }}
+          aria-hidden="true"
+        />
 
-      {/* HERO SECTION — Exact RajToolBox centered architecture + Ocean Blue / Orange palette */}
-      <section className="bg-white dark:bg-[#0F2133] border-b border-[#DCE7F1] dark:border-[#1E3A52]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16">
-          <div className="max-w-3xl mx-auto text-center">
-            <p className="text-xs sm:text-sm font-bold tracking-[0.14em] uppercase text-[#0284C7] dark:text-[#38BDF8] mb-4">
-              {PUBLISHED_TOOLS.length} FREE TOOLS · 10 COUNTRIES · 100% IN-BROWSER
-            </p>
-
-            <h1 className="font-display font-extrabold tracking-tight text-[clamp(2.15rem,4.6vw,3.6rem)] leading-[1.12] text-[#102A43] dark:text-white text-balance mb-5">
-              Free Shipping &amp;{' '}
-              <span className="bg-gradient-to-r from-[#075985] via-[#0284C7] to-[#F97316] bg-clip-text text-transparent">
-                Logistics Tools
-              </span>
-            </h1>
-
-            <p className="text-base sm:text-lg text-[#64748B] dark:text-[#94A3B8] leading-relaxed max-w-2xl mx-auto mb-8">
-              {SITE_CONFIG.description}
-            </p>
-
-            {/* Centered Pill Global Search Bar */}
-            <div className="relative max-w-2xl mx-auto mb-7">
-              <form
-                onSubmit={handleHeroSearch}
-                className="flex items-center bg-white dark:bg-[#0B1726] border border-[#DCE7F1] dark:border-[#1E3A52] rounded-full shadow-md focus-within:ring-2 focus-within:ring-[#0284C7] p-1.5 pl-4 transition-shadow"
+        <div className="relative max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-4 pb-2 sm:pt-6 sm:pb-4 lg:py-7">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-3 sm:gap-5 lg:gap-4">
+            {/* Left Copy Column */}
+            <div className="lg:col-span-5 space-y-3 sm:space-y-4 z-10 text-left">
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10.5px] sm:text-[11px] font-extrabold uppercase tracking-wider text-white shadow-[0_6px_14px_-4px_rgba(255,122,24,0.5)]"
+                style={{ background: 'linear-gradient(90deg, #FF9E3D 0%, #EA580C 100%)' }}
               >
-                <Search className="w-5 h-5 text-[#0284C7] dark:text-[#38BDF8] shrink-0 mr-2.5" />
-                <input
-                  type="search"
-                  value={heroQuery}
-                  onChange={(e) => setHeroQuery(e.target.value)}
-                  placeholder="Search shipping calculators, courier tools, freight and delivery utilities..."
-                  aria-label="Search shipping calculators, courier tools, freight and delivery utilities"
-                  className="w-full bg-transparent text-sm sm:text-base text-[#102A43] dark:text-white placeholder:text-[#64748B] focus:outline-none"
-                />
-                {heroQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setHeroQuery('')}
-                    aria-label="Clear hero search"
-                    className="p-2 text-[#64748B] hover:text-[#102A43] dark:hover:text-white cursor-pointer"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                )}
-                <button
-                  type="submit"
-                  className="px-5 sm:px-6 py-2.5 rounded-full bg-[#075985] hover:bg-[#0C4A6E] text-white font-display font-semibold text-sm transition-colors shrink-0 cursor-pointer"
-                >
-                  Search
-                </button>
-              </form>
+                <Sparkles className="w-3.5 h-3.5" />
+                All-in-One · {PUBLISHED_TOOLS.length} Free Tools
+              </span>
 
-              {heroQuery.trim().length > 0 && (
-                <div className="absolute left-0 right-0 mt-2 bg-white dark:bg-[#0F2133] border border-[#DCE7F1] dark:border-[#1E3A52] rounded-2xl shadow-xl z-20 text-left overflow-hidden">
-                  {quickMatches.length === 0 ? (
-                    <div className="px-4 py-3.5 text-sm text-[#64748B] dark:text-[#94A3B8]">
-                      No matching shipping tools found for "{heroQuery.trim()}".
+              <h1 className="font-display text-[26px] min-[375px]:text-[29px] sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.08] text-[#2E1065] dark:text-white">
+                Shipping &amp; Logistics Tools{' '}
+                <span className="bg-gradient-to-r from-[#FF7A18] to-[#EA580C] bg-clip-text text-transparent">
+                  Platform
+                </span>
+              </h1>
+
+              <p className="text-[13px] sm:text-[15px] leading-relaxed text-[#475569] dark:text-purple-100/80 max-w-md">
+                Calculate shipping costs, sea &amp; air freight, import-export expenses, cargo
+                containers, volumetric weight, delivery time, and business profit across{' '}
+                <strong className="text-[#5B21B6] dark:text-[#FDBA74]">15 categories</strong> and{' '}
+                <strong className="text-[#5B21B6] dark:text-[#FDBA74]">10 countries</strong>.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-0.5">
+                <a
+                  href="#all-shipping-tools"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full px-4.5 min-[375px]:px-5 sm:px-6 py-2.5 sm:py-3 text-[13px] sm:text-sm font-extrabold text-white shadow-[0_10px_22px_-6px_rgba(234,88,12,0.58)] transition-all hover:scale-[1.02] hover:shadow-[0_14px_26px_-6px_rgba(234,88,12,0.68)] whitespace-nowrap"
+                  style={{
+                    background: 'linear-gradient(135deg, #FFA23E 0%, #FF7A18 48%, #EA580C 100%)',
+                  }}
+                >
+                  <span>Explore Shipping Tools</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </a>
+                <Link
+                  to="/categories"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#DDD6FE] bg-white/90 px-4 sm:px-5 py-2.5 sm:py-3 text-[13px] sm:text-sm font-bold text-[#4C1D95] transition-colors hover:bg-[#EDE9FE] dark:border-[#3D2470] dark:bg-[#1E103B] dark:text-purple-200 dark:hover:bg-[#2B1756] whitespace-nowrap"
+                >
+                  15 Categories
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Layered 3D Shipping Scene */}
+            <div className="lg:col-span-7 w-full">
+              <HeroIllustration />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-7 sm:space-y-9">
+        {/* 2. Four Gradient Category Shortcut Cards */}
+        <section
+          aria-label="Quick tool category shortcuts"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4"
+        >
+          {SHORTCUT_CARDS.map((card) => {
+            const Icon = card.icon;
+            return (
+              <Link
+                key={card.to}
+                to={card.to}
+                className="group relative flex items-center gap-2.5 sm:gap-3 overflow-hidden rounded-2xl border border-white/40 px-3 py-3 sm:px-5 sm:py-4 text-white transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.01] min-w-0"
+                style={{
+                  background: card.gradient,
+                  boxShadow: `0 10px 22px -8px ${card.shadow}, inset 0 2px 6px rgba(255,255,255,0.32)`,
+                }}
+              >
+                <span className="flex h-9 w-9 min-[375px]:h-10 min-[375px]:w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-white/22 backdrop-blur-xs shadow-inner transition-transform group-hover:scale-105">
+                  <Icon className="h-5 w-5 sm:h-6 sm:w-6 text-white" strokeWidth={2.2} />
+                </span>
+                <span className="font-display text-[12px] min-[375px]:text-[13px] sm:text-[15px] font-extrabold leading-tight drop-shadow-xs">
+                  {card.title}
+                </span>
+              </Link>
+            );
+          })}
+        </section>
+
+        {/* 3. Prominent Search Bar + Purple Filter Button */}
+        <section aria-label="Search shipping tools, calculators or categories" className="relative">
+          <form
+            onSubmit={handleHeroSearchSubmit}
+            className="flex items-center gap-2.5 sm:gap-3"
+          >
+            <div className="relative flex-1">
+              <Search className="w-5 h-5 text-[#17113A]/70 dark:text-purple-200/80 absolute left-4 sm:left-5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="search"
+                value={heroSearch}
+                onFocus={() => {
+                  if (blurTimer.current) window.clearTimeout(blurTimer.current);
+                  setSearchOpen(true);
+                }}
+                onBlur={() => {
+                  blurTimer.current = window.setTimeout(() => setSearchOpen(false), 180);
+                }}
+                onChange={(e) => setHeroSearch(e.target.value)}
+                placeholder="Search shipping tools, calculators or categories..."
+                aria-label="Search shipping tools, calculators or categories"
+                className="w-full rounded-full border border-[#E9DDFB] dark:border-[#331D5E] bg-white dark:bg-[#1A0E33] pl-11 sm:pl-13 pr-10 py-3.5 sm:py-4 text-sm sm:text-[15px] font-medium text-[#17113A] dark:text-white placeholder:text-[#64748B] shadow-[0_10px_28px_-12px_rgba(91,33,182,0.2)] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+              />
+              {heroSearch && (
+                <button
+                  type="button"
+                  onClick={() => setHeroSearch('')}
+                  aria-label="Clear search"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 p-1 rounded-full text-[#64748B] hover:text-[#17113A] dark:hover:text-white cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+
+              {/* Autocomplete Dropdown */}
+              {searchOpen && q.length > 0 && (
+                <div className="absolute left-0 right-0 mt-2 z-30 rounded-3xl border border-[#E9DDFB] dark:border-[#331D5E] bg-white dark:bg-[#1A0E33] shadow-2xl overflow-hidden divide-y divide-[#EDE9FE] dark:divide-[#2E1958]">
+                  {quickMatches.categories.length > 0 && (
+                    <div className="p-2">
+                      <p className="px-3 py-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#5B21B6] dark:text-[#A78BFA]">
+                        Categories
+                      </p>
+                      {quickMatches.categories.map((cat) => (
+                        <Link
+                          key={cat.slug}
+                          to={`/category/${cat.slug}`}
+                          className="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-[#FAF8FF] dark:hover:bg-[#251348]"
+                        >
+                          <span className="font-display text-sm font-bold text-[#17113A] dark:text-white">
+                            {cat.name}
+                          </span>
+                          <span className="text-xs font-semibold text-[#5B21B6] dark:text-[#FDBA74]">
+                            {getCategoryToolCount(cat.slug)} tools
+                          </span>
+                        </Link>
+                      ))}
                     </div>
-                  ) : (
-                    quickMatches.map((tool) => (
-                      <Link
-                        key={tool.slug}
-                        to={`/tools/${tool.slug}`}
-                        className="flex items-center justify-between px-4 py-3 hover:bg-[#F1F7FC] dark:hover:bg-[#162D45] border-b last:border-b-0 border-[#DCE7F1]/70 dark:border-[#1E3A52] transition-colors"
-                      >
-                        <div className="min-w-0 pr-3">
-                          <div className="font-display font-semibold text-sm text-[#102A43] dark:text-white truncate">
-                            {tool.name}
-                          </div>
-                          <div className="text-xs text-[#64748B] dark:text-[#94A3B8] truncate">
-                            {tool.toolType} · {tool.filterCategories[0]}
-                          </div>
-                        </div>
-                        <ArrowRight className="w-4 h-4 text-[#0284C7] shrink-0" />
-                      </Link>
-                    ))
                   )}
+
+                  {quickMatches.tools.length > 0 && (
+                    <div className="p-2">
+                      <p className="px-3 py-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#5B21B6] dark:text-[#A78BFA]">
+                        Matching Tools
+                      </p>
+                      {quickMatches.tools.map((tool) => (
+                        <Link
+                          key={tool.slug}
+                          to={`/tools/${tool.slug}`}
+                          className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#FAF8FF] dark:hover:bg-[#251348]"
+                        >
+                          <ToolOrb3D icon={tool.icon} seedKey={tool.slug} size="xs" />
+                          <div className="min-w-0 flex-1">
+                            <div className="font-display text-sm font-bold text-[#17113A] dark:text-white truncate">
+                              {tool.name}
+                            </div>
+                            <div className="text-[11px] text-[#64748B] dark:text-purple-200/70 truncate">
+                              {tool.description}
+                            </div>
+                          </div>
+                          <ArrowRight className="w-4 h-4 text-[#FF7A18] shrink-0" />
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+
+                  {quickMatches.countries.length > 0 && (
+                    <div className="p-2">
+                      <p className="px-3 py-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#5B21B6] dark:text-[#A78BFA]">
+                        Countries
+                      </p>
+                      {quickMatches.countries.map((c) => (
+                        <Link
+                          key={c.slug}
+                          to={`/country/${c.slug}/`}
+                          className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-[#FAF8FF] dark:hover:bg-[#251348]"
+                        >
+                          <span className="text-lg">{c.flag}</span>
+                          <span className="font-display text-sm font-bold text-[#17113A] dark:text-white">
+                            {c.name} Shipping Tools
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+
+                  {quickMatches.tools.length === 0 &&
+                    quickMatches.categories.length === 0 &&
+                    quickMatches.countries.length === 0 && (
+                      <div className="p-4 text-center text-xs text-[#64748B] dark:text-purple-200/75">
+                        No matches found for "{heroSearch.trim()}". Try sea freight, CBM, duty, or air cargo.
+                      </div>
+                    )}
                 </div>
               )}
             </div>
 
-            {/* Primary & Secondary CTAs */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-10">
-              <a
-                href="#all-shipping-tools"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-[#075985] hover:bg-[#0C4A6E] text-white font-display font-semibold text-sm sm:text-base shadow-md shadow-[#075985]/20 transition-all whitespace-nowrap"
-              >
-                <span>Explore All {PUBLISHED_TOOLS.length} Tools</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <a
-                href="#explore-countries"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-white dark:bg-[#0B1726] border border-[#DCE7F1] dark:border-[#1E3A52] hover:border-[#F97316] text-[#102A43] dark:text-white font-display font-semibold text-sm sm:text-base transition-colors whitespace-nowrap"
-              >
-                <Globe2 className="w-4 h-4 text-[#F97316]" />
-                <span>Browse 10 Countries</span>
-              </a>
-            </div>
-          </div>
+            <button
+              type="button"
+              onClick={() =>
+                document
+                  .getElementById('all-shipping-tools')
+                  ?.scrollIntoView({ behavior: 'smooth' })
+              }
+              aria-label="Jump to advanced filters"
+              title="Open advanced filters"
+              className="flex h-12 w-12 sm:h-[54px] sm:w-[58px] shrink-0 items-center justify-center rounded-2xl text-white shadow-[0_8px_18px_-6px_rgba(91,33,182,0.5)] transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+              style={{ background: 'linear-gradient(135deg, #7C3AED 0%, #3B0764 100%)' }}
+            >
+              <SlidersHorizontal className="w-5 h-5" strokeWidth={2.3} />
+            </button>
+          </form>
+        </section>
 
-          {/* 4-Item Trust Strip */}
-          <div className="max-w-3xl mx-auto pt-7 pb-9 border-t border-[#DCE7F1] dark:border-[#1E3A52] grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
-            <div className="flex items-center justify-center sm:justify-start gap-2.5 text-sm font-medium text-[#102A43] dark:text-slate-200">
-              <ShieldCheck className="w-5 h-5 text-[#16A34A] shrink-0" />
-              <span>100% In-Browser</span>
-            </div>
-            <div className="flex items-center justify-center sm:justify-start gap-2.5 text-sm font-medium text-[#102A43] dark:text-slate-200">
-              <Zap className="w-5 h-5 text-[#F97316] shrink-0" />
-              <span>Zero Login Needed</span>
-            </div>
-            <div className="flex items-center justify-center sm:justify-start gap-2.5 text-sm font-medium text-[#102A43] dark:text-slate-200">
-              <Smartphone className="w-5 h-5 text-[#0284C7] dark:text-[#38BDF8] shrink-0" />
-              <span>Mobile Optimized</span>
-            </div>
-            <div className="flex items-center justify-center sm:justify-start gap-2.5 text-sm font-medium text-[#102A43] dark:text-slate-200">
-              <Layers className="w-5 h-5 text-[#075985] dark:text-[#38BDF8] shrink-0" />
-              <span>{PUBLISHED_TOOLS.length} Free Tools</span>
-            </div>
-          </div>
+        {/* 4. Circular 3D Auto-Scrolling Carousel Showing ALL 15 Categories */}
+        <CircularCategoryCarousel />
 
-          {/* Responsive Hero Cargo Ship Visual Showcase */}
-          <div className="max-w-5xl mx-auto">
-            <div className="relative rounded-2xl overflow-hidden border border-[#DCE7F1] dark:border-[#1E3A52] shadow-md aspect-[16/9] sm:aspect-[21/9]">
-              <ResilientImage
-                src={SITE_CONFIG.images.heroPort}
-                alt="Modern cargo ship carrying stacked intermodal shipping containers at an international port with gantry cranes"
-                fallbackTitle="Global Freight & Container Port Operations"
-                priority
-                className="w-full h-full object-cover object-center"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B1726]/85 via-[#0B1726]/20 to-transparent flex items-end p-5 sm:p-7">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between w-full gap-3">
-                  <div>
-                    <p className="text-xs font-semibold tracking-wider uppercase text-[#FBBF24] mb-1">
-                      RajShippingBox · {SITE_CONFIG.tagline}
-                    </p>
-                    <p className="font-display text-lg sm:text-2xl font-bold text-white leading-snug">
-                      International Calculators for Couriers, Freight Planners &amp; E-Commerce Teams
-                    </p>
-                  </div>
+        {/* 5. Explore Shipping Tools by Country (10 Compact Flag Tiles) */}
+        <CountryGrid
+          compact
+          selectedCountry={preferredCountry}
+          onSelectCountry={setPreferredCountry}
+          rememberCountry={remember}
+          onToggleRemember={setRemember}
+          navigateOnClick
+        />
+
+        {/* 6. Two Rich Gradient Promo Banners */}
+        <section
+          aria-label="Featured calculators highlight"
+          className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"
+        >
+          {/* Purple Promo Banner */}
+          <div
+            className="relative overflow-hidden rounded-3xl p-6 sm:p-7 text-white shadow-[0_14px_30px_-12px_rgba(91,33,182,0.45)]"
+            style={{
+              background: 'linear-gradient(125deg, #6D28D9 0%, #4C1D95 55%, #3B0764 100%)',
+            }}
+          >
+            <div
+              className="pointer-events-none absolute -right-10 -bottom-10 h-44 w-44 rounded-full bg-white/15 blur-2xl"
+              aria-hidden="true"
+            />
+            <div className="relative z-10 flex items-center justify-between gap-4">
+              <div className="space-y-2.5 max-w-[260px]">
+                <h3 className="font-display text-xl sm:text-2xl font-extrabold leading-tight">
+                  Calculate Shipping &amp; Freight Cost
+                </h3>
+                <p className="text-xs sm:text-sm text-purple-100/90 leading-relaxed">
+                  Estimate parcel, cargo, container, sea, air &amp; road delivery costs with ease.
+                </p>
+                <div className="pt-1.5">
                   <Link
                     to="/tools/shipping-cost-calculator"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white font-display font-bold text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-xs sm:text-sm font-extrabold text-[#3B0764] shadow-md transition-transform hover:scale-105"
                   >
-                    <span>Calculate Shipping Cost</span>
-                    <ArrowRight className="w-4 h-4" />
+                    Start Calculating
+                    <ArrowRight className="w-4 h-4 text-[#FF7A18]" />
                   </Link>
                 </div>
               </div>
+
+              {/* Miniature 3D Ship Graphic */}
+              <svg viewBox="0 0 140 110" className="hidden sm:block h-28 w-36 shrink-0 drop-shadow-lg" aria-hidden="true">
+                <rect x="24" y="34" width="26" height="18" rx="2" fill="#FF7A18" />
+                <rect x="52" y="34" width="26" height="18" rx="2" fill="#FDE047" />
+                <rect x="80" y="34" width="26" height="18" rx="2" fill="#38BDF8" />
+                <rect x="38" y="18" width="26" height="16" rx="2" fill="#A78BFA" />
+                <rect x="66" y="18" width="26" height="16" rx="2" fill="#FB923C" />
+                <path d="M10 56L130 52L116 86H28L10 56Z" fill="#1E1B4B" stroke="#FFFFFF" strokeOpacity="0.45" strokeWidth="1.5" />
+                <path d="M22 76H120L116 86H28L22 76Z" fill="#FF7A18" />
+                <path d="M4 90C30 82 60 96 92 88C112 83 128 90 136 88V102H4V90Z" fill="#38BDF8" fillOpacity="0.45" />
+              </svg>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* VISIBLE 10-COUNTRY INTERNATIONAL DISCOVERY GRID */}
-      <CountryGrid
-        selectedCountry={preferredCountry}
-        onSelectCountry={setPreferredCountry}
-        rememberCountry={remember}
-        onToggleRemember={setRemember}
-      />
-
-      {/* FEATURED SHIPPING TOOLS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
-          <div>
-            <p className="text-xs font-bold tracking-wider uppercase text-[#0284C7] dark:text-[#38BDF8] mb-1">
-              Most Used Calculators
-            </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#102A43] dark:text-white">
-              Featured Shipping Tools
-            </h2>
-          </div>
-          <Link
-            to="/shipping-tools"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#075985] dark:text-[#38BDF8] hover:text-[#F97316] transition-colors"
+          {/* Orange Promo Banner */}
+          <div
+            className="relative overflow-hidden rounded-3xl p-6 sm:p-7 text-white shadow-[0_14px_30px_-12px_rgba(234,88,12,0.45)]"
+            style={{
+              background: 'linear-gradient(125deg, #FDBA74 0%, #FF7A18 45%, #EA580C 100%)',
+            }}
           >
-            <span>Open Full Directory</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {FEATURED_TOOLS.map((tool) => (
-            <ToolCard
-              key={tool.slug}
-              tool={tool}
-              bookmarked={isBookmarked(tool.slug)}
-              onToggleBookmark={toggleBookmark}
+            <div
+              className="pointer-events-none absolute -right-10 -bottom-10 h-44 w-44 rounded-full bg-yellow-200/30 blur-2xl"
+              aria-hidden="true"
             />
-          ))}
-        </div>
-      </section>
+            <div className="relative z-10 flex items-center justify-between gap-4">
+              <div className="space-y-2.5 max-w-[260px]">
+                <h3 className="font-display text-xl sm:text-2xl font-extrabold leading-tight">
+                  Plan Your Import &amp; Export
+                </h3>
+                <p className="text-xs sm:text-sm text-orange-50/95 leading-relaxed">
+                  Tools for global trade, EXW/FOB/CIF costs, customs duty, volume &amp; more.
+                </p>
+                <div className="pt-1.5">
+                  <Link
+                    to="/category/import-export-tools"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-xs sm:text-sm font-extrabold text-[#9A3412] shadow-md transition-transform hover:scale-105"
+                  >
+                    Explore Trade Tools
+                    <ArrowRight className="w-4 h-4 text-[#5B21B6]" />
+                  </Link>
+                </div>
+              </div>
 
-      {/* Mobile-only 320x50 Banner */}
-      <div className="max-w-7xl mx-auto px-4 pt-4">
-        <ResponsiveAdSlot variant="320x50" viewport="mobile" />
-      </div>
+              {/* Miniature Globe + Plane Graphic */}
+              <svg viewBox="0 0 140 110" className="hidden sm:block h-28 w-36 shrink-0 drop-shadow-lg" aria-hidden="true">
+                <circle cx="80" cy="60" r="36" fill="#38BDF8" stroke="#FFFFFF" strokeWidth="2.5" />
+                <ellipse cx="80" cy="60" rx="16" ry="36" stroke="#FFFFFF" strokeOpacity="0.65" strokeWidth="1.5" />
+                <path d="M44 60H116" stroke="#FFFFFF" strokeOpacity="0.65" strokeWidth="1.5" />
+                <path d="M18 44L84 18L70 36L82 48L58 40L38 54L44 42L18 44Z" fill="#FFFFFF" stroke="#5B21B6" strokeWidth="1.6" strokeLinejoin="round" />
+                <rect x="20" y="64" width="32" height="28" rx="3" fill="#FDE047" stroke="#9A3412" strokeWidth="1.3" />
+                <rect x="34" y="64" width="6" height="28" fill="#5B21B6" fillOpacity="0.7" />
+              </svg>
+            </div>
+          </div>
+        </section>
 
-      {/* BROWSE BY CORE CATEGORY */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="mb-6">
-          <p className="text-xs font-bold tracking-wider uppercase text-[#0284C7] dark:text-[#38BDF8] mb-1">
-            Organized Toolkit
-          </p>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#102A43] dark:text-white">
-            Browse by Category
-          </h2>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {TOOL_CATEGORIES.map((cat) => {
-            const count = PUBLISHED_TOOLS.filter((t) => t.category === cat.id).length;
-            return (
-              <Link
-                key={cat.id}
-                to={cat.route}
-                className="group bg-white dark:bg-[#0F2133] rounded-2xl border border-[#DCE7F1] dark:border-[#1E3A52] p-5 hover:border-[#0284C7] hover:shadow-md transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <span className="text-[11px] font-bold tracking-wider uppercase text-[#0284C7] dark:text-[#38BDF8]">
-                    {cat.shortLabel}
+        {/* 7. Five-Column Trust Strip */}
+        <section
+          aria-label="Why choose RajShippingBox"
+          className="rounded-3xl border border-[#E9DDFB] dark:border-[#331D5E] bg-white dark:bg-[#1A0E33] px-4 py-5 shadow-[0_8px_24px_-14px_rgba(91,33,182,0.16)]"
+        >
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 divide-y sm:divide-y-0 lg:divide-x divide-[#EDE9FE] dark:divide-[#2E1958]">
+            {TRUST_STRIP.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.line2}
+                  className="flex items-center gap-3 pt-3 sm:pt-0 lg:pl-4 first:pt-0 first:lg:pl-0"
+                >
+                  <span
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${item.bg} ${item.color}`}
+                  >
+                    <Icon className="h-5 w-5" strokeWidth={2.3} />
                   </span>
-                  <h3 className="font-display text-base font-bold text-[#102A43] dark:text-white group-hover:text-[#075985] dark:group-hover:text-[#38BDF8] mt-1 mb-1.5 leading-snug">
-                    {cat.label}
-                  </h3>
-                  <p className="text-xs text-[#64748B] dark:text-[#94A3B8] leading-relaxed line-clamp-2">
-                    {cat.description}
-                  </p>
+                  <div className="text-xs sm:text-[13px] font-extrabold leading-tight text-[#17113A] dark:text-white">
+                    <div>{item.line1}</div>
+                    <div className="text-[#64748B] dark:text-purple-200/80 font-semibold">
+                      {item.line2}
+                    </div>
+                  </div>
                 </div>
-                <div className="pt-3 mt-3 border-t border-[#DCE7F1]/70 dark:border-[#1E3A52] flex items-center justify-between text-xs font-semibold text-[#075985] dark:text-[#38BDF8]">
-                  <span>{count} tools</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
+              );
+            })}
+          </div>
+        </section>
 
-      {/* ALL 32 SHIPPING & LOGISTICS TOOLS WITH COMBINED GLOBAL FILTERS */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        {/* 8. Featured Shipping Tools (Horizontal Reference Cards) */}
+        <section aria-labelledby="featured-tools-heading" className="space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <span
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full text-white shadow-sm"
+                style={{ background: 'linear-gradient(135deg, #FBBF24 0%, #EA580C 100%)' }}
+                aria-hidden="true"
+              >
+                <Star className="w-4.5 h-4.5 fill-current" />
+              </span>
+              <h2
+                id="featured-tools-heading"
+                className="font-display text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight text-[#17113A] dark:text-white"
+              >
+                Featured Shipping Tools
+              </h2>
+            </div>
+            <Link
+              to="/shipping-tools"
+              className="inline-flex items-center gap-1 rounded-full border border-[#E9DDFB] bg-[#F5F0FF] px-3.5 py-1.5 text-xs font-bold text-[#4C1D95] transition-colors hover:bg-[#EDE9FE] dark:border-[#331D5E] dark:bg-[#231246] dark:text-purple-200"
+            >
+              View All
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {featuredStripTools.map((tool) => (
+              <Link
+                key={tool.slug}
+                to={`/tools/${tool.slug}`}
+                className="group flex items-center justify-between gap-3 rounded-2xl border border-[#E9DDFB] bg-white px-4 py-3.5 shadow-[0_6px_18px_-10px_rgba(91,33,182,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C4B5FD] hover:shadow-[0_12px_24px_-10px_rgba(91,33,182,0.24)] dark:border-[#331D5E] dark:bg-[#1A0E33] dark:hover:border-[#7C3AED]"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <ToolOrb3D icon={tool.icon} seedKey={tool.slug} size="sm" />
+                  <span className="font-display text-sm font-extrabold leading-snug text-[#17113A] group-hover:text-[#5B21B6] dark:text-white dark:group-hover:text-[#FDBA74] line-clamp-2">
+                    {tool.name}
+                  </span>
+                </div>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FDE047] via-[#FF9E3D] to-[#EA580C] text-[#3B0764] shadow-sm transition-transform duration-200 group-hover:translate-x-0.5">
+                  <ArrowRight className="h-4 w-4" strokeWidth={2.6} />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* 9. Recently Added Calculators (Circular 3D Visual Style) */}
+        <section aria-labelledby="recent-tools-heading" className="space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <span
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full text-white shadow-sm"
+                style={{ background: 'linear-gradient(135deg, #7C3AED 0%, #3B0764 100%)' }}
+                aria-hidden="true"
+              >
+                <Globe className="w-4.5 h-4.5" />
+              </span>
+              <div>
+                <h2
+                  id="recent-tools-heading"
+                  className="font-display text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight text-[#17113A] dark:text-white"
+                >
+                  Popular &amp; Recently Added Calculators
+                </h2>
+                <p className="hidden sm:block text-xs text-[#64748B] dark:text-purple-200/75">
+                  New ocean, air, road, warehouse, and business shipping tools added across all 15 categories
+                </p>
+              </div>
+            </div>
+            <Link
+              to="/categories"
+              className="inline-flex items-center gap-1 rounded-full border border-[#E9DDFB] bg-[#F5F0FF] px-3.5 py-1.5 text-xs font-bold text-[#4C1D95] transition-colors hover:bg-[#EDE9FE] dark:border-[#331D5E] dark:bg-[#231246] dark:text-purple-200"
+            >
+              15 Categories
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {RECENT_TOOLS.slice(0, 8).map((tool) => (
+              <CircularToolCard
+                key={tool.slug}
+                tool={tool}
+                isSaved={bookmarks.includes(tool.slug)}
+                onToggleSave={toggleBookmark}
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* Adsterra Native Banner */}
+        <AdsterraNativeBanner />
+
+        {/* 10. Full Global Tool Explorer (All 46 Tools + 15-Category & 10-Country Filters) */}
         <ToolExplorer
-          heading={`All ${PUBLISHED_TOOLS.length} Shipping & Logistics Tools`}
-          eyebrow="Advanced Search & Multi-Filter Explorer"
-          initialCountry={remember ? preferredCountry : 'all'}
-          onCountryChange={(c) => {
-            if (remember) setPreferredCountry(c);
-          }}
+          baseTools={PUBLISHED_TOOLS}
+          initialCountry={preferredCountry}
+          externalQuery={heroSearch}
+          onCountryChange={setPreferredCountry}
           bookmarkedSlugs={bookmarks}
           onToggleBookmark={toggleBookmark}
           showSavedToggle
+          sectionId="all-shipping-tools"
+          eyebrow={`Complete Directory · ${PUBLISHED_TOOLS.length} Published Tools`}
+          heading="Explore All Shipping & Logistics Tools"
+        />
+
+        {/* 11. FAQs */}
+        <FaqAccordion
+          faqs={HOME_FAQS}
+          heading="Frequently Asked Questions"
         />
       </div>
-
-      {/* RECENTLY ADDED TOOLS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
-          <div>
-            <p className="text-xs font-bold tracking-wider uppercase text-[#F97316] mb-1 inline-flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Recently Added Tools</span>
-            </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#102A43] dark:text-white">
-              Newest Logistics Calculators &amp; Helpers
-            </h2>
-          </div>
-          <Link
-            to="/shipping-tools"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#075985] dark:text-[#38BDF8] hover:text-[#F97316] transition-colors"
-          >
-            <span>View all {PUBLISHED_TOOLS.length} tools</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {RECENT_TOOLS.map((tool) => (
-            <ToolCard
-              key={tool.slug}
-              tool={tool}
-              bookmarked={isBookmarked(tool.slug)}
-              onToggleBookmark={toggleBookmark}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* VISUAL LOGISTICS SPECIALTY SECTIONS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="mb-7">
-          <p className="text-xs font-bold tracking-wider uppercase text-[#0284C7] dark:text-[#38BDF8] mb-1">
-            Built For Every Freight Mode
-          </p>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#102A43] dark:text-white">
-            Air Cargo, Ocean Containers &amp; Fulfillment Operations
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Link
-            to="/freight-tools"
-            className="group bg-white dark:bg-[#0F2133] rounded-2xl border border-[#DCE7F1] dark:border-[#1E3A52] overflow-hidden shadow-sm hover:shadow-md transition-all"
-          >
-            <div className="aspect-[4/3] overflow-hidden">
-              <ResilientImage
-                src={SITE_CONFIG.images.containerYard}
-                alt="Organized international intermodal shipping container yard with navy, blue, and orange containers"
-                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-              />
-            </div>
-            <div className="p-5">
-              <h3 className="font-display text-lg font-bold text-[#102A43] dark:text-white group-hover:text-[#075985] dark:group-hover:text-[#38BDF8] mb-1.5">
-                Ocean Freight, Pallets &amp; Containers
-              </h3>
-              <p className="text-sm text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
-                Calculate LCL W/M freight costs, 20ft/40ft container loading counts, EUR/US pallet fits, and multi-carton CBM totals.
-              </p>
-            </div>
-          </Link>
-
-          <Link
-            to="/weight-calculators"
-            className="group bg-white dark:bg-[#0F2133] rounded-2xl border border-[#DCE7F1] dark:border-[#1E3A52] overflow-hidden shadow-sm hover:shadow-md transition-all"
-          >
-            <div className="aspect-[4/3] overflow-hidden">
-              <ResilientImage
-                src={SITE_CONFIG.images.airFreight}
-                alt="Commercial cargo freighter aircraft loading aluminum air cargo containers on an international tarmac"
-                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-              />
-            </div>
-            <div className="p-5">
-              <h3 className="font-display text-lg font-bold text-[#102A43] dark:text-white group-hover:text-[#075985] dark:group-hover:text-[#38BDF8] mb-1.5">
-                Air Cargo &amp; Dimensional Weight
-              </h3>
-              <p className="text-sm text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
-                Verify IATA 6000 and express 5000 volumetric weights, chargeable weight slabs, and metric-imperial dimension conversions.
-              </p>
-            </div>
-          </Link>
-
-          <Link
-            to="/tools/order-fulfillment-cost-calculator"
-            className="group bg-white dark:bg-[#0F2133] rounded-2xl border border-[#DCE7F1] dark:border-[#1E3A52] overflow-hidden shadow-sm hover:shadow-md transition-all"
-          >
-            <div className="aspect-[4/3] overflow-hidden">
-              <ResilientImage
-                src={SITE_CONFIG.images.warehouse}
-                alt="Modern fulfillment warehouse with neatly palletized corrugated shipping cartons and steel racking"
-                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-              />
-            </div>
-            <div className="p-5">
-              <h3 className="font-display text-lg font-bold text-[#102A43] dark:text-white group-hover:text-[#075985] dark:group-hover:text-[#38BDF8] mb-1.5">
-                Warehouse, Packing &amp; Fulfillment
-              </h3>
-              <p className="text-sm text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
-                Estimate 3PL storage, inventory holding cost, per-order fulfillment expenses, 4×6 shipping labels, and document checklists.
-              </p>
-            </div>
-          </Link>
-        </div>
-      </section>
-
-      {/* Adsterra Native Banner */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <AdsterraNativeBanner />
-      </div>
-
-      {/* HOMEPAGE FAQ ACCORDION */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <FaqAccordion faqs={HOME_FAQS} heading="Frequently Asked Questions" />
-      </section>
-    </>
+    </div>
   );
 };

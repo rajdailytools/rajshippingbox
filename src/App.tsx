@@ -4,6 +4,9 @@ import { HomePage } from './pages/HomePage';
 import { ToolsDirectoryPage } from './pages/ToolsDirectoryPage';
 import { ToolDetailPage } from './pages/ToolDetailPage';
 import { CountryPage } from './pages/CountryPage';
+import { CategoriesPage } from './pages/CategoriesPage';
+import { CategoryDetailPage } from './pages/CategoryDetailPage';
+import { SavedToolsPage } from './pages/SavedToolsPage';
 import {
   AboutPage,
   ContactPage,
@@ -23,6 +26,13 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
 
+          {/* All 15 Circular 3D Categories & Category Detail Pages */}
+          <Route path="/categories" element={<CategoriesPage />} />
+          <Route path="/category/:slug" element={<CategoryDetailPage />} />
+
+          {/* Saved / Bookmarked Tools Page */}
+          <Route path="/saved" element={<SavedToolsPage />} />
+
           {/* Category / Directory Pages */}
           <Route
             path="/shipping-tools"
@@ -30,9 +40,9 @@ export default function App() {
               <ToolsDirectoryPage
                 defaultCategory="all"
                 pageTitle="All Shipping & Logistics Tools"
-                pageSubtitle={`Explore all ${totalTools} free online shipping calculators, converters, planners, checkers, and generators across 10 countries.`}
+                pageSubtitle={`Explore all ${totalTools} free online shipping calculators, converters, planners, checkers, and generators across 15 categories and 10 countries.`}
                 seoTitle={`Shipping Tools – ${totalTools} Free Online Shipping Calculators | RajShippingBox`}
-                seoDescription={`Access ${totalTools} free shipping and logistics calculators including domestic/international costs, volumetric weight, CBM, pallets, containers, customs duty, currency, and fulfillment tools.`}
+                seoDescription={`Access ${totalTools} free shipping and logistics calculators including domestic/international costs, sea/air/road freight, volumetric weight, CBM, pallets, containers, customs duty, and fulfillment tools.`}
                 canonicalPath="/shipping-tools"
               />
             }
@@ -43,9 +53,9 @@ export default function App() {
               <ToolsDirectoryPage
                 defaultCategory="freight-tools"
                 pageTitle="Freight, Container & Pallet Tools"
-                pageSubtitle="Calculate commercial ocean LCL/FCL and air freight charges, container loading counts for 20ft/40ft units, EUR/US pallet fits, and multi-carton Cubic Metres (CBM)."
-                seoTitle="Freight Tools – Freight Cost, CBM, Pallet & Container Calculators | RajShippingBox"
-                seoDescription="Free freight calculators for ocean LCL, FCL, air cargo, CBM volume, pallet load capacity, and 20ft/40ft container loading."
+                pageSubtitle="Calculate commercial ocean LCL/FCL, air, and road freight charges, container loading and utilization, EUR/US pallet fits, port THC, and multi-carton CBM."
+                seoTitle="Freight Tools – Freight Cost, Sea/Air/Road, CBM & Container Calculators | RajShippingBox"
+                seoDescription="Free freight calculators for ocean LCL, FCL, air cargo, road haulage, CBM volume, pallet load capacity, and 20ft/40ft container loading."
                 canonicalPath="/freight-tools"
               />
             }
@@ -64,7 +74,7 @@ export default function App() {
             }
           />
 
-          {/* 32 Individual Tool Pages */}
+          {/* 46 Individual Tool Pages */}
           <Route path="/tools/:slug" element={<ToolDetailPage />} />
 
           {/* 10 International Country Pages */}

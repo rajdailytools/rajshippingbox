@@ -43,6 +43,24 @@ import {
   ShippingRateComparisonCalculator,
   WarehouseStorageCostCalculator,
 } from './ExtraCalculatorsPart2';
+import {
+  ContainerUtilizationCalculator,
+  ExportCostCalculator,
+  FclVsLclComparisonCalculator,
+  FreightRatePerKgCalculator,
+  PortHandlingCostEstimator,
+  SeaFreightCalculator,
+  ShippingCostPerUnitCalculator,
+} from './ExtraCalculatorsPart3';
+import {
+  AirCargoChargeableWeightCalculator,
+  AirFreightCalculator,
+  InventoryTurnoverCalculator,
+  RoadFreightCalculator,
+  ShippingMarkupCalculator,
+  TruckLoadCapacityCalculator,
+  WarehouseSpaceCalculator,
+} from './ExtraCalculatorsPart4';
 
 export const ToolCalculatorRenderer: React.FC<{ slug: string }> = ({ slug }) => {
   switch (slug) {
@@ -82,7 +100,6 @@ export const ToolCalculatorRenderer: React.FC<{ slug: string }> = ({ slug }) => 
       return <TrackingNumberOrganizer />;
     case 'shipping-profit-calculator':
       return <ShippingProfitCalculator />;
-    // 14 Upgraded Shipping & Logistics Tools
     case 'domestic-shipping-cost-calculator':
       return <DomesticShippingCostCalculator />;
     case 'express-shipping-cost-calculator':
@@ -111,6 +128,35 @@ export const ToolCalculatorRenderer: React.FC<{ slug: string }> = ({ slug }) => 
       return <ShippingRateComparisonCalculator />;
     case 'order-fulfillment-cost-calculator':
       return <OrderFulfillmentCostCalculator />;
+    // 14 New Tools Completing All 15 Categories (46 Total)
+    case 'shipping-cost-per-unit-calculator':
+      return <ShippingCostPerUnitCalculator />;
+    case 'export-cost-calculator':
+      return <ExportCostCalculator />;
+    case 'freight-rate-per-kg-calculator':
+      return <FreightRatePerKgCalculator />;
+    case 'sea-freight-calculator':
+      return <SeaFreightCalculator />;
+    case 'fcl-vs-lcl-comparison-calculator':
+      return <FclVsLclComparisonCalculator />;
+    case 'port-handling-cost-estimator':
+      return <PortHandlingCostEstimator />;
+    case 'container-utilization-calculator':
+      return <ContainerUtilizationCalculator />;
+    case 'air-freight-calculator':
+      return <AirFreightCalculator />;
+    case 'air-cargo-chargeable-weight-calculator':
+      return <AirCargoChargeableWeightCalculator />;
+    case 'truck-load-capacity-calculator':
+      return <TruckLoadCapacityCalculator />;
+    case 'road-freight-calculator':
+      return <RoadFreightCalculator />;
+    case 'warehouse-space-calculator':
+      return <WarehouseSpaceCalculator />;
+    case 'inventory-turnover-calculator':
+      return <InventoryTurnoverCalculator />;
+    case 'shipping-markup-calculator':
+      return <ShippingMarkupCalculator />;
     default:
       return null;
   }

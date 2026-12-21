@@ -100,7 +100,7 @@ export const DeliveryCostPerKmCalculator: React.FC = () => {
       />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE7F1] dark:border-[#1D3754] grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] grid grid-cols-1 sm:grid-cols-3 gap-3">
           <ResultMetricCard label={`Cost per ${unit}`} value={`${formatMoney(result.perUnit, currency)}/${unit}`} highlight />
           <ResultMetricCard label="Total Trip Cost" value={formatMoney(result.total, currency)} subtext={`Over ${distance} ${unit}`} />
           <ResultMetricCard label={`Cost per 100 ${unit}`} value={formatMoney(result.per100, currency)} />
@@ -181,8 +181,8 @@ export const FuelCostForDeliveryCalculator: React.FC = () => {
             </select>
           </div>
         </div>
-        <label className="inline-flex items-center gap-2 text-sm text-[#102A43] dark:text-slate-200 pt-6 cursor-pointer">
-          <input type="checkbox" checked={roundTrip} onChange={(e) => setRoundTrip(e.target.checked)} className="w-4 h-4 rounded accent-[#075985]" />
+        <label className="inline-flex items-center gap-2 text-sm text-[#17113A] dark:text-slate-200 pt-6 cursor-pointer">
+          <input type="checkbox" checked={roundTrip} onChange={(e) => setRoundTrip(e.target.checked)} className="w-4 h-4 rounded accent-[#5B21B6]" />
           <span>Include return trip (×2)</span>
         </label>
       </div>
@@ -195,7 +195,7 @@ export const FuelCostForDeliveryCalculator: React.FC = () => {
       />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE7F1] dark:border-[#1D3754] grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] grid grid-cols-1 sm:grid-cols-3 gap-3">
           <ResultMetricCard label="Estimated Fuel Cost" value={formatMoney(result.totalCost, currency)} highlight />
           <ResultMetricCard label="Fuel Required" value={`${formatNum(result.fuelNeeded, 2)} ${result.fuelUnit}`} />
           <ResultMetricCard label="Total Route Distance" value={`${formatNum(result.totalDist, 1)} ${effMode === 'mpg' ? 'mi' : 'km'}`} subtext={roundTrip ? 'Round trip' : 'One way'} />
@@ -285,7 +285,7 @@ export const WarehouseStorageCostCalculator: React.FC = () => {
       />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE7F1] dark:border-[#1D3754] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <ResultMetricCard label="Total Warehouse Cost" value={formatMoney(result.grandTotal, currency)} highlight />
           <ResultMetricCard label="Storage Rent Total" value={formatMoney(result.storageTotal, currency)} />
           <ResultMetricCard label="In/Out Handling Total" value={formatMoney(result.handlingTotal, currency)} />
@@ -375,7 +375,7 @@ export const InventoryHoldingCostCalculator: React.FC = () => {
       />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE7F1] dark:border-[#1D3754] grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] grid grid-cols-1 sm:grid-cols-3 gap-3">
           <ResultMetricCard label="Annual Holding Cost" value={formatMoney(result.annualCost, currency)} subtext={`${formatNum(result.annualPct, 1)}% carrying rate`} highlight />
           <ResultMetricCard label="Monthly Holding Cost" value={formatMoney(result.monthlyCost, currency)} />
           <ResultMetricCard label="Daily Carrying Cost" value={formatMoney(result.annualCost / 365, currency)} />
@@ -445,7 +445,7 @@ export const CurrencyConversionCalculator: React.FC = () => {
           </select>
         </div>
         <div className="flex justify-center">
-          <button type="button" onClick={swap} className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-[#DCE7F1] dark:border-[#1D3754] text-xs font-semibold text-[#075985] dark:text-[#38BDF8] hover:bg-[#F1F7FC] dark:hover:bg-[#162E4A] cursor-pointer">
+          <button type="button" onClick={swap} className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-[#E9DDFB] dark:border-[#331D5E] text-xs font-semibold text-[#5B21B6] dark:text-[#C4B5FD] hover:bg-[#FAF8FF] dark:hover:bg-[#162E4A] cursor-pointer">
             <ArrowRightLeft className="w-4 h-4" />
             <span>Swap</span>
           </button>
@@ -475,7 +475,7 @@ export const CurrencyConversionCalculator: React.FC = () => {
       />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE7F1] dark:border-[#1D3754] space-y-4">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <ResultMetricCard label={`Estimated Net (${toCur})`} value={formatMoney(result.net, toCur)} subtext={`User-entered rate: 1 ${fromCur} = ${rate} ${toCur}`} highlight />
             <ResultMetricCard label="Gross Converted" value={formatMoney(result.gross, toCur)} />
@@ -523,8 +523,8 @@ export const IncotermsReferenceHelper: React.FC = () => {
               onClick={() => setModeFilter(m)}
               className={`px-3.5 py-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                 modeFilter === m
-                  ? 'bg-[#075985] text-white'
-                  : 'bg-[#F1F7FC] dark:bg-[#0B1726] text-[#64748B] dark:text-[#94A3B8] hover:text-[#102A43] dark:hover:text-white'
+                  ? 'bg-[#5B21B6] text-white'
+                  : 'bg-[#FAF8FF] dark:bg-[#100722] text-[#64748B] dark:text-[#94A3B8] hover:text-[#17113A] dark:hover:text-white'
               }`}
             >
               {m === 'ALL' ? 'All 11 Terms' : m}
@@ -543,7 +543,7 @@ export const IncotermsReferenceHelper: React.FC = () => {
             className={`py-2.5 px-2 rounded-xl border text-sm font-display font-bold transition-colors cursor-pointer ${
               selected === term.code
                 ? 'bg-[#F97316] text-white border-[#F97316]'
-                : 'bg-[#F1F7FC] dark:bg-[#0B1726] text-[#102A43] dark:text-white border-[#DCE7F1] dark:border-[#1D3754] hover:border-[#0284C7]'
+                : 'bg-[#FAF8FF] dark:bg-[#100722] text-[#17113A] dark:text-white border-[#E9DDFB] dark:border-[#331D5E] hover:border-[#7C3AED]'
             }`}
           >
             {term.code}
@@ -551,25 +551,25 @@ export const IncotermsReferenceHelper: React.FC = () => {
         ))}
       </div>
 
-      <div className="rounded-2xl border border-[#DCE7F1] dark:border-[#1D3754] bg-[#F1F7FC]/70 dark:bg-[#0B1726] p-5 sm:p-6 space-y-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#DCE7F1] dark:border-[#1D3754] pb-3">
-          <h3 className="font-display text-2xl font-extrabold text-[#102A43] dark:text-white">
+      <div className="rounded-2xl border border-[#E9DDFB] dark:border-[#331D5E] bg-[#FAF8FF]/70 dark:bg-[#100722] p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E9DDFB] dark:border-[#331D5E] pb-3">
+          <h3 className="font-display text-2xl font-extrabold text-[#17113A] dark:text-white">
             {current.code} – {current.name}
           </h3>
-          <span className="text-xs font-semibold text-[#075985] dark:text-[#38BDF8]">{current.modes}</span>
+          <span className="text-xs font-semibold text-[#5B21B6] dark:text-[#C4B5FD]">{current.modes}</span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-          <div className="rounded-xl bg-white dark:bg-[#102238] border border-[#DCE7F1] dark:border-[#1D3754] p-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#075985] dark:text-[#38BDF8] mb-1">Seller Responsibility</p>
-            <p className="text-[#102A43] dark:text-slate-200">{current.seller}</p>
+          <div className="rounded-xl bg-white dark:bg-[#102238] border border-[#E9DDFB] dark:border-[#331D5E] p-4">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#5B21B6] dark:text-[#C4B5FD] mb-1">Seller Responsibility</p>
+            <p className="text-[#17113A] dark:text-slate-200">{current.seller}</p>
           </div>
-          <div className="rounded-xl bg-white dark:bg-[#102238] border border-[#DCE7F1] dark:border-[#1D3754] p-4">
+          <div className="rounded-xl bg-white dark:bg-[#102238] border border-[#E9DDFB] dark:border-[#331D5E] p-4">
             <p className="text-xs font-bold uppercase tracking-wider text-[#F97316] mb-1">Buyer Responsibility</p>
-            <p className="text-[#102A43] dark:text-slate-200">{current.buyer}</p>
+            <p className="text-[#17113A] dark:text-slate-200">{current.buyer}</p>
           </div>
-          <div className="rounded-xl bg-white dark:bg-[#102238] border border-[#DCE7F1] dark:border-[#1D3754] p-4">
+          <div className="rounded-xl bg-white dark:bg-[#102238] border border-[#E9DDFB] dark:border-[#331D5E] p-4">
             <p className="text-xs font-bold uppercase tracking-wider text-[#16A34A] mb-1">Risk Transfer Point</p>
-            <p className="text-[#102A43] dark:text-slate-200">{current.risk}</p>
+            <p className="text-[#17113A] dark:text-slate-200">{current.risk}</p>
           </div>
         </div>
         <EstimateDisclaimer note="Quick reference summary based on ICC Incoterms® 2020 categories. Always specify the exact named port/place and consult your freight contract for legal obligations." />
@@ -633,7 +633,7 @@ export const ShippingDocChecklistGenerator: React.FC = () => {
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#075985] hover:bg-[#0284C7] text-white font-display font-semibold text-sm cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#5B21B6] hover:bg-[#7C3AED] text-white font-display font-semibold text-sm cursor-pointer"
         >
           <Printer className="w-4 h-4" />
           <span>Print Checklist</span>
@@ -641,36 +641,36 @@ export const ShippingDocChecklistGenerator: React.FC = () => {
         <button
           type="button"
           onClick={() => setChecked({})}
-          className="px-4 py-2.5 rounded-xl border border-[#DCE7F1] dark:border-[#1D3754] text-sm font-semibold text-[#102A43] dark:text-slate-200 cursor-pointer"
+          className="px-4 py-2.5 rounded-xl border border-[#E9DDFB] dark:border-[#331D5E] text-sm font-semibold text-[#17113A] dark:text-slate-200 cursor-pointer"
         >
           Clear Ticks
         </button>
       </div>
 
-      <div className="flex flex-wrap gap-5 text-sm text-[#102A43] dark:text-slate-200">
+      <div className="flex flex-wrap gap-5 text-sm text-[#17113A] dark:text-slate-200">
         <label className="inline-flex items-center gap-2 cursor-pointer">
-          <input type="checkbox" checked={claimFta} onChange={(e) => setClaimFta(e.target.checked)} className="w-4 h-4 accent-[#075985]" />
+          <input type="checkbox" checked={claimFta} onChange={(e) => setClaimFta(e.target.checked)} className="w-4 h-4 accent-[#5B21B6]" />
           <span>Claiming Origin / Trade Agreement</span>
         </label>
         <label className="inline-flex items-center gap-2 cursor-pointer">
-          <input type="checkbox" checked={containsWood} onChange={(e) => setContainsWood(e.target.checked)} className="w-4 h-4 accent-[#075985]" />
+          <input type="checkbox" checked={containsWood} onChange={(e) => setContainsWood(e.target.checked)} className="w-4 h-4 accent-[#5B21B6]" />
           <span>Solid Wood Pallets / Crates</span>
         </label>
         <label className="inline-flex items-center gap-2 cursor-pointer">
-          <input type="checkbox" checked={hazardous} onChange={(e) => setHazardous(e.target.checked)} className="w-4 h-4 accent-[#075985]" />
+          <input type="checkbox" checked={hazardous} onChange={(e) => setHazardous(e.target.checked)} className="w-4 h-4 accent-[#5B21B6]" />
           <span>Batteries / Regulated / Dangerous Goods</span>
         </label>
       </div>
 
-      <div id="printable-checklist" className="rounded-2xl border border-[#DCE7F1] dark:border-[#1D3754] bg-[#F1F7FC]/70 dark:bg-[#0B1726] p-5 space-y-3">
-        <div className="flex items-center justify-between border-b border-[#DCE7F1] dark:border-[#1D3754] pb-2.5">
-          <h3 className="font-display font-bold text-[#102A43] dark:text-white">
+      <div id="printable-checklist" className="rounded-2xl border border-[#E9DDFB] dark:border-[#331D5E] bg-[#FAF8FF]/70 dark:bg-[#100722] p-5 space-y-3">
+        <div className="flex items-center justify-between border-b border-[#E9DDFB] dark:border-[#331D5E] pb-2.5">
+          <h3 className="font-display font-bold text-[#17113A] dark:text-white">
             Dispatch Documentation Checklist ({completedCount}/{items.length} Checked)
           </h3>
         </div>
         <div className="space-y-2">
           {items.map((item) => (
-            <label key={item.id} className="flex items-start gap-3 p-3 rounded-xl bg-white dark:bg-[#102238] border border-[#DCE7F1] dark:border-[#1D3754] cursor-pointer">
+            <label key={item.id} className="flex items-start gap-3 p-3 rounded-xl bg-white dark:bg-[#102238] border border-[#E9DDFB] dark:border-[#331D5E] cursor-pointer">
               <input
                 type="checkbox"
                 checked={Boolean(checked[item.id])}
@@ -678,7 +678,7 @@ export const ShippingDocChecklistGenerator: React.FC = () => {
                 className="w-4 h-4 mt-0.5 accent-[#16A34A]"
               />
               <div>
-                <div className={`text-sm font-semibold ${checked[item.id] ? 'line-through text-[#64748B]' : 'text-[#102A43] dark:text-white'}`}>
+                <div className={`text-sm font-semibold ${checked[item.id] ? 'line-through text-[#64748B]' : 'text-[#17113A] dark:text-white'}`}>
                   {item.label}
                 </div>
                 <div className="text-xs text-[#64748B] dark:text-[#94A3B8]">{item.note}</div>
@@ -744,7 +744,7 @@ export const ShippingRateComparisonCalculator: React.FC = () => {
 
       <div className="space-y-3">
         {quotes.map((q, idx) => (
-          <div key={idx} className="grid grid-cols-1 sm:grid-cols-4 gap-3 p-3.5 rounded-xl bg-[#F1F7FC]/75 dark:bg-[#0B1726] border border-[#DCE7F1] dark:border-[#1D3754]">
+          <div key={idx} className="grid grid-cols-1 sm:grid-cols-4 gap-3 p-3.5 rounded-xl bg-[#FAF8FF]/75 dark:bg-[#100722] border border-[#E9DDFB] dark:border-[#331D5E]">
             <div>
               <label className={LABEL_CLASS}>Carrier / Service Label</label>
               <input type="text" value={q.carrier} onChange={(e) => update(idx, 'carrier', e.target.value)} className={INPUT_CLASS} />
@@ -766,9 +766,9 @@ export const ShippingRateComparisonCalculator: React.FC = () => {
       </div>
 
       {parsed.length > 0 && (
-        <div className="overflow-x-auto rounded-xl border border-[#DCE7F1] dark:border-[#1D3754]">
+        <div className="overflow-x-auto rounded-xl border border-[#E9DDFB] dark:border-[#331D5E]">
           <table className="w-full text-left text-sm">
-            <thead className="bg-[#F1F7FC] dark:bg-[#0B1726] text-xs font-semibold text-[#64748B] border-b border-[#DCE7F1] dark:border-[#1D3754]">
+            <thead className="bg-[#FAF8FF] dark:bg-[#100722] text-xs font-semibold text-[#64748B] border-b border-[#E9DDFB] dark:border-[#331D5E]">
               <tr>
                 <th className="px-4 py-3">Carrier Quote</th>
                 <th className="px-4 py-3 text-right">All-In Total</th>
@@ -777,15 +777,15 @@ export const ShippingRateComparisonCalculator: React.FC = () => {
                 <th className="px-4 py-3">Highlight</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DCE7F1] dark:divide-[#1D3754]">
+            <tbody className="divide-y divide-[#E9DDFB] dark:divide-[#331D5E]">
               {parsed.sort((a, b) => a.total - b.total).map((p) => (
                 <tr key={p.idx} className="bg-white dark:bg-[#102238]">
-                  <td className="px-4 py-3 font-semibold text-[#102A43] dark:text-white">{p.carrier}</td>
-                  <td className="px-4 py-3 text-right font-mono font-bold tabular-nums text-[#075985] dark:text-[#38BDF8]">{formatMoney(p.total, currency)}</td>
+                  <td className="px-4 py-3 font-semibold text-[#17113A] dark:text-white">{p.carrier}</td>
+                  <td className="px-4 py-3 text-right font-mono font-bold tabular-nums text-[#5B21B6] dark:text-[#C4B5FD]">{formatMoney(p.total, currency)}</td>
                   <td className="px-4 py-3 text-right font-mono tabular-nums text-[#64748B]">
                     {p.total === lowestCost ? '—' : `+${formatMoney(p.total - lowestCost, currency)}`}
                   </td>
-                  <td className="px-4 py-3 text-right tabular-nums text-[#102A43] dark:text-slate-200">{p.days > 0 ? `${p.days} days` : '—'}</td>
+                  <td className="px-4 py-3 text-right tabular-nums text-[#17113A] dark:text-slate-200">{p.days > 0 ? `${p.days} days` : '—'}</td>
                   <td className="px-4 py-3 text-xs font-semibold text-[#16A34A]">
                     {[
                       p.total === lowestCost ? 'Lowest Cost' : '',
@@ -885,7 +885,7 @@ export const OrderFulfillmentCostCalculator: React.FC = () => {
       />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE7F1] dark:border-[#1D3754] grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] grid grid-cols-1 sm:grid-cols-3 gap-3">
           <ResultMetricCard label="All-In Cost per Order" value={formatMoney(result.perOrder, currency)} highlight />
           <ResultMetricCard label={`Monthly Total (${monthlyOrders} orders)`} value={formatMoney(result.monthlyTotal, currency)} />
           <ResultMetricCard label="Non-Postage Ops Cost" value={formatMoney(result.nonShippingOps, currency)} subtext="Pick/pack, box, storage & returns" />

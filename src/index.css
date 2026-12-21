@@ -6,30 +6,32 @@
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Premium International Shipping & Logistics Palette */
-  --color-ocean: #075985;
-  --color-logistics: #0284C7;
-  --color-shipping-orange: #F97316;
-  --color-cargo-gold: #FBBF24;
-  --color-canvas-light: #F1F7FC;
-  --color-canvas-dark: #0B1726;
-  --color-card-dark: #102238;
-  --color-ink-light: #102A43;
+  /* RajShippingBox Pearl White + Royal Purple + Bright Orange Palette */
+  --color-royal-purple: #5B21B6;
+  --color-deep-purple: #3B0764;
+  --color-bright-orange: #FF7A18;
+  --color-coral-orange: #F97316;
+  --color-lavender: #EDE9FE;
+  --color-pearl: #FFFFFF;
+  --color-canvas-light: #FAF8FF;
+  --color-canvas-dark: #100722;
+  --color-card-dark: #1A0E33;
+  --color-ink-light: #17113A;
   --color-ink-muted: #64748B;
-  --color-line-light: #DCE7F1;
-  --color-line-dark: #1D3754;
+  --color-line-light: #E9DDFB;
+  --color-line-dark: #331D5E;
   --color-success: #16A34A;
-
-  /* Backwards-compatible aliases */
-  --color-navy: #102A43;
-  --color-teal: #075985;
-  --color-cargo: #F97316;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -41,9 +43,137 @@
   }
 }
 
+/* Soft glassmorphism helper */
+.rsb-glass {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.dark .rsb-glass {
+  background: rgba(26, 14, 51, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Subtle 3D floating animations for hero composition */
+@keyframes rsbFloatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes rsbFloatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(6px) rotate(-1.5deg);
+  }
+}
+
+@keyframes rsbPulseSoft {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes rsbShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes rsbFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rsb-float-slow {
+  animation: rsbFloatSlow 5.6s ease-in-out infinite;
+}
+
+.rsb-float-reverse {
+  animation: rsbFloatReverse 6.4s ease-in-out infinite;
+}
+
+.rsb-pulse-soft {
+  animation: rsbPulseSoft 4.2s ease-in-out infinite;
+}
+
+.rsb-gradient-animate {
+  background-size: 200% 200%;
+  animation: rsbShimmer 9s ease infinite;
+}
+
+.rsb-page-enter {
+  animation: rsbFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Respect user reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .rsb-float-slow,
+  .rsb-float-reverse,
+  .rsb-pulse-soft,
+  .rsb-gradient-animate,
+  .rsb-page-enter {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal carousels */
+.rsb-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.rsb-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 3D circular glossy reflection sheen */
+.rsb-orb-3d {
+  box-shadow:
+    0 14px 28px -10px rgba(91, 33, 182, 0.38),
+    0 4px 10px -2px rgba(23, 17, 58, 0.14),
+    inset 0 2px 6px rgba(255, 255, 255, 0.55),
+    inset 0 -8px 14px rgba(59, 7, 100, 0.25);
+}
+.dark .rsb-orb-3d {
+  box-shadow:
+    0 14px 28px -8px rgba(0, 0, 0, 0.55),
+    0 0 18px -4px rgba(124, 58, 237, 0.35),
+    inset 0 2px 6px rgba(255, 255, 255, 0.32),
+    inset 0 -8px 14px rgba(16, 7, 34, 0.45);
+}
+
 /* Clean print formatting specifically for Shipping Label Generator & Checklists */
 @media print {
-  .rsb-ad-slot {
+  .rsb-ad-slot,
+  .rsb-mobile-nav,
+  header,
+  footer {
     display: none !important;
   }
   body * {

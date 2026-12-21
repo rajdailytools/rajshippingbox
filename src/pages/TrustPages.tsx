@@ -19,12 +19,12 @@ export const AboutPage: React.FC = () => (
     />
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'About Us' }]} />
-      <article className="bg-white dark:bg-[#0F2133] rounded-2xl border border-[#DCE7F1] dark:border-[#1E3A52] p-6 sm:p-10 shadow-sm space-y-6">
-        <header className="border-b border-[#DCE7F1] dark:border-[#1E3A52] pb-6">
-          <p className="text-xs font-bold tracking-wider uppercase text-[#0284C7] dark:text-[#38BDF8] mb-2">
+      <article className="bg-white dark:bg-[#1A0E33] rounded-2xl border border-[#E9DDFB] dark:border-[#331D5E] p-6 sm:p-10 shadow-sm space-y-6">
+        <header className="border-b border-[#E9DDFB] dark:border-[#331D5E] pb-6">
+          <p className="text-xs font-bold tracking-wider uppercase text-[#7C3AED] dark:text-[#C4B5FD] mb-2">
             {SITE_CONFIG.parentNetwork}
           </p>
-          <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#102A43] dark:text-white mb-3">
+          <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#17113A] dark:text-white mb-3">
             About {SITE_CONFIG.name}
           </h1>
           <p className="text-base text-[#64748B] dark:text-[#94A3B8]">
@@ -32,7 +32,7 @@ export const AboutPage: React.FC = () => (
           </p>
         </header>
 
-        <div className="space-y-4 text-[15.5px] leading-relaxed text-[#102A43] dark:text-[#CBD5E1]">
+        <div className="space-y-4 text-[15.5px] leading-relaxed text-[#17113A] dark:text-[#CBD5E1]">
           <p>
             <strong>{SITE_CONFIG.name}</strong> ({SITE_CONFIG.domain}) is a dedicated{' '}
             <strong>tools-only</strong> international shipping and logistics platform operated as
@@ -46,7 +46,7 @@ export const AboutPage: React.FC = () => (
             landed cost, currency conversion, Incoterms reference, shipping labels, checklists, and
             order fulfillment economics—localized across 10 major countries.
           </p>
-          <h2 className="font-display text-xl font-bold text-[#102A43] dark:text-white pt-2">
+          <h2 className="font-display text-xl font-bold text-[#17113A] dark:text-white pt-2">
             Built Around Transparency &amp; Local Privacy
           </h2>
           <p>
@@ -58,21 +58,21 @@ export const AboutPage: React.FC = () => (
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-          <div className="rounded-xl bg-[#F1F7FC] dark:bg-[#0B1726] border border-[#DCE7F1] dark:border-[#1E3A52] p-4">
+          <div className="rounded-xl bg-[#FAF8FF] dark:bg-[#100722] border border-[#E9DDFB] dark:border-[#331D5E] p-4">
             <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">Website</p>
-            <p className="font-display font-bold text-[#102A43] dark:text-white mt-0.5">
+            <p className="font-display font-bold text-[#17113A] dark:text-white mt-0.5">
               {SITE_CONFIG.name}
             </p>
           </div>
-          <div className="rounded-xl bg-[#F1F7FC] dark:bg-[#0B1726] border border-[#DCE7F1] dark:border-[#1E3A52] p-4">
+          <div className="rounded-xl bg-[#FAF8FF] dark:bg-[#100722] border border-[#E9DDFB] dark:border-[#331D5E] p-4">
             <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">Parent Network</p>
-            <p className="font-display font-bold text-[#102A43] dark:text-white mt-0.5">
+            <p className="font-display font-bold text-[#17113A] dark:text-white mt-0.5">
               {SITE_CONFIG.parentNetwork}
             </p>
           </div>
-          <div className="rounded-xl bg-[#F1F7FC] dark:bg-[#0B1726] border border-[#DCE7F1] dark:border-[#1E3A52] p-4">
+          <div className="rounded-xl bg-[#FAF8FF] dark:bg-[#100722] border border-[#E9DDFB] dark:border-[#331D5E] p-4">
             <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">Owner / Founder</p>
-            <p className="font-display font-bold text-[#102A43] dark:text-white mt-0.5">
+            <p className="font-display font-bold text-[#17113A] dark:text-white mt-0.5">
               {SITE_CONFIG.founder}
             </p>
           </div>
@@ -116,9 +116,9 @@ export const ContactPage: React.FC = () => {
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
         <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Contact Us' }]} />
-        <div className="bg-white dark:bg-[#0F2133] rounded-2xl border border-[#DCE7F1] dark:border-[#1E3A52] p-6 sm:p-10 shadow-sm space-y-6">
+        <div className="bg-white dark:bg-[#1A0E33] rounded-2xl border border-[#E9DDFB] dark:border-[#331D5E] p-6 sm:p-10 shadow-sm space-y-6">
           <header>
-            <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#102A43] dark:text-white mb-2">
+            <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#17113A] dark:text-white mb-2">
               Contact Us
             </h1>
             <p className="text-base text-[#64748B] dark:text-[#94A3B8]">
@@ -129,12 +129,12 @@ export const ContactPage: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
             <div className="md:col-span-5 space-y-4">
-              <div className="rounded-xl bg-[#F1F7FC] dark:bg-[#0B1726] border border-[#DCE7F1] dark:border-[#1E3A52] p-5 space-y-3 text-sm">
+              <div className="rounded-xl bg-[#FAF8FF] dark:bg-[#100722] border border-[#E9DDFB] dark:border-[#331D5E] p-5 space-y-3 text-sm">
                 <div className="flex items-center gap-2.5">
-                  <Mail className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
+                  <Mail className="w-4 h-4 text-[#7C3AED] dark:text-[#C4B5FD]" />
                   <a
                     href={`mailto:${SITE_CONFIG.email}`}
-                    className="font-semibold text-[#102A43] dark:text-white hover:underline"
+                    className="font-semibold text-[#17113A] dark:text-white hover:underline"
                   >
                     {SITE_CONFIG.email}
                   </a>
@@ -143,7 +143,7 @@ export const ContactPage: React.FC = () => {
                   <ShieldCheck className="w-4 h-4 text-[#F97316]" />
                   <span>Owner / Founder: {SITE_CONFIG.founder}</span>
                 </div>
-                <p className="text-xs text-[#64748B] dark:text-[#94A3B8] pt-2 border-t border-[#DCE7F1] dark:border-[#1E3A52]">
+                <p className="text-xs text-[#64748B] dark:text-[#94A3B8] pt-2 border-t border-[#E9DDFB] dark:border-[#331D5E]">
                   Please note: {SITE_CONFIG.name} is an online shipping tools platform—not a
                   courier or customs agency. For parcel delivery inquiries, contact your shipping
                   carrier directly.
@@ -158,13 +158,13 @@ export const ContactPage: React.FC = () => {
                     <CheckCircle2 className="w-5 h-5" />
                     <span>Message Prepared Successfully</span>
                   </div>
-                  <p className="text-sm text-[#102A43] dark:text-slate-200 leading-relaxed">
+                  <p className="text-sm text-[#17113A] dark:text-slate-200 leading-relaxed">
                     Thank you, <strong>{name}</strong>. Because {SITE_CONFIG.name} runs as a
                     privacy-first browser web app without storing contact forms on third-party
                     servers, you can also send your message directly via email to{' '}
                     <a
                       href={`mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`}
-                      className="underline font-semibold text-[#075985] dark:text-[#38BDF8]"
+                      className="underline font-semibold text-[#5B21B6] dark:text-[#C4B5FD]"
                     >
                       {SITE_CONFIG.email}
                     </a>
@@ -178,7 +178,7 @@ export const ContactPage: React.FC = () => {
                       setEmail('');
                       setMessage('');
                     }}
-                    className="px-4 py-2 rounded-xl bg-[#075985] text-white text-xs font-semibold cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#5B21B6] text-white text-xs font-semibold cursor-pointer"
                   >
                     Send Another Note
                   </button>
@@ -206,7 +206,7 @@ export const ContactPage: React.FC = () => {
                   <CalcErrorBanner message={error} />
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#075985] hover:bg-[#0C4A6E] text-white font-display font-semibold text-sm cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#5B21B6] hover:bg-[#3B0764] text-white font-display font-semibold text-sm cursor-pointer"
                   >
                     <Send className="w-4 h-4" />
                     <span>Submit Message</span>
@@ -233,8 +233,8 @@ export const PrivacyPolicyPage: React.FC = () => (
     />
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Privacy Policy' }]} />
-      <article className="bg-white dark:bg-[#0F2133] rounded-2xl border border-[#DCE7F1] dark:border-[#1E3A52] p-6 sm:p-10 shadow-sm space-y-5 text-[15px] leading-relaxed text-[#102A43] dark:text-[#CBD5E1]">
-        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#102A43] dark:text-white">
+      <article className="bg-white dark:bg-[#1A0E33] rounded-2xl border border-[#E9DDFB] dark:border-[#331D5E] p-6 sm:p-10 shadow-sm space-y-5 text-[15px] leading-relaxed text-[#17113A] dark:text-[#CBD5E1]">
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#17113A] dark:text-white">
           Privacy Policy
         </h1>
         <p>
@@ -243,7 +243,7 @@ export const PrivacyPolicyPage: React.FC = () => (
           <strong>{SITE_CONFIG.founder}</strong>), protecting user privacy is a foundational design
           principle.
         </p>
-        <h2 className="font-display text-xl font-bold text-[#102A43] dark:text-white pt-2">
+        <h2 className="font-display text-xl font-bold text-[#17113A] dark:text-white pt-2">
           1. In-Browser Processing
         </h2>
         <p>
@@ -252,7 +252,7 @@ export const PrivacyPolicyPage: React.FC = () => (
           dimensions, declared values, and printable shipping label addresses are never transmitted
           to or stored on our servers.
         </p>
-        <h2 className="font-display text-xl font-bold text-[#102A43] dark:text-white pt-2">
+        <h2 className="font-display text-xl font-bold text-[#17113A] dark:text-white pt-2">
           2. Local Browser Storage (localStorage)
         </h2>
         <p>
@@ -261,12 +261,12 @@ export const PrivacyPolicyPage: React.FC = () => (
           enabled by you), bookmarked tools, and any tracking numbers you voluntarily enter into the
           Tracking Number Organizer. You can clear this data at any time via your browser settings.
         </p>
-        <h2 className="font-display text-xl font-bold text-[#102A43] dark:text-white pt-2">
+        <h2 className="font-display text-xl font-bold text-[#17113A] dark:text-white pt-2">
           3. Contact
         </h2>
         <p>
           If you contact us via email at{' '}
-          <a href={`mailto:${SITE_CONFIG.email}`} className="underline text-[#075985] dark:text-[#38BDF8]">
+          <a href={`mailto:${SITE_CONFIG.email}`} className="underline text-[#5B21B6] dark:text-[#C4B5FD]">
             {SITE_CONFIG.email}
           </a>
           , we use your email address solely to respond to your inquiry and never sell or rent
@@ -289,8 +289,8 @@ export const TermsPage: React.FC = () => (
     />
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Terms and Conditions' }]} />
-      <article className="bg-white dark:bg-[#0F2133] rounded-2xl border border-[#DCE7F1] dark:border-[#1E3A52] p-6 sm:p-10 shadow-sm space-y-5 text-[15px] leading-relaxed text-[#102A43] dark:text-[#CBD5E1]">
-        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#102A43] dark:text-white">
+      <article className="bg-white dark:bg-[#1A0E33] rounded-2xl border border-[#E9DDFB] dark:border-[#331D5E] p-6 sm:p-10 shadow-sm space-y-5 text-[15px] leading-relaxed text-[#17113A] dark:text-[#CBD5E1]">
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#17113A] dark:text-white">
           Terms and Conditions
         </h1>
         <p>
@@ -298,7 +298,7 @@ export const TermsPage: React.FC = () => (
           <strong>{SITE_CONFIG.founder}</strong> under the{' '}
           <strong>{SITE_CONFIG.parentNetwork}</strong>, you agree to these Terms and Conditions.
         </p>
-        <h2 className="font-display text-xl font-bold text-[#102A43] dark:text-white pt-2">
+        <h2 className="font-display text-xl font-bold text-[#17113A] dark:text-white pt-2">
           1. Informational Estimation Tools Only
         </h2>
         <p>
@@ -307,7 +307,7 @@ export const TermsPage: React.FC = () => (
           {SITE_CONFIG.name} does not operate as a carrier, freight forwarder, customs broker, or
           legal advisor.
         </p>
-        <h2 className="font-display text-xl font-bold text-[#102A43] dark:text-white pt-2">
+        <h2 className="font-display text-xl font-bold text-[#17113A] dark:text-white pt-2">
           2. User Verification Responsibility
         </h2>
         <p>
@@ -316,7 +316,7 @@ export const TermsPage: React.FC = () => (
           limits, and delivery deadlines directly with qualified logistics providers and customs
           authorities before shipping.
         </p>
-        <h2 className="font-display text-xl font-bold text-[#102A43] dark:text-white pt-2">
+        <h2 className="font-display text-xl font-bold text-[#17113A] dark:text-white pt-2">
           3. Limitation of Liability
         </h2>
         <p>
@@ -341,8 +341,8 @@ export const DisclaimerPage: React.FC = () => (
     />
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Disclaimer' }]} />
-      <article className="bg-white dark:bg-[#0F2133] rounded-2xl border border-[#DCE7F1] dark:border-[#1E3A52] p-6 sm:p-10 shadow-sm space-y-5 text-[15px] leading-relaxed text-[#102A43] dark:text-[#CBD5E1]">
-        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#102A43] dark:text-white">
+      <article className="bg-white dark:bg-[#1A0E33] rounded-2xl border border-[#E9DDFB] dark:border-[#331D5E] p-6 sm:p-10 shadow-sm space-y-5 text-[15px] leading-relaxed text-[#17113A] dark:text-[#CBD5E1]">
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#17113A] dark:text-white">
           Shipping &amp; Logistics Disclaimer
         </h1>
         <p>
@@ -350,7 +350,7 @@ export const DisclaimerPage: React.FC = () => (
           <strong>{SITE_CONFIG.founder}</strong>) is a tools-only platform providing online
           calculators and planning utilities to estimate shipping parameters transparently.
         </p>
-        <h2 className="font-display text-xl font-bold text-[#102A43] dark:text-white pt-2">
+        <h2 className="font-display text-xl font-bold text-[#17113A] dark:text-white pt-2">
           Estimates Only — Not Binding Quotes
         </h2>
         <p>
@@ -360,7 +360,7 @@ export const DisclaimerPage: React.FC = () => (
           delivery times depend on the relevant carrier, route, product classification, destination
           regulations, and contract terms.
         </p>
-        <h2 className="font-display text-xl font-bold text-[#102A43] dark:text-white pt-2">
+        <h2 className="font-display text-xl font-bold text-[#17113A] dark:text-white pt-2">
           No Live Carrier Data Without API Integration
         </h2>
         <p>
@@ -370,7 +370,7 @@ export const DisclaimerPage: React.FC = () => (
         </p>
         <p className="pt-2">
           Questions? Visit our{' '}
-          <Link to="/contact" className="underline text-[#075985] dark:text-[#38BDF8]">
+          <Link to="/contact" className="underline text-[#5B21B6] dark:text-[#C4B5FD]">
             Contact Us
           </Link>{' '}
           page.

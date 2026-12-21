@@ -29,7 +29,11 @@ export function useBookmarks() {
     );
   }, []);
 
+  const clearBookmarks = useCallback(() => {
+    setBookmarks([]);
+  }, []);
+
   const isBookmarked = useCallback((slug: string) => bookmarks.includes(slug), [bookmarks]);
 
-  return { bookmarks, toggleBookmark, isBookmarked };
+  return { bookmarks, toggleBookmark, clearBookmarks, isBookmarked };
 }

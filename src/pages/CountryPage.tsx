@@ -80,13 +80,13 @@ export const CountryPage: React.FC = () => {
             />
 
             {/* Country Overview Header */}
-            <header className="bg-white dark:bg-[#0F2133] rounded-2xl border border-[#DCE7F1] dark:border-[#1E3A52] p-6 sm:p-8 shadow-sm space-y-5">
+            <header className="bg-white dark:bg-[#1A0E33] rounded-2xl border border-[#E9DDFB] dark:border-[#331D5E] p-6 sm:p-8 shadow-sm space-y-5">
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                 <div className="space-y-2 max-w-3xl">
-                  <p className="text-xs font-bold tracking-wider uppercase text-[#0284C7] dark:text-[#38BDF8]">
+                  <p className="text-xs font-bold tracking-wider uppercase text-[#7C3AED] dark:text-[#C4B5FD]">
                     Country Shipping Toolkit · {countryTools.length} Available Tools
                   </p>
-                  <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#102A43] dark:text-white flex items-center gap-3">
+                  <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#17113A] dark:text-white flex items-center gap-3">
                     <span aria-hidden="true">{country.flag}</span>
                     <span>{country.name} Shipping Tools</span>
                   </h1>
@@ -95,7 +95,7 @@ export const CountryPage: React.FC = () => {
                   </p>
                 </div>
 
-                <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#DCE7F1] dark:border-[#1E3A52] bg-[#F1F7FC] dark:bg-[#0B1726] text-xs sm:text-sm font-medium text-[#102A43] dark:text-slate-200 cursor-pointer shrink-0 self-start">
+                <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#E9DDFB] dark:border-[#331D5E] bg-[#FAF8FF] dark:bg-[#100722] text-xs sm:text-sm font-medium text-[#17113A] dark:text-slate-200 cursor-pointer shrink-0 self-start">
                   <input
                     type="checkbox"
                     checked={isSavedPreferred}
@@ -108,19 +108,19 @@ export const CountryPage: React.FC = () => {
                         setPreferredCountry('all');
                       }
                     }}
-                    className="w-4 h-4 rounded accent-[#075985] cursor-pointer"
+                    className="w-4 h-4 rounded accent-[#5B21B6] cursor-pointer"
                   />
                   <span>Remember {country.shortName}</span>
                 </label>
               </div>
 
               {/* Clean unboxed localization summary */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-[#DCE7F1] dark:border-[#1E3A52]">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-[#E9DDFB] dark:border-[#331D5E]">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
                     Default Currency
                   </p>
-                  <p className="font-display font-bold text-base text-[#102A43] dark:text-white mt-0.5">
+                  <p className="font-display font-bold text-base text-[#17113A] dark:text-white mt-0.5">
                     {country.currency} ({country.currencySymbol.trim()})
                   </p>
                 </div>
@@ -128,7 +128,7 @@ export const CountryPage: React.FC = () => {
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
                     Weight Unit
                   </p>
-                  <p className="font-display font-bold text-base text-[#102A43] dark:text-white mt-0.5">
+                  <p className="font-display font-bold text-base text-[#17113A] dark:text-white mt-0.5">
                     {country.weightUnitLabel}
                   </p>
                 </div>
@@ -136,7 +136,7 @@ export const CountryPage: React.FC = () => {
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
                     Dimensions &amp; Distance
                   </p>
-                  <p className="font-display font-bold text-base text-[#102A43] dark:text-white mt-0.5">
+                  <p className="font-display font-bold text-base text-[#17113A] dark:text-white mt-0.5">
                     {country.defaultDimUnit} · {country.distanceUnit}
                   </p>
                 </div>
@@ -144,7 +144,7 @@ export const CountryPage: React.FC = () => {
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
                     Typical DIM Divisor
                   </p>
-                  <p className="font-display font-bold text-base text-[#102A43] dark:text-white mt-0.5">
+                  <p className="font-display font-bold text-base text-[#17113A] dark:text-white mt-0.5">
                     {country.defaultDivisor}
                   </p>
                 </div>
@@ -178,8 +178,8 @@ export const CountryPage: React.FC = () => {
             <AdsterraNativeBanner />
 
             {/* Switch to Other 9 Countries */}
-            <section className="bg-white dark:bg-[#0F2133] rounded-2xl border border-[#DCE7F1] dark:border-[#1E3A52] p-6 shadow-sm">
-              <h2 className="font-display text-lg font-bold text-[#102A43] dark:text-white mb-4">
+            <section className="bg-white dark:bg-[#1A0E33] rounded-2xl border border-[#E9DDFB] dark:border-[#331D5E] p-6 shadow-sm">
+              <h2 className="font-display text-lg font-bold text-[#17113A] dark:text-white mb-4">
                 Switch to Another Country
               </h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
@@ -187,7 +187,7 @@ export const CountryPage: React.FC = () => {
                   <Link
                     key={c.slug}
                     to={`/country/${c.slug}/`}
-                    className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-[#DCE7F1] dark:border-[#1E3A52] bg-[#F1F7FC] dark:bg-[#0B1726] hover:border-[#0284C7] text-xs sm:text-sm font-medium text-[#102A43] dark:text-white transition-colors"
+                    className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-[#E9DDFB] dark:border-[#331D5E] bg-[#FAF8FF] dark:bg-[#100722] hover:border-[#7C3AED] text-xs sm:text-sm font-medium text-[#17113A] dark:text-white transition-colors"
                   >
                     <span aria-hidden="true">{c.flag}</span>
                     <span className="truncate">{c.shortName}</span>

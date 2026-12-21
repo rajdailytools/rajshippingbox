@@ -18,11 +18,20 @@ function extractCountries() {
   return [...new Set(matches.map((m) => m[1]))];
 }
 
+function extractMainCategories() {
+  const src = readFile('src/data/categories.ts');
+  const arrayStart = src.indexOf('export const MAIN_CATEGORIES');
+  const slice = arrayStart === -1 ? src : src.slice(arrayStart);
+  const matches = [...slice.matchAll(/\bslug:\s*'([a-z0-9-]+)'/g)];
+  return [...new Set(matches.map((m) => m[1]))];
+}
+
 function extractPublishedBaseTools() {
   const src = readFile('src/data/tools.ts');
   const metaIndex = src.indexOf('const BASE_TOOL_META');
   if (metaIndex === -1) return [];
-  const metaSlice = src.slice(metaIndex);
+  const endIndex = src.indexOf('export const TOOLS', metaIndex);
+  const metaSlice = endIndex === -1 ? src.slice(metaIndex) : src.slice(metaIndex, endIndex);
   const blockMatches = [
     ...metaSlice.matchAll(/'([a-z0-9-]+)':\s*\{([\s\S]*?)\n  \},/g),
   ];
@@ -39,8 +48,8 @@ function extractPublishedBaseTools() {
   return slugs;
 }
 
-function extractPublishedExtraTools() {
-  const src = readFile('src/data/toolsExtra.ts');
+function extractPublishedExtraTools(relPath) {
+  const src = readFile(relPath);
   const entryRegex = /\n  \{\n([\s\S]*?)\n  \},/g;
   const slugs = [];
   let match;
@@ -68,17 +77,30 @@ function escapeXml(str) {
 
 function buildSitemap() {
   const countries = extractCountries();
+  const categories = extractMainCategories();
   const baseSlugs = extractPublishedBaseTools();
-  const extraSlugs = extractPublishedExtraTools();
-  const toolSlugs = [...new Set([...baseSlugs, ...extraSlugs])];
+  const extraSlugs1 = extractPublishedExtraTools('src/data/toolsExtra.ts');
+  const extraSlugs2 = extractPublishedExtraTools('src/data/toolsExtra2.ts');
+  const toolSlugs = [...new Set([...baseSlugs, ...extraSlugs1, ...extraSlugs2])];
 
   const entries = [
     { loc: `${DOMAIN}/`, priority: '1.0', changefreq: 'weekly' },
+    { loc: `${DOMAIN}/categories`, priority: '0.95', changefreq: 'weekly' },
     { loc: `${DOMAIN}/shipping-tools`, priority: '0.9', changefreq: 'weekly' },
     { loc: `${DOMAIN}/freight-tools`, priority: '0.9', changefreq: 'weekly' },
     { loc: `${DOMAIN}/weight-calculators`, priority: '0.9', changefreq: 'weekly' },
   ];
 
+  // 15 Main Categories
+  for (const catSlug of categories) {
+    entries.push({
+      loc: `${DOMAIN}/category/${catSlug}`,
+      priority: '0.88',
+      changefreq: 'weekly',
+    });
+  }
+
+  // 46 Published Tools
   for (const slug of toolSlugs) {
     entries.push({
       loc: `${DOMAIN}/tools/${slug}`,
@@ -87,7 +109,7 @@ function buildSitemap() {
     });
   }
 
-  // Only include country pages when published tools exist
+  // 10 Country Pages (only when published tools exist)
   if (toolSlugs.length > 0) {
     for (const country of countries) {
       entries.push({
@@ -113,11 +135,11 @@ function buildSitemap() {
     });
   }
 
-  // De-duplicate URLs and enforce tools-only rule (never include articles/guides/search)
+  // De-duplicate URLs and enforce tools-only rule (never include saved/articles/guides/search)
   const seen = new Set();
   const filtered = entries.filter((item) => {
     if (seen.has(item.loc)) return false;
-    if (/\/(articles|logistics-guides|search)\b/i.test(item.loc)) return false;
+    if (/\/(articles|logistics-guides|search|saved)\b/i.test(item.loc)) return false;
     seen.add(item.loc);
     return true;
   });
@@ -138,7 +160,7 @@ function buildSitemap() {
   fs.writeFileSync(outPath, xml, 'utf8');
 
   console.log(
-    `[sitemap] Generated ${filtered.length} URLs (${toolSlugs.length} published tools, ${countries.length} countries) -> public/sitemap.xml`,
+    `[sitemap] Generated ${filtered.length} URLs (${toolSlugs.length} published tools, ${categories.length} categories, ${countries.length} countries) -> public/sitemap.xml`,
   );
 }
 

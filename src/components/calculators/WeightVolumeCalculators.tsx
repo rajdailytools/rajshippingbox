@@ -136,7 +136,7 @@ export const VolumetricWeightCalculator: React.FC = () => {
       <CalcActionButtons onReset={reset} submitLabel="Calculate Volumetric Weight" />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE6EE] dark:border-[#1E3A52] space-y-4">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <ResultMetricCard label="Total Volumetric Weight" value={`${formatNum(result.totalKg)} kg`} subtext={result.usedFormula} highlight />
             <ResultMetricCard label="Total in Pounds" value={`${formatNum(result.totalLb)} lb`} subtext="Converted exact equivalent" />
@@ -263,7 +263,7 @@ export const ChargeableWeightCalculator: React.FC = () => {
       <CalcActionButtons onReset={reset} submitLabel="Compare & Calculate" />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE6EE] dark:border-[#1E3A52] space-y-4">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <ResultMetricCard label="Chargeable Weight" value={`${formatNum(result.chargeableKg)} kg`} subtext={`Billed by ${result.billedBy}`} highlight />
             <ResultMetricCard label="Total Actual Weight" value={`${formatNum(result.totalActualKg)} kg`} subtext={`${formatNum(result.totalActualKg * 2.20462262)} lb`} />
@@ -466,12 +466,12 @@ export const ContainerLoadingCalculator: React.FC = () => {
           <label htmlFor="cl-pay" className={LABEL_CLASS}>Container Max Payload Limit (kg)</label>
           <input id="cl-pay" type="number" step="any" min="0" value={maxPayload} onChange={(e) => setMaxPayload(e.target.value)} className={INPUT_CLASS} />
         </div>
-        <label className="inline-flex items-center gap-2.5 text-sm text-[#172B3A] dark:text-slate-200 pt-4 cursor-pointer">
+        <label className="inline-flex items-center gap-2.5 text-sm text-[#17113A] dark:text-slate-200 pt-4 cursor-pointer">
           <input
             type="checkbox"
             checked={keepUpright}
             onChange={(e) => setKeepUpright(e.target.checked)}
-            className="w-4 h-4 rounded accent-[#0F766E]"
+            className="w-4 h-4 rounded accent-[#5B21B6]"
           />
           <span>Keep packages upright ("This Side Up" – rotate on floor only)</span>
         </label>
@@ -481,7 +481,7 @@ export const ContainerLoadingCalculator: React.FC = () => {
       <CalcActionButtons onReset={reset} submitLabel="Estimate Container Fit" />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE6EE] dark:border-[#1E3A52] space-y-4">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <ResultMetricCard
               label="Estimated Packages Fitted"
@@ -604,7 +604,7 @@ export const CbmCalculator: React.FC = () => {
         {rows.map((row, index) => (
           <div
             key={row.id}
-            className="grid grid-cols-2 sm:grid-cols-6 gap-3 p-3.5 rounded-xl bg-[#F4F8FB]/70 dark:bg-[#081522] border border-[#DCE6EE] dark:border-[#1E3A52] items-end"
+            className="grid grid-cols-2 sm:grid-cols-6 gap-3 p-3.5 rounded-xl bg-[#FAF8FF]/70 dark:bg-[#100722] border border-[#E9DDFB] dark:border-[#331D5E] items-end"
           >
             <div>
               <label className={LABEL_CLASS}>Length (#{index + 1})</label>
@@ -652,7 +652,7 @@ export const CbmCalculator: React.FC = () => {
       <button
         type="button"
         onClick={addRow}
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F766E] dark:text-[#2DD4BF] hover:underline cursor-pointer"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5B21B6] dark:text-[#A78BFA] hover:underline cursor-pointer"
       >
         <Plus className="w-4 h-4" />
         <span>Add Another Carton Size</span>
@@ -662,7 +662,7 @@ export const CbmCalculator: React.FC = () => {
       <CalcActionButtons onReset={reset} submitLabel="Calculate CBM" />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE6EE] dark:border-[#1E3A52] space-y-4">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <ResultMetricCard label="Total Volume (CBM)" value={`${formatNum(result.totalCbm, 4)} m³`} subtext={`${result.totalBoxes} total carton(s)`} highlight />
             <ResultMetricCard label="Cubic Feet (CFT)" value={`${formatNum(result.totalCft, 2)} ft³`} subtext="1 CBM = 35.315 CFT" />
@@ -749,7 +749,7 @@ export const CargoWeightConverter: React.FC = () => {
       <CalcActionButtons onReset={reset} submitLabel="Convert Cargo Weight" />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE6EE] dark:border-[#1E3A52] space-y-4">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             <ResultMetricCard label="Kilograms (kg)" value={`${formatNum(result.kg, 3)} kg`} highlight={unit !== 'kg'} />
             <ResultMetricCard label="Pounds (lb)" value={`${formatNum(result.lb, 3)} lb`} highlight={unit === 'kg'} />
@@ -874,7 +874,7 @@ export const PackagingSizeCalculator: React.FC = () => {
       <CalcActionButtons onReset={reset} submitLabel="Calculate Package Size" />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE6EE] dark:border-[#1E3A52] space-y-4">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <ResultMetricCard
               label="Recommended Outer Box"

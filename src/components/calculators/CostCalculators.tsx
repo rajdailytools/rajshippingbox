@@ -185,9 +185,9 @@ export const ShippingCostCalculator: React.FC = () => {
       <CalcActionButtons onReset={reset} submitLabel="Calculate Shipping Cost" />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE6EE] dark:border-[#1E3A52] space-y-4">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-display text-lg font-bold text-[#102A43] dark:text-white">
+            <h3 className="font-display text-lg font-bold text-[#17113A] dark:text-white">
               Estimated Shipping Breakdown
             </h3>
             {(origin || destination) && (
@@ -396,9 +396,9 @@ export const InternationalShippingCostCalculator: React.FC = () => {
       <CalcActionButtons onReset={reset} submitLabel="Estimate International Cost" />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE6EE] dark:border-[#1E3A52] space-y-4">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-display text-lg font-bold text-[#102A43] dark:text-white">
+            <h3 className="font-display text-lg font-bold text-[#17113A] dark:text-white">
               International Shipping Estimate
             </h3>
             <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
@@ -565,12 +565,12 @@ export const CourierRateCalculator: React.FC = () => {
           <label htmlFor="cr-extra" className={LABEL_CLASS}>Additional Fee (COD / Remote Area)</label>
           <input id="cr-extra" type="number" step="any" min="0" value={extraFee} onChange={(e) => setExtraFee(e.target.value)} className={INPUT_CLASS} />
         </div>
-        <label className="inline-flex items-center gap-2.5 text-sm text-[#172B3A] dark:text-slate-200 pt-4 cursor-pointer">
+        <label className="inline-flex items-center gap-2.5 text-sm text-[#17113A] dark:text-slate-200 pt-4 cursor-pointer">
           <input
             type="checkbox"
             checked={roundUp}
             onChange={(e) => setRoundUp(e.target.checked)}
-            className="w-4 h-4 rounded accent-[#0F766E]"
+            className="w-4 h-4 rounded accent-[#5B21B6]"
           />
           <span>Round chargeable weight up to next whole kg</span>
         </label>
@@ -580,7 +580,7 @@ export const CourierRateCalculator: React.FC = () => {
       <CalcActionButtons onReset={reset} submitLabel="Calculate Courier Rate" />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE6EE] dark:border-[#1E3A52] space-y-4">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <ResultMetricCard label="Estimated Courier Total" value={formatMoney(result.total, currency)} subtext="Based on entered courier tariff" highlight />
             <ResultMetricCard label="Billed Weight" value={`${formatNum(result.billedKg)} kg`} subtext={`Actual ${formatNum(result.actualKg)} · Vol ${formatNum(result.volKg)}`} />
@@ -741,7 +741,7 @@ export const FreightCostCalculator: React.FC = () => {
       <CalcActionButtons onReset={reset} submitLabel="Calculate Freight Cost" />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE6EE] dark:border-[#1E3A52] space-y-4">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <ResultMetricCard label="Estimated Freight Total" value={formatMoney(result.total, currency)} subtext={result.basisNote} highlight />
             <ResultMetricCard label="Billable Quantity" value={`${formatNum(result.billableUnits)} ${result.unitLabel}`} subtext="Calculated per freight mode rules" />
@@ -857,7 +857,7 @@ export const ShippingProfitCalculator: React.FC = () => {
       <CalcActionButtons onReset={reset} submitLabel="Calculate Shipping Profit" />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE6EE] dark:border-[#1E3A52] space-y-4">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <ResultMetricCard
               label={result.netPerOrder >= 0 ? 'Net Profit per Order' : 'Net Loss / Subsidy per Order'}

@@ -172,7 +172,7 @@ export const DomesticShippingCostCalculator: React.FC = () => {
       />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE7F1] dark:border-[#1D3754] space-y-4">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <ResultMetricCard label="Total Domestic Estimate" value={formatMoney(result.total, currency)} subtext={`Zone: ${zone.charAt(0).toUpperCase() + zone.slice(1)}`} highlight />
             <ResultMetricCard label="Chargeable Weight" value={`${formatNum(result.chargeableKg)} kg`} subtext={`Actual ${formatNum(result.actualKg)} · Vol ${formatNum(result.volKg)}`} />
@@ -280,7 +280,7 @@ export const ExpressShippingCostCalculator: React.FC = () => {
       />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE7F1] dark:border-[#1D3754] space-y-4">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <ResultMetricCard label="Total Express Estimate" value={formatMoney(result.total, currency)} subtext={tier.replace('-', ' ').toUpperCase()} highlight />
             <ResultMetricCard label="Freight & Priority Base" value={formatMoney(result.basePlusWeight, currency)} subtext="Before fuel adjustment" />
@@ -387,7 +387,7 @@ export const ShippingInsuranceCostCalculator: React.FC = () => {
       />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE7F1] dark:border-[#1D3754] space-y-4">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <ResultMetricCard label="Estimated Premium" value={formatMoney(result.appliedPremium, currency)} subtext={result.appliedPremium > result.rawPremium ? 'Minimum policy fee applied' : `Rate: ${premiumRatePct}%`} highlight />
             <ResultMetricCard label="Total Insured Value" value={formatMoney(result.insuredSum, currency)} subtext={`Includes +${upliftPct}% uplift`} />
@@ -473,7 +473,7 @@ export const PackageDimensionConverter: React.FC = () => {
       />
 
       {valid && (
-        <div className="pt-5 mt-2 border-t border-[#DCE7F1] dark:border-[#1D3754] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <ResultMetricCard label="Centimetres (cm)" value={`${formatNum(lCm, 1)} × ${formatNum(wCm, 1)} × ${formatNum(hCm, 1)}`} subtext={`L+Girth: ${formatNum(girthCm, 1)} cm`} highlight />
           <ResultMetricCard label="Inches (in)" value={`${formatNum(lIn, 2)} × ${formatNum(wIn, 2)} × ${formatNum(hIn, 2)}`} subtext={`L+Girth: ${formatNum(girthCm / 2.54, 1)} in`} />
           <ResultMetricCard label="Millimetres (mm)" value={`${formatNum(lCm * 10, 0)} × ${formatNum(wCm * 10, 0)} × ${formatNum(hCm * 10, 0)}`} />
@@ -627,7 +627,7 @@ export const PalletLoadCalculator: React.FC = () => {
       />
 
       {result && (
-        <div className="pt-5 mt-2 border-t border-[#DCE7F1] dark:border-[#1D3754] space-y-4">
+        <div className="pt-5 mt-2 border-t border-[#E9DDFB] dark:border-[#331D5E] space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <ResultMetricCard label="Total Cartons / Pallet" value={result.totalBoxes.toLocaleString()} subtext={result.arrangement} highlight />
             <ResultMetricCard label="Layers × Boxes/Layer" value={`${result.layers} × ${result.perLayer}`} subtext={`Total height: ${formatNum(result.loadedHeightCm, 1)} cm`} />
