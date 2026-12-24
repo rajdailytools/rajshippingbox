@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Globe2, Search, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Search, X } from 'lucide-react';
 import { PUBLISHED_TOOLS, getCategoryToolCount } from '../data/tools';
 import { MAIN_CATEGORIES } from '../data/categories';
-import { COUNTRIES } from '../data/countries';
+import { ARTICLES } from '../data/articles';
 import { DEFAULT_FILTER_STATE, filterAndSortTools } from '../utils/toolFilter';
 import { CategoryOrb3D, ToolOrb3D } from './CircularBadge3D';
 
@@ -54,15 +54,14 @@ export const SearchModal: React.FC<SearchModalProps> = ({ open, onClose }) => {
     );
   }, [trimmed]);
 
-  const matchedCountries = useMemo(() => {
+  const matchedGuides = useMemo(() => {
     if (!trimmed) return [];
-    return COUNTRIES.filter(
-      (c) =>
-        c.name.toLowerCase().includes(trimmed) ||
-        c.shortName.toLowerCase().includes(trimmed) ||
-        c.currency.toLowerCase().includes(trimmed) ||
-        c.isoCode.toLowerCase() === trimmed,
-    );
+    return ARTICLES.filter(
+      (a) =>
+        a.title.toLowerCase().includes(trimmed) ||
+        a.summary.toLowerCase().includes(trimmed) ||
+        a.category.toLowerCase().includes(trimmed),
+    ).slice(0, 5);
   }, [trimmed]);
 
   if (!open) return null;
@@ -75,8 +74,8 @@ export const SearchModal: React.FC<SearchModalProps> = ({ open, onClose }) => {
     } else if (matchedCategories.length > 0) {
       navigate(`/category/${matchedCategories[0].slug}`);
       onClose();
-    } else if (matchedCountries.length > 0) {
-      navigate(`/country/${matchedCountries[0].slug}/`);
+    } else if (matchedGuides.length > 0) {
+      navigate(`/guides/${matchedGuides[0].slug}`);
       onClose();
     }
   };
@@ -86,7 +85,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ open, onClose }) => {
       className="fixed inset-0 z-50 flex items-start justify-center bg-[#100722]/70 backdrop-blur-xs p-4 pt-16 sm:pt-24"
       role="dialog"
       aria-modal="true"
-      aria-label="Search shipping tools, categories and countries"
+      aria-label="Search shipping tools, categories and guides"
       onClick={onClose}
     >
       <div
@@ -103,7 +102,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ open, onClose }) => {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search shipping tools, calculators or categories..."
+            placeholder="Search shipping tools, categories or guides..."
             className="w-full bg-transparent text-[#17113A] dark:text-white placeholder:text-[#64748B] focus:outline-none text-sm sm:text-base"
           />
           {query && (
@@ -155,39 +154,6 @@ export const SearchModal: React.FC<SearchModalProps> = ({ open, onClose }) => {
             </div>
           )}
 
-          {matchedCountries.length > 0 && (
-            <div>
-              <p className="text-[11px] font-extrabold tracking-wider text-[#5B21B6] dark:text-[#A78BFA] px-2 mb-2 uppercase">
-                Countries ({matchedCountries.length})
-              </p>
-              <div className="space-y-1">
-                {matchedCountries.map((country) => (
-                  <Link
-                    key={country.slug}
-                    to={`/country/${country.slug}/`}
-                    onClick={onClose}
-                    className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl hover:bg-[#FAF8FF] dark:hover:bg-[#251348] transition-colors group"
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <span className="w-10 h-10 rounded-full bg-[#FFF5ED] dark:bg-[#2D1846] flex items-center justify-center shrink-0 text-xl">
-                        {country.flag}
-                      </span>
-                      <div className="min-w-0">
-                        <div className="font-display font-bold text-sm text-[#17113A] dark:text-white group-hover:text-[#5B21B6] dark:group-hover:text-[#FDBA74] truncate">
-                          {country.name} Shipping Tools
-                        </div>
-                        <div className="text-xs text-[#64748B] dark:text-purple-200/70 truncate">
-                          {country.unitSystemSummary}
-                        </div>
-                      </div>
-                    </div>
-                    <Globe2 className="w-4 h-4 text-[#FF7A18] shrink-0" />
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
-
           {matchedTools.length > 0 && (
             <div>
               <p className="text-[11px] font-extrabold tracking-wider text-[#5B21B6] dark:text-[#A78BFA] px-2 mb-2 uppercase">
@@ -219,13 +185,46 @@ export const SearchModal: React.FC<SearchModalProps> = ({ open, onClose }) => {
             </div>
           )}
 
-          {matchedTools.length === 0 && matchedCategories.length === 0 && matchedCountries.length === 0 && (
+          {matchedGuides.length > 0 && (
+            <div>
+              <p className="text-[11px] font-extrabold tracking-wider text-[#5B21B6] dark:text-[#A78BFA] px-2 mb-2 uppercase">
+                Shipping &amp; Logistics Guides ({matchedGuides.length})
+              </p>
+              <div className="space-y-1">
+                {matchedGuides.map((guide) => (
+                  <Link
+                    key={guide.slug}
+                    to={`/guides/${guide.slug}`}
+                    onClick={onClose}
+                    className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl hover:bg-[#FAF8FF] dark:hover:bg-[#251348] transition-colors group"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="w-9 h-9 rounded-full bg-[#EDE9FE] dark:bg-[#2D1859] text-[#5B21B6] dark:text-[#C4B5FD] flex items-center justify-center shrink-0">
+                        <BookOpen className="w-4 h-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="font-display font-bold text-sm text-[#17113A] dark:text-white group-hover:text-[#5B21B6] dark:group-hover:text-[#FDBA74] truncate">
+                          {guide.title}
+                        </div>
+                        <div className="text-xs text-[#64748B] dark:text-purple-200/70 truncate">
+                          {guide.category} · {guide.readMinutes} min read
+                        </div>
+                      </div>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-[#FF7A18] shrink-0" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {matchedTools.length === 0 && matchedCategories.length === 0 && matchedGuides.length === 0 && (
             <div className="text-center py-8 space-y-2">
               <p className="font-display font-bold text-sm text-[#17113A] dark:text-white">
                 No matches found for "{query}".
               </p>
               <p className="text-xs text-[#64748B] dark:text-purple-200/70">
-                Try keywords like volumetric, CBM, sea freight, air cargo, duty, warehouse, or a country name.
+                Try keywords like volumetric, CBM, sea freight, air cargo, customs duty, container, or billing guide.
               </p>
             </div>
           )}

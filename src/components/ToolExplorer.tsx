@@ -9,7 +9,6 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react';
-import { COUNTRIES, COUNTRY_BY_SLUG, type CountrySlug } from '../data/countries';
 import {
   MAIN_CATEGORIES,
   MAIN_CATEGORY_BY_SLUG,
@@ -37,13 +36,10 @@ import { ToolCard } from './ToolCard';
 
 interface ToolExplorerProps {
   baseTools?: ToolDefinition[];
-  initialCountry?: 'all' | CountrySlug;
   initialMainCategory?: 'all' | MainCategorySlug;
   initialFilterCategory?: 'all' | FilterCategory;
-  lockCountry?: boolean;
   lockMainCategory?: boolean;
   externalQuery?: string;
-  onCountryChange?: (country: 'all' | CountrySlug) => void;
   bookmarkedSlugs: string[];
   onToggleBookmark: (slug: string) => void;
   showSavedToggle?: boolean;
@@ -58,13 +54,10 @@ const SELECT_CLASS =
 
 export const ToolExplorer: React.FC<ToolExplorerProps> = ({
   baseTools = PUBLISHED_TOOLS,
-  initialCountry = 'all',
   initialMainCategory = 'all',
   initialFilterCategory = 'all',
-  lockCountry = false,
   lockMainCategory = false,
   externalQuery,
-  onCountryChange,
   bookmarkedSlugs,
   onToggleBookmark,
   showSavedToggle = false,
@@ -76,7 +69,7 @@ export const ToolExplorer: React.FC<ToolExplorerProps> = ({
   const [filters, setFilters] = useState<ToolFilterState>({
     ...DEFAULT_FILTER_STATE,
     query: externalQuery ?? '',
-    country: initialCountry,
+    country: 'all',
     mainCategory: initialMainCategory,
     filterCategory: initialFilterCategory,
   });
@@ -84,12 +77,6 @@ export const ToolExplorer: React.FC<ToolExplorerProps> = ({
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [searchFocused, setSearchFocused] = useState(false);
   const blurTimeout = useRef<number | null>(null);
-
-  React.useEffect(() => {
-    if (lockCountry) {
-      setFilters((prev) => ({ ...prev, country: initialCountry }));
-    }
-  }, [initialCountry, lockCountry]);
 
   React.useEffect(() => {
     if (lockMainCategory) {
@@ -117,7 +104,7 @@ export const ToolExplorer: React.FC<ToolExplorerProps> = ({
   const activeFilterCount =
     countActiveFilters({
       ...filters,
-      country: lockCountry ? 'all' : filters.country,
+      country: 'all',
       mainCategory: lockMainCategory ? 'all' : filters.mainCategory,
     }) + (savedOnly ? 1 : 0);
 
@@ -126,21 +113,15 @@ export const ToolExplorer: React.FC<ToolExplorerProps> = ({
     value: ToolFilterState[K],
   ) => {
     setFilters((prev) => ({ ...prev, [key]: value }));
-    if (key === 'country' && onCountryChange) {
-      onCountryChange(value as 'all' | CountrySlug);
-    }
   };
 
   const clearAll = () => {
     setFilters({
       ...DEFAULT_FILTER_STATE,
-      country: lockCountry ? initialCountry : 'all',
+      country: 'all',
       mainCategory: lockMainCategory ? initialMainCategory : 'all',
     });
     setSavedOnly(false);
-    if (!lockCountry && onCountryChange) {
-      onCountryChange('all');
-    }
   };
 
   const activeChips: { label: string; onRemove: () => void }[] = [];
@@ -148,13 +129,6 @@ export const ToolExplorer: React.FC<ToolExplorerProps> = ({
     activeChips.push({
       label: `Search: "${filters.query.trim()}"`,
       onRemove: () => updateFilter('query', ''),
-    });
-  }
-  if (!lockCountry && filters.country !== 'all') {
-    const c = COUNTRY_BY_SLUG[filters.country];
-    activeChips.push({
-      label: `${c.flag} ${c.name}`,
-      onRemove: () => updateFilter('country', 'all'),
     });
   }
   if (!lockMainCategory && filters.mainCategory && filters.mainCategory !== 'all') {
@@ -318,33 +292,8 @@ export const ToolExplorer: React.FC<ToolExplorerProps> = ({
 
         {/* Combined Facet Dropdowns */}
         <div
-          className={`${mobileFiltersOpen ? 'grid' : 'hidden lg:grid'} grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-1`}
+          className={`${mobileFiltersOpen ? 'grid' : 'hidden lg:grid'} grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1`}
         >
-          {!lockCountry && (
-            <div>
-              <label
-                htmlFor={`${sectionId}-country`}
-                className="block text-[11px] font-bold uppercase tracking-wider text-[#5B21B6] dark:text-purple-300 mb-1"
-              >
-                Country
-              </label>
-              <select
-                id={`${sectionId}-country`}
-                value={filters.country}
-                onChange={(e) =>
-                  updateFilter('country', e.target.value as 'all' | CountrySlug)
-                }
-                className={SELECT_CLASS}
-              >
-                <option value="all">All Countries (10)</option>
-                {COUNTRIES.map((c) => (
-                  <option key={c.slug} value={c.slug}>
-                    {c.flag} {c.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
 
           {!lockMainCategory && (
             <div>

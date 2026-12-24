@@ -8,7 +8,6 @@ import { SeoHead } from '../components/SeoHead';
 import { AdsterraBanner } from '../components/ads/AdsterraBanner';
 import { ResponsiveAdSlot } from '../components/ads/ResponsiveAdSlot';
 import { useBookmarks } from '../hooks/useBookmarks';
-import { useCountryPreference } from '../hooks/useCountryPreference';
 
 interface ToolsDirectoryPageProps {
   defaultCategory?: 'all' | ToolCategoryId;
@@ -32,7 +31,6 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
   const activeCategory: 'all' | ToolCategoryId = paramCat || defaultCategory;
 
   const { bookmarks, toggleBookmark } = useBookmarks();
-  const { preferredCountry, setPreferredCountry, remember } = useCountryPreference();
 
   const baseTools = useMemo(() => {
     if (activeCategory === 'all') return PUBLISHED_TOOLS;
@@ -102,10 +100,6 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
 
             <ToolExplorer
               baseTools={baseTools}
-              initialCountry={remember ? preferredCountry : 'all'}
-              onCountryChange={(c) => {
-                if (remember) setPreferredCountry(c);
-              }}
               bookmarkedSlugs={bookmarks}
               onToggleBookmark={toggleBookmark}
               showSavedToggle

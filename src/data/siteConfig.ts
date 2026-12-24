@@ -1,14 +1,18 @@
 export const SITE_CONFIG = {
   name: 'RajShippingBox',
-  domain: 'https://rajshippingbox.online',
-  infoSiteUrl: 'https://rajshippingbox.info',
+  domain: 'https://www.rajshippingbox.online',
   parentNetwork: 'RajToolBox Network',
+  parentWebsite: 'https://www.rajtoolbox.com/',
   founder: 'Raj Singh Sengar',
+  founderQualification: 'B.Sc. Physics',
+  founderRole: 'Founder of RajToolBox Network',
+  founderPhoto: '/assets/aistudio/1798105788942_f4e31304.jpg',
+  founderPhotoAlt: 'Raj Singh Sengar – Founder of RajToolBox Network',
   tagline: 'Ship Smarter. Calculate Better.',
-  email: 'rajshippingbox@gmail.com',
+  email: 'rajdailytools@gmail.com',
   heading: 'Shipping & Logistics Tools Platform',
   description:
-    'Calculate shipping costs, freight charges, package weight, delivery estimates, import-export expenses and logistics costs with easy-to-use online tools.',
+    'Calculate shipping costs, freight charges, package weight, delivery estimates, import-export expenses and logistics costs with easy-to-use online tools and practical guides.',
   images: {
     heroPort: '/src/assets/images/hero_cargo_port_1796893731232.jpg',
     airFreight: '/src/assets/images/air_freight_cargo_1796893831274.jpg',
@@ -26,8 +30,9 @@ export const MAIN_NAV: NavItem[] = [
   { label: 'Home', to: '/' },
   { label: 'Tools', to: '/shipping-tools' },
   { label: 'Categories', to: '/categories' },
-  { label: 'Countries', to: '/#explore-countries' },
-  { label: 'Saved', to: '/saved' },
+  { label: 'Guides', to: '/guides/' },
+  { label: 'About', to: '/about/' },
+  { label: 'Saved Tools', to: '/saved' },
 ];
 
 export const QUICK_STRIP_NAV: { label: string; to: string; iconKey: string }[] = [

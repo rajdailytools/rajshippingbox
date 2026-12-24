@@ -5,17 +5,11 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 
-const DOMAIN = 'https://rajshippingbox.online';
+const DOMAIN = 'https://www.rajshippingbox.online';
 const TODAY = new Date().toISOString().slice(0, 10);
 
 function readFile(relPath) {
   return fs.readFileSync(path.join(rootDir, relPath), 'utf8');
-}
-
-function extractCountries() {
-  const src = readFile('src/data/countries.ts');
-  const matches = [...src.matchAll(/slug:\s*'([a-z-]+)'/g)];
-  return [...new Set(matches.map((m) => m[1]))];
 }
 
 function extractMainCategories() {
@@ -24,6 +18,22 @@ function extractMainCategories() {
   const slice = arrayStart === -1 ? src : src.slice(arrayStart);
   const matches = [...slice.matchAll(/\bslug:\s*'([a-z0-9-]+)'/g)];
   return [...new Set(matches.map((m) => m[1]))];
+}
+
+function extractGuideSlugs() {
+  const files = [
+    'src/data/articlesPart1.ts',
+    'src/data/articlesPart2.ts',
+    'src/data/articlesPart3.ts',
+  ];
+  const slugs = [];
+  for (const f of files) {
+    const src = readFile(f);
+    for (const m of src.matchAll(/\bslug:\s*'([a-z0-9-]+)'/g)) {
+      slugs.push(m[1]);
+    }
+  }
+  return [...new Set(slugs)];
 }
 
 function extractPublishedBaseTools() {
@@ -76,8 +86,8 @@ function escapeXml(str) {
 }
 
 function buildSitemap() {
-  const countries = extractCountries();
   const categories = extractMainCategories();
+  const guideSlugs = extractGuideSlugs();
   const baseSlugs = extractPublishedBaseTools();
   const extraSlugs1 = extractPublishedExtraTools('src/data/toolsExtra.ts');
   const extraSlugs2 = extractPublishedExtraTools('src/data/toolsExtra2.ts');
@@ -89,6 +99,7 @@ function buildSitemap() {
     { loc: `${DOMAIN}/shipping-tools`, priority: '0.9', changefreq: 'weekly' },
     { loc: `${DOMAIN}/freight-tools`, priority: '0.9', changefreq: 'weekly' },
     { loc: `${DOMAIN}/weight-calculators`, priority: '0.9', changefreq: 'weekly' },
+    { loc: `${DOMAIN}/guides/`, priority: '0.9', changefreq: 'weekly' },
   ];
 
   // 15 Main Categories
@@ -109,37 +120,37 @@ function buildSitemap() {
     });
   }
 
-  // 10 Country Pages (only when published tools exist)
-  if (toolSlugs.length > 0) {
-    for (const country of countries) {
-      entries.push({
-        loc: `${DOMAIN}/country/${country}/`,
-        priority: '0.8',
-        changefreq: 'monthly',
-      });
-    }
-  }
-
-  const trustPaths = [
-    '/about',
-    '/contact',
-    '/privacy-policy',
-    '/terms-and-conditions',
-    '/disclaimer',
-  ];
-  for (const p of trustPaths) {
+  // Practical Shipping & Logistics Guides
+  for (const guideSlug of guideSlugs) {
     entries.push({
-      loc: `${DOMAIN}${p}`,
-      priority: '0.4',
-      changefreq: 'yearly',
+      loc: `${DOMAIN}/guides/${guideSlug}`,
+      priority: '0.8',
+      changefreq: 'monthly',
     });
   }
 
-  // De-duplicate URLs and enforce tools-only rule (never include saved/articles/guides/search)
+  // Brand, Founder & Legal Pages
+  const infoEntries = [
+    { path: '/about/', priority: '0.7', changefreq: 'monthly' },
+    { path: '/about-founder/', priority: '0.7', changefreq: 'monthly' },
+    { path: '/contact/', priority: '0.5', changefreq: 'yearly' },
+    { path: '/privacy-policy', priority: '0.4', changefreq: 'yearly' },
+    { path: '/terms-and-conditions', priority: '0.4', changefreq: 'yearly' },
+    { path: '/disclaimer', priority: '0.4', changefreq: 'yearly' },
+  ];
+  for (const item of infoEntries) {
+    entries.push({
+      loc: `${DOMAIN}${item.path}`,
+      priority: item.priority,
+      changefreq: item.changefreq,
+    });
+  }
+
+  // De-duplicate URLs and strictly exclude /country/, /saved, /search, /articles, /logistics-guides
   const seen = new Set();
   const filtered = entries.filter((item) => {
     if (seen.has(item.loc)) return false;
-    if (/\/(articles|logistics-guides|search|saved)\b/i.test(item.loc)) return false;
+    if (/\/(country|articles|logistics-guides|search|saved)(\/|$)/i.test(item.loc)) return false;
     seen.add(item.loc);
     return true;
   });
@@ -160,7 +171,7 @@ function buildSitemap() {
   fs.writeFileSync(outPath, xml, 'utf8');
 
   console.log(
-    `[sitemap] Generated ${filtered.length} URLs (${toolSlugs.length} published tools, ${categories.length} categories, ${countries.length} countries) -> public/sitemap.xml`,
+    `[sitemap] Generated ${filtered.length} URLs (${toolSlugs.length} tools, ${categories.length} categories, ${guideSlugs.length} guides) -> public/sitemap.xml`,
   );
 }
 

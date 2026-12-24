@@ -1,13 +1,13 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Bookmark, Globe, Home, LayoutGrid, Wrench } from 'lucide-react';
+import { Bookmark, BookOpen, Home, LayoutGrid, Wrench } from 'lucide-react';
 import { useBookmarks } from '../hooks/useBookmarks';
 
 interface MobileNavItem {
   label: string;
   to: string;
   icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
-  match: (pathname: string, hash: string) => boolean;
+  match: (pathname: string) => boolean;
 }
 
 const ITEMS: MobileNavItem[] = [
@@ -15,7 +15,7 @@ const ITEMS: MobileNavItem[] = [
     label: 'Home',
     to: '/',
     icon: Home,
-    match: (p, h) => p === '/' && !h.includes('explore-countries'),
+    match: (p) => p === '/',
   },
   {
     label: 'Tools',
@@ -34,10 +34,11 @@ const ITEMS: MobileNavItem[] = [
     match: (p) => p === '/categories' || p.startsWith('/category/'),
   },
   {
-    label: 'Countries',
-    to: '/#explore-countries',
-    icon: Globe,
-    match: (p, h) => p.startsWith('/country/') || (p === '/' && h.includes('explore-countries')),
+    label: 'Guides',
+    to: '/guides/',
+    icon: BookOpen,
+    match: (p) =>
+      p.startsWith('/guides') || p.startsWith('/articles') || p.startsWith('/logistics-guides'),
   },
   {
     label: 'Saved',
@@ -48,7 +49,7 @@ const ITEMS: MobileNavItem[] = [
 ];
 
 export const MobileBottomNav: React.FC = () => {
-  const { pathname, hash } = useLocation();
+  const { pathname } = useLocation();
   const { bookmarks } = useBookmarks();
 
   return (
@@ -64,7 +65,7 @@ export const MobileBottomNav: React.FC = () => {
       >
         {ITEMS.map((item) => {
           const Icon = item.icon;
-          const active = item.match(pathname, hash);
+          const active = item.match(pathname);
           const showBadge = item.label === 'Saved' && bookmarks.length > 0;
 
           return (

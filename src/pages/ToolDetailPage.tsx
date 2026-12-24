@@ -123,8 +123,7 @@ export const ToolDetailPage: React.FC = () => {
                   {tool.intro}
                 </p>
                 <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-3">
-                  Modes: {tool.transportModes.join(', ')} · Units: {tool.supportedUnits.join(', ')} ·{' '}
-                  {tool.countries.length} countries supported
+                  Modes: {tool.transportModes.join(', ')} · Units: {tool.supportedUnits.join(', ')}
                 </p>
               </div>
               <button
@@ -261,8 +260,11 @@ export const ToolDetailPage: React.FC = () => {
                 <Link to="/disclaimer" className="underline text-[#5B21B6] dark:text-[#C4B5FD]">
                   Read disclaimer
                 </Link>
-                . Looking for long-form tutorials or shipping guides? Those are published separately
-                on <strong>RajShippingBox.info</strong>.
+                . Looking for practical shipping and logistics guides? Explore our{' '}
+                <Link to="/guides/" className="underline text-[#5B21B6] dark:text-[#C4B5FD]">
+                  Shipping &amp; Logistics Guides
+                </Link>
+                .
               </p>
             </div>
 

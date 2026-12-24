@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowLeftRight,
   ArrowRight,
+  BookOpen,
   Calculator,
   Container,
   Globe,
@@ -19,7 +20,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { MAIN_CATEGORIES } from '../data/categories';
-import { COUNTRIES } from '../data/countries';
+import { ARTICLES } from '../data/articles';
 import {
   FEATURED_TOOLS,
   PUBLISHED_TOOLS,
@@ -31,12 +32,11 @@ import { HeroIllustration } from '../components/HeroIllustration';
 import { CircularCategoryCarousel } from '../components/CircularCategoryCarousel';
 import { CircularToolCard } from '../components/CircularToolCard';
 import { ToolOrb3D } from '../components/CircularBadge3D';
-import { CountryGrid } from '../components/CountryGrid';
+import { NetworkGrid } from '../components/NetworkGrid';
 import { ToolExplorer } from '../components/ToolExplorer';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { AdsterraNativeBanner } from '../components/ads/AdsterraNativeBanner';
 import { useBookmarks } from '../hooks/useBookmarks';
-import { useCountryPreference } from '../hooks/useCountryPreference';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 const SHORTCUT_CARDS = [
@@ -96,8 +96,8 @@ const TRUST_STRIP = [
     icon: Users,
     color: 'text-[#EA580C] dark:text-[#FB923C]',
     bg: 'bg-[#FFEDD5] dark:bg-[#3B1D0B]',
-    line1: 'Global',
-    line2: '10-Country Support',
+    line1: `${ARTICLES.length} Practical`,
+    line2: 'Shipping Guides',
   },
   {
     icon: Headphones,
@@ -125,17 +125,15 @@ const HOME_FAQS = [
       'You can swipe or browse all 15 specialized categories — from Shipping Cost and Air/Sea/Road Freight to Customs, Warehouse, and Business Profit — directly from the homepage carousel, the Categories directory, or inside the global search bar.',
   },
   {
-    question: 'Where can I read detailed shipping guides and logistics tutorials?',
+    question: 'Where can I read detailed shipping guides and logistics explanations?',
     answer:
-      'RajShippingBox.online is strictly a tools-only platform focused on interactive calculators and utilities. In-depth logistics guides and tutorials are published separately on RajShippingBox.info.',
+      'Visit our dedicated Guides section at /guides/ for practical educational guides covering volumetric weight, chargeable weight, CBM, containers, customs duties, bills of lading, packing, and e-commerce shipping.',
   },
 ];
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
   const { bookmarks, toggleBookmark } = useBookmarks();
-  const { preferredCountry, setPreferredCountry, remember, setRemember } =
-    useCountryPreference();
 
   const [heroSearch, setHeroSearch] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
@@ -144,14 +142,14 @@ export const HomePage: React.FC = () => {
   usePageMeta({
     title: 'RajShippingBox – Shipping & Logistics Tools Platform (46 Free Calculators)',
     description:
-      'Ship Smarter. Calculate Better. Free international shipping cost, freight, volumetric weight, CBM, container loading, customs duty, warehouse, and logistics calculators across 15 categories and 10 countries.',
+      'Ship Smarter. Calculate Better. Free international shipping cost, freight, volumetric weight, CBM, container loading, customs duty, warehouse, and logistics calculators across 15 categories with practical guides.',
     canonicalPath: '/',
   });
 
   const q = heroSearch.trim().toLowerCase();
 
   const quickMatches = useMemo(() => {
-    if (!q) return { tools: [], categories: [], countries: [] };
+    if (!q) return { tools: [], categories: [], guides: [] };
     return {
       tools: filterAndSortTools(PUBLISHED_TOOLS, {
         ...DEFAULT_FILTER_STATE,
@@ -163,11 +161,11 @@ export const HomePage: React.FC = () => {
           c.shortName.toLowerCase().includes(q) ||
           c.description.toLowerCase().includes(q),
       ).slice(0, 3),
-      countries: COUNTRIES.filter(
-        (c) =>
-          c.name.toLowerCase().includes(q) ||
-          c.shortName.toLowerCase().includes(q) ||
-          c.currency.toLowerCase().includes(q),
+      guides: ARTICLES.filter(
+        (a) =>
+          a.title.toLowerCase().includes(q) ||
+          a.summary.toLowerCase().includes(q) ||
+          a.category.toLowerCase().includes(q),
       ).slice(0, 2),
     };
   }, [q]);
@@ -180,6 +178,10 @@ export const HomePage: React.FC = () => {
     }
     if (quickMatches.categories.length > 0) {
       navigate(`/category/${quickMatches.categories[0].slug}`);
+      return;
+    }
+    if (quickMatches.guides.length > 0) {
+      navigate(`/guides/${quickMatches.guides[0].slug}`);
       return;
     }
     document.getElementById('all-shipping-tools')?.scrollIntoView({ behavior: 'smooth' });
@@ -231,8 +233,8 @@ export const HomePage: React.FC = () => {
               <p className="text-[13px] sm:text-[15px] leading-relaxed text-[#475569] dark:text-purple-100/80 max-w-md">
                 Calculate shipping costs, sea &amp; air freight, import-export expenses, cargo
                 containers, volumetric weight, delivery time, and business profit across{' '}
-                <strong className="text-[#5B21B6] dark:text-[#FDBA74]">15 categories</strong> and{' '}
-                <strong className="text-[#5B21B6] dark:text-[#FDBA74]">10 countries</strong>.
+                <strong className="text-[#5B21B6] dark:text-[#FDBA74]">15 categories</strong> with{' '}
+                <strong className="text-[#5B21B6] dark:text-[#FDBA74]">practical guides</strong>.
               </p>
 
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-0.5">
@@ -377,20 +379,20 @@ export const HomePage: React.FC = () => {
                     </div>
                   )}
 
-                  {quickMatches.countries.length > 0 && (
+                  {quickMatches.guides.length > 0 && (
                     <div className="p-2">
                       <p className="px-3 py-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#5B21B6] dark:text-[#A78BFA]">
-                        Countries
+                        Shipping Guides
                       </p>
-                      {quickMatches.countries.map((c) => (
+                      {quickMatches.guides.map((g) => (
                         <Link
-                          key={c.slug}
-                          to={`/country/${c.slug}/`}
+                          key={g.slug}
+                          to={`/guides/${g.slug}`}
                           className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-[#FAF8FF] dark:hover:bg-[#251348]"
                         >
-                          <span className="text-lg">{c.flag}</span>
-                          <span className="font-display text-sm font-bold text-[#17113A] dark:text-white">
-                            {c.name} Shipping Tools
+                          <BookOpen className="w-4 h-4 text-[#FF7A18] shrink-0" />
+                          <span className="font-display text-sm font-bold text-[#17113A] dark:text-white truncate">
+                            {g.title}
                           </span>
                         </Link>
                       ))}
@@ -399,7 +401,7 @@ export const HomePage: React.FC = () => {
 
                   {quickMatches.tools.length === 0 &&
                     quickMatches.categories.length === 0 &&
-                    quickMatches.countries.length === 0 && (
+                    quickMatches.guides.length === 0 && (
                       <div className="p-4 text-center text-xs text-[#64748B] dark:text-purple-200/75">
                         No matches found for "{heroSearch.trim()}". Try sea freight, CBM, duty, or air cargo.
                       </div>
@@ -428,15 +430,63 @@ export const HomePage: React.FC = () => {
         {/* 4. Circular 3D Auto-Scrolling Carousel Showing ALL 15 Categories */}
         <CircularCategoryCarousel />
 
-        {/* 5. Explore Shipping Tools by Country (10 Compact Flag Tiles) */}
-        <CountryGrid
-          compact
-          selectedCountry={preferredCountry}
-          onSelectCountry={setPreferredCountry}
-          rememberCountry={remember}
-          onToggleRemember={setRemember}
-          navigateOnClick
-        />
+        {/* 5. Practical Shipping & Logistics Guides Preview */}
+        <section aria-labelledby="home-guides-heading" className="space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <span
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full text-white shadow-sm"
+                style={{ background: 'linear-gradient(135deg, #5B21B6 0%, #3B0764 100%)' }}
+                aria-hidden="true"
+              >
+                <BookOpen className="w-4 h-4" />
+              </span>
+              <div>
+                <h2
+                  id="home-guides-heading"
+                  className="font-display text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight text-[#17113A] dark:text-white"
+                >
+                  Shipping &amp; Logistics Guides
+                </h2>
+                <p className="hidden sm:block text-xs text-[#64748B] dark:text-purple-200/75">
+                  Practical guides covering costs, volumetric weight, CBM, containers, customs, and e-commerce shipping
+                </p>
+              </div>
+            </div>
+            <Link
+              to="/guides/"
+              className="inline-flex items-center gap-1 rounded-full border border-[#E9DDFB] bg-[#F5F0FF] px-3.5 py-1.5 text-xs font-bold text-[#4C1D95] transition-colors hover:bg-[#EDE9FE] dark:border-[#331D5E] dark:bg-[#231246] dark:text-purple-200 whitespace-nowrap"
+            >
+              View All {ARTICLES.length}
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {ARTICLES.slice(0, 4).map((guide) => (
+              <Link
+                key={guide.slug}
+                to={`/guides/${guide.slug}`}
+                className="group flex flex-col justify-between rounded-2xl border border-[#E9DDFB] bg-white p-4 shadow-[0_6px_18px_-10px_rgba(91,33,182,0.14)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C4B5FD] dark:border-[#331D5E] dark:bg-[#1A0E33] dark:hover:border-[#7C3AED]"
+              >
+                <div className="space-y-1.5">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#5B21B6] dark:text-[#A78BFA]">
+                    {guide.category}
+                  </span>
+                  <h3 className="font-display text-sm font-extrabold leading-snug text-[#17113A] group-hover:text-[#5B21B6] dark:text-white dark:group-hover:text-[#FDBA74] line-clamp-2">
+                    {guide.title}
+                  </h3>
+                  <p className="text-xs text-[#64748B] dark:text-purple-200/75 line-clamp-2">
+                    {guide.summary}
+                  </p>
+                </div>
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#EA580C] dark:text-[#FDBA74]">
+                  Read Guide
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
 
         {/* 6. Two Rich Gradient Promo Banners */}
         <section
@@ -655,12 +705,10 @@ export const HomePage: React.FC = () => {
         {/* Adsterra Native Banner */}
         <AdsterraNativeBanner />
 
-        {/* 10. Full Global Tool Explorer (All 46 Tools + 15-Category & 10-Country Filters) */}
+        {/* 10. Full Global Tool Explorer (All 46 Tools + 15-Category Filters) */}
         <ToolExplorer
           baseTools={PUBLISHED_TOOLS}
-          initialCountry={preferredCountry}
           externalQuery={heroSearch}
-          onCountryChange={setPreferredCountry}
           bookmarkedSlugs={bookmarks}
           onToggleBookmark={toggleBookmark}
           showSavedToggle
@@ -669,7 +717,10 @@ export const HomePage: React.FC = () => {
           heading="Explore All Shipping & Logistics Tools"
         />
 
-        {/* 11. FAQs */}
+        {/* 11. Explore the RajToolBox Network (All 26 Websites) */}
+        <NetworkGrid compact />
+
+        {/* 12. FAQs */}
         <FaqAccordion
           faqs={HOME_FAQS}
           heading="Frequently Asked Questions"

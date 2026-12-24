@@ -9,7 +9,7 @@ export const NotFoundPage: React.FC = () => {
     <>
       <SeoHead
         title="Page Not Found (404) – RajShippingBox"
-        description={`The requested page could not be found on RajShippingBox. Explore our ${PUBLISHED_TOOLS.length} free shipping and logistics tools across 10 countries.`}
+        description={`The requested page could not be found on RajShippingBox. Explore our ${PUBLISHED_TOOLS.length} free shipping and logistics tools and practical guides.`}
         path="/404"
         noIndex
       />
@@ -23,7 +23,7 @@ export const NotFoundPage: React.FC = () => {
             This Shipping Route Does Not Exist
           </h1>
           <p className="text-sm sm:text-base text-[#64748B] dark:text-[#94A3B8]">
-            The tool or country URL you requested may have moved or been mistyped. Return to the
+            The page or tool URL you requested may have moved or been mistyped. Return to the
             homepage or browse our {PUBLISHED_TOOLS.length} free shipping and logistics tools.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">

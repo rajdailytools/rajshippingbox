@@ -34,18 +34,33 @@ const STRIP_ICON: Record<string, React.ReactNode> = {
 
 export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme, onOpenSearch }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { pathname, hash } = useLocation();
+  const { pathname } = useLocation();
   const { bookmarks } = useBookmarks();
 
   const isNavActive = (to: string, routerActive: boolean) => {
-    if (to === '/#explore-countries') {
-      return pathname === '/' && hash === '#explore-countries';
-    }
     if (to === '/') {
-      return pathname === '/' && hash !== '#explore-countries';
+      return pathname === '/';
     }
     if (to === '/categories') {
       return pathname === '/categories' || pathname.startsWith('/category/');
+    }
+    if (to === '/shipping-tools') {
+      return (
+        pathname.startsWith('/shipping-tools') ||
+        pathname.startsWith('/freight-tools') ||
+        pathname.startsWith('/weight-calculators') ||
+        pathname.startsWith('/tools/')
+      );
+    }
+    if (to === '/guides/') {
+      return (
+        pathname.startsWith('/guides') ||
+        pathname.startsWith('/articles') ||
+        pathname.startsWith('/logistics-guides')
+      );
+    }
+    if (to === '/about/') {
+      return pathname === '/about' || pathname === '/about/';
     }
     return routerActive;
   };

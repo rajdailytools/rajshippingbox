@@ -1,12 +1,14 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { ToolsDirectoryPage } from './pages/ToolsDirectoryPage';
 import { ToolDetailPage } from './pages/ToolDetailPage';
-import { CountryPage } from './pages/CountryPage';
 import { CategoriesPage } from './pages/CategoriesPage';
 import { CategoryDetailPage } from './pages/CategoryDetailPage';
 import { SavedToolsPage } from './pages/SavedToolsPage';
+import { ArticlesListPage } from './pages/ArticlesListPage';
+import { ArticleDetailPage } from './pages/ArticleDetailPage';
+import { AboutFounderPage } from './pages/AboutFounderPage';
 import {
   AboutPage,
   ContactPage,
@@ -40,7 +42,7 @@ export default function App() {
               <ToolsDirectoryPage
                 defaultCategory="all"
                 pageTitle="All Shipping & Logistics Tools"
-                pageSubtitle={`Explore all ${totalTools} free online shipping calculators, converters, planners, checkers, and generators across 15 categories and 10 countries.`}
+                pageSubtitle={`Explore all ${totalTools} free online shipping calculators, converters, planners, checkers, and generators across 15 categories.`}
                 seoTitle={`Shipping Tools – ${totalTools} Free Online Shipping Calculators | RajShippingBox`}
                 seoDescription={`Access ${totalTools} free shipping and logistics calculators including domestic/international costs, sea/air/road freight, volumetric weight, CBM, pallets, containers, customs duty, and fulfillment tools.`}
                 canonicalPath="/shipping-tools"
@@ -77,12 +79,23 @@ export default function App() {
           {/* 46 Individual Tool Pages */}
           <Route path="/tools/:slug" element={<ToolDetailPage />} />
 
-          {/* 10 International Country Pages */}
-          <Route path="/country/:slug" element={<CountryPage />} />
+          {/* Dedicated Shipping & Logistics Guides */}
+          <Route path="/guides" element={<ArticlesListPage mode="guides" />} />
+          <Route path="/guides/" element={<ArticlesListPage mode="guides" />} />
+          <Route path="/guides/:slug" element={<ArticleDetailPage />} />
 
-          {/* Trust & Information Pages */}
+          {/* Legacy article route redirects for safe continuity */}
+          <Route path="/articles" element={<Navigate to="/guides/" replace />} />
+          <Route path="/logistics-guides" element={<Navigate to="/guides/" replace />} />
+          <Route path="/articles/:slug" element={<ArticleDetailPage />} />
+
+          {/* Dedicated About, Founder, Contact & Trust Pages */}
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/about/" element={<AboutPage />} />
+          <Route path="/about-founder" element={<AboutFounderPage />} />
+          <Route path="/about-founder/" element={<AboutFounderPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/contact/" element={<ContactPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/terms-and-conditions" element={<TermsPage />} />
           <Route path="/disclaimer" element={<DisclaimerPage />} />

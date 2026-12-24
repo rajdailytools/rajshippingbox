@@ -63,7 +63,7 @@ export const ToolCard: React.FC<ToolCardProps> = ({
 
         {/* Quiet inline metadata */}
         <p className="text-[11.5px] text-[#64748B] dark:text-purple-200/65 mt-3 truncate">
-          {tool.toolType} · {tool.transportModes.slice(0, 3).join(', ')} · 10 countries
+          {tool.toolType} · {tool.transportModes.slice(0, 3).join(', ')}
         </p>
       </div>
 

@@ -16,7 +16,7 @@ export const EXTRA_TOOLS: ToolDefinition[] = [
       'Plan domestic parcel budgets accurately by combining actual vs. volumetric weight, carrier zone multiplier, fuel adjustment, and optional residential or COD fees.',
     seoTitle: 'Domestic Shipping Cost Calculator – National Parcel Estimator | RajShippingBox',
     seoDescription:
-      'Estimate domestic shipping costs using package weight, dimensions, zone multiplier, fuel surcharge, and handling fees across 10 countries.',
+      'Estimate domestic shipping costs using package weight, dimensions, zone multiplier, fuel surcharge, and handling fees with flexible regional currencies.',
     formula: 'Domestic Total = (Chargeable Weight × Rate × Zone Multiplier) + Fuel Surcharge + Handling + COD/Residential Fee',
     formulaNote:
       'Chargeable weight uses the greater of actual gross weight and volumetric weight ((L × W × H) ÷ divisor). Enter rates from your domestic carrier contract.',
